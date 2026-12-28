@@ -290,6 +290,9 @@ function calcPatterns(answers) {
 
 const ORIGINAL = 27, DISCOUNTED = 9, TIMER_SECS = 5 * 60;
 const TEST_MODE = false;
+// Test tools (?test=true) work ONLY when running locally (npm run dev) or on a Vercel build
+// where VITE_TEST_TOOLS is set to "true" (set it for Preview only, never Production).
+const TEST_TOOLS_ALLOWED = import.meta.env.DEV || import.meta.env.VITE_TEST_TOOLS === "true";
 
 function Particles() {
   return (
@@ -315,7 +318,7 @@ export default function App() {
   const [activeAddon,setActiveAddon]=useState(null);
   const [showRestore,setShowRestore]=useState(false);
   const [customerEmail,setCustomerEmail]=useState(()=>localStorage.getItem("lqm_customer_email")||"");
-  const [testMode,setTestMode]=useState(()=>new URLSearchParams(window.location.search).get('test')==='true');
+  const [testMode,setTestMode]=useState(()=>TEST_TOOLS_ALLOWED && new URLSearchParams(window.location.search).get('test')==='true');
   // CHANGE 3: patterns state
   const [patterns, setPatterns] = useState(null);
 
@@ -463,7 +466,7 @@ export default function App() {
 
   useEffect(()=>{
     const params = new URLSearchParams(window.location.search);
-    if(params.get('test')==='true'){
+    if(TEST_TOOLS_ALLOWED && params.get('test')==='true'){
       if(!localStorage.getItem('lqm_delivery')){
         localStorage.setItem('lqm_delivery',JSON.stringify({ref:'LQM-2026-TEST'+Math.random().toString(36).substring(2,8).toUpperCase(),ts:new Date().toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}),confirmed:true}));
       }
@@ -732,7 +735,7 @@ function RestoreAccess({ onBack, onSuccess }) {
 }
 
 function Footer({onShowLegal, onRestore, testMode}){
-  const showTestTools = TEST_MODE || testMode;
+  const showTestTools = TEST_TOOLS_ALLOWED && (TEST_MODE || testMode);
   function activateTestMode(){
     localStorage.setItem('lqm_delivery',JSON.stringify({ref:'LQM-2026-TEST'+Math.random().toString(36).substring(2,8).toUpperCase(),ts:new Date().toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}),confirmed:true}));
     localStorage.setItem('lqm_unlocks',JSON.stringify({neural:true,vital:true}));
