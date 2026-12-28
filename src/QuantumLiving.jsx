@@ -385,6 +385,7 @@ export default function QuantumLiving({ onBack, archetype }) {
   const [natureExpanded, setNatureExpanded] = useState(false);
   const [healingExpanded, setHealingExpanded] = useState(false);
   const todayKey = new Date().toISOString().split("T")[0];
+  const yesterdayKey = new Date(Date.now() - 86400000).toISOString().split("T")[0];
 
   const [checklist, setChecklist] = useState(() => {
     try {
@@ -398,7 +399,12 @@ export default function QuantumLiving({ onBack, archetype }) {
   });
 
   const [streak, setStreak] = useState(() => {
-    try { return JSON.parse(localStorage.getItem("lqm_living")||"{}").streak || 0; } catch{ return 0; }
+    try {
+      const s = JSON.parse(localStorage.getItem("lqm_living")||"{}");
+      // Streak only counts if the last logged day was today or yesterday; otherwise it has lapsed
+      if(s.lastDay === todayKey || s.lastDay === yesterdayKey) return s.streak || 0;
+      return 0;
+    } catch{ return 0; }
   });
 
   const arch = archetype || null;
@@ -470,18 +476,21 @@ export default function QuantumLiving({ onBack, archetype }) {
       }));
     } catch{}
     if(i === todayLawIdx && n[i] === true) {
+      let newStreak = 1;
       try {
         const saved = JSON.parse(localStorage.getItem("lqm_living") || "{}");
         if(saved.lastDay === todayKey) return;
+        // Consecutive days only: continue the streak if yesterday was logged, otherwise start again at 1
+        newStreak = saved.lastDay === yesterdayKey ? (saved.streak || 0) + 1 : 1;
         localStorage.setItem("lqm_living", JSON.stringify({
           ...saved,
           checklist: n,
           checklistDate: todayKey,
-          streak: streak + 1,
+          streak: newStreak,
           lastDay: todayKey
         }));
       } catch{}
-      setStreak(s => s + 1);
+      setStreak(newStreak);
       playQuantumSound();
     }
   }
@@ -656,7 +665,7 @@ export default function QuantumLiving({ onBack, archetype }) {
               const circleSize = isToday ? 56 : 50;
               return (
                 <button key={i}
-                  onClick={()=>{ if(isToday){ toggleCheck(i); } setActiveLaw(i); }}
+                  onClick={()=>{ setActiveLaw(i); }}
                   style={{flex:1,display:"flex",flexDirection:"column",alignItems:"center",gap:5,background:"transparent",border:"none",cursor:"pointer",padding:"4px 0",fontFamily:"'Space Grotesk',sans-serif",opacity: (!isToday && !isTicked) ? 0.72 : 1,transition:"opacity .3s"}}>
                   <div style={{position:"relative",width:circleSize,height:circleSize,flexShrink:0}}>
                     {isToday && !isTicked && (<div style={{position:"absolute",inset:-5,borderRadius:"50%",border:`1.5px solid ${law.color}66`,animation:"todayRing 2.4s ease-in-out infinite",pointerEvents:"none"}}/>)}
@@ -677,8 +686,8 @@ export default function QuantumLiving({ onBack, archetype }) {
           <div style={{padding:"10px 14px",marginBottom:10,background:`linear-gradient(90deg,${todayLaw.color}08,transparent)`,border:`1px solid ${todayLaw.color}22`,borderLeft:`2px solid ${todayLaw.color}55`,borderRadius:"0 10px 10px 0",display:"flex",alignItems:"center",gap:10}}>
             <span style={{fontSize:14,animation:"guidePulse 2s ease-in-out infinite",flexShrink:0}}>→</span>
             <div>
-              <p style={{fontSize:13,fontWeight:700,color:todayLaw.color,marginBottom:2}}>Tap <strong>{todayLaw.title}</strong> to log today's practice</p>
-              <p style={{fontSize:15,color:MUTED,lineHeight:1.65}}>Tap any other law to explore its full science and practices</p>
+              <p style={{fontSize:13,fontWeight:700,color:todayLaw.color,marginBottom:2}}>Tap <strong>{todayLaw.title}</strong> to read today's practice</p>
+              <p style={{fontSize:15,color:MUTED,lineHeight:1.65}}>Tap any other law to explore its full science and practices. Use Mark Done above to log today</p>
             </div>
           </div>
 
