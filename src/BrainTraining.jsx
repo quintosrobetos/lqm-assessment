@@ -2071,6 +2071,24 @@ function Results({scores,level,newLevel,streak,dailyAction,arch,challengeData,is
     return               { pct:10, label:"Top 90%",  color:RED,    bar:10 };
   };
   const benchmark = !isQuickPlay ? getBenchmark(total) : null;
+
+  // ── Improvement vs first session ────────────────────────────────────────
+  // Shown only for full sessions after the first, and only when the change is
+  // genuine: average of at least 5% better. Smaller changes are normal day-to-day variation.
+  const IMPROVEMENT_MIN = 5;
+  const metricByLabel = (label, field="score") => scores.find(s=>s.label===label)?.[field] || 0;
+  const currentMetrics = {
+    stroop:   metricByLabel("Stroop Challenge"),
+    nback:    metricByLabel("2-Back Test"),
+    matrix:   metricByLabel("Pattern Matrix"),
+    reaction: metricByLabel("Reaction Velocity","reactionMs"),
+    switch:   metricByLabel("Cognitive Switch"),
+    defense:  metricByLabel("Neural Defense"),
+  };
+  const improvementRaw = (!isQuickPlay && !fromRecall && (challengeData?.sessionsCompleted||0) >= 2)
+    ? calculateImprovement("brain", currentMetrics) : null;
+  const improvement = improvementRaw && improvementRaw.average >= IMPROVEMENT_MIN ? improvementRaw : null;
+  const improvementNames = {stroop:"Stroop", nback:"2-Back", matrix:"Matrix", reaction:"Reaction speed", switch:"Switch", defense:"Defense"};
   const isPB = total > 0 && total >= bestScore && bestScore > 0;
   const pbDiff = bestScore > 0 ? total - bestScore : null;
   // Map by label so Quick Play (single Defense score) renders with correct metadata
@@ -2099,6 +2117,19 @@ function Results({scores,level,newLevel,streak,dailyAction,arch,challengeData,is
         {avgMs&&<p style={{fontSize:16,color:MUTED,marginBottom:10}}>Avg reaction time: <strong style={{color:WHITE}}>{avgMs}ms</strong>{avgMs<270?"  ⚡":avgMs<370?"  ✓":""}</p>}
         {streak>0&&<div style={{display:"inline-flex",alignItems:"center",gap:8,background:"rgba(251,191,36,0.06)",border:"1px solid rgba(251,191,36,0.16)",borderRadius:100,padding:"6px 14px",fontSize:14,color:AMBER,fontWeight:600}}><FlameIcon size={14}/> {streak}-day streak · +{streak*5}% bonus</div>}
       </div>
+
+      {/* ── 2b. IMPROVEMENT VS FIRST SESSION — only when genuine ── */}
+      {improvement && (
+        <div style={{background:`linear-gradient(135deg,${GREEN}14,${GREEN}05)`,border:`1px solid ${GREEN}44`,borderRadius:16,padding:"16px 20px",marginBottom:14,animation:"fadeUp .4s ease both"}}>
+          <p style={{fontSize:12,fontWeight:700,color:GREEN,letterSpacing:".16em",textTransform:"uppercase",marginBottom:6}}>▲ Improving</p>
+          <p style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:30,letterSpacing:1.5,color:WHITE,lineHeight:1.1,marginBottom:8}}>+{improvement.average}% <span style={{fontSize:16,color:MUTED,letterSpacing:1}}>vs your first session</span></p>
+          <div style={{display:"flex",flexWrap:"wrap",gap:8}}>
+            {Object.entries(improvement.individual).filter(([,v])=>v>=IMPROVEMENT_MIN).map(([k,v])=>(
+              <span key={k} style={{fontSize:13,fontWeight:700,color:GREEN,background:`${GREEN}14`,border:`1px solid ${GREEN}33`,borderRadius:100,padding:"4px 12px"}}>{improvementNames[k]||k} +{v}%</span>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* ── 3. TODAY'S FOCUS — hidden until user expands full analysis ── */}
       {showDetails && (<div style={{

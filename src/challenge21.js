@@ -194,11 +194,17 @@ export function calculateImprovement(type, currentScores) {
   let totalImprovement = 0;
   let count = 0;
   
+  // Direction of "better": most metrics are scores (higher is better).
+  // Reaction is stored in milliseconds, so LOWER is better.
+  const LOWER_IS_BETTER = { reaction: true };
+
   Object.keys(currentScores).forEach(key => {
-    if (data.baselineScores[key]) {
-      const baseline = data.baselineScores[key];
-      const current = currentScores[key];
-      const improvement = ((current - baseline) / baseline) * 100;
+    const baseline = data.baselineScores[key];
+    const current = currentScores[key];
+    if (baseline > 0 && current > 0) {
+      const improvement = LOWER_IS_BETTER[key]
+        ? ((baseline - current) / baseline) * 100
+        : ((current - baseline) / baseline) * 100;
       improvements[key] = Math.round(improvement);
       totalImprovement += improvement;
       count++;
