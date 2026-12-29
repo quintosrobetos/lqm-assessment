@@ -55,9 +55,10 @@ export async function verifySession(sessionId) {
     const data = await r.json().catch(() => ({}));
     if (r.ok && data.ok) return { ok: true, token: data.token, products: data.products };
     if (data && data.pending) return { ok: false, pending: true };
-    if (r.status >= 500) return { ok: false, networkError: true };
-    return { ok: false };
-  } catch { return { ok: false, networkError: true }; }
+    const code = (data && data.error) ? String(data.error) : "http_" + r.status;
+    if (r.status >= 500) return { ok: false, networkError: true, code };
+    return { ok: false, code };
+  } catch { return { ok: false, networkError: true, code: "no_connection" }; }
 }
 
 // -> { ok:true, products } | { ok:false } | { ok:false, networkError:true }
