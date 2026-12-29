@@ -3,6 +3,7 @@ import BrainTraining from "./BrainTraining.jsx";
 import QuantumLiving from "./QuantumLiving.jsx";
 import html2canvas from "html2canvas";
 import LilQVideo from "./LilQVideo.jsx";
+import { getStoredToken, storeToken, clearToken, productsToUnlocks, productsToPaid, verifySession, checkAccess, requestRestore } from "./access.js";
 
 import {
   trackArchetypeResult,
@@ -16,38 +17,15 @@ const STRIPE_BRAIN = "https://buy.stripe.com/8x2eVfgJF4Q37RVb44a3u02";
 const STRIPE_VITAL = "https://buy.stripe.com/eVq5kF651gyLgorc88a3u03";
 const STRIPE_BUNDLE = "https://buy.stripe.com/dRm8wR3WT4Q30pt5JKa3u05";
 
-function getUnlocks() { try { return JSON.parse(localStorage.getItem("lqm_unlocks")||"{}"); } catch { return {}; } }
-function setUnlock(key) { const u=getUnlocks(); u[key]=true; localStorage.setItem("lqm_unlocks",JSON.stringify(u)); }
+// Unlocks now come ONLY from a signed token issued by the server after Stripe confirms payment.
+// The old browser-only "lqm_unlocks" switch is honoured solely on local/preview builds (test tools).
+function legacyUnlocks() { if(!TEST_TOOLS_ALLOWED) return {}; try { return JSON.parse(localStorage.getItem("lqm_unlocks")||"{}"); } catch { return {}; } }
+// Products the SERVER has confirmed in this page load. Starts empty, so nothing is unlocked until /api/check-access says so.
+let serverVerifiedProducts = [];
+function getUnlocks() { return { ...legacyUnlocks(), ...productsToUnlocks(serverVerifiedProducts) }; }
+function setUnlock(key) { if(!TEST_TOOLS_ALLOWED) return; const u=legacyUnlocks(); u[key]=true; localStorage.setItem("lqm_unlocks",JSON.stringify(u)); }
 
-const LQM_SECRET = 0xA3F72B;
-
-function lqmValidateCode(rawInput) {
-  const clean = rawInput.replace(/[-\s]/g,"").toUpperCase();
-  if (!clean.startsWith("LQM") || clean.length !== 12)
-    return { valid:false, reason:"Format should be LQM-XXXX-XXXXX" };
-  const data   = clean.slice(3);
-  const b36str = data.slice(0, 7);
-  const chkIn  = data.slice(7, 9);
-  const chkExpected = [...b36str].reduce((a,c,i) => (a + c.charCodeAt(0)*(i+1)) % 1296, 0);
-  if (parseInt(chkIn, 36) !== chkExpected)
-    return { valid:false, reason:"Invalid code — please check for typos" };
-  const raw   = parseInt(b36str, 36) ^ LQM_SECRET;
-  const perms = raw & 0xF;
-  const expDay = raw >> 4;
-  const today = Math.trunc(Date.now() / 86400000);
-  if (today > expDay)
-    return { valid: false, reason:"This code has expired — please contact lqm@lqmmethod.com" };
-  const used = JSON.parse(localStorage.getItem("lqm_used_codes")||"[]");
-  if (used.includes(clean))
-    return { valid: false, reason:"This code has already been used on this device" };
-  return {
-      valid: true,
-    report: (perms & 1) === 1,
-    neural: (perms & 2) === 2,
-    vital:  (perms & 4) === 4,
-    codeKey: clean,
-  };
-}
+// Restore codes were removed: purchases are restored by email via /api/restore.
 
 const FONTS=`@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Bebas+Neue&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap');`;
 const E_BLUE="#00C8FF",E_BLUE2="#0EA5E9",E_GLOW="rgba(0,200,255,0.15)";
@@ -338,6 +316,8 @@ export default function App() {
 
   const [activeView,setActiveView]=useState("hub");
   const [unlocks,setUnlocks]=useState(getUnlocks);
+  const mainPaidRef=useRef(false);            // true once the SERVER has confirmed the report purchase
+  const [payNotice,setPayNotice]=useState(null);
   const [showDeliveryGate,setShowDeliveryGate]=useState(false);
   const [deliveryRef,setDeliveryRef]=useState(null);
   const [deliveryTs,setDeliveryTs]=useState(null);
@@ -361,9 +341,53 @@ export default function App() {
   }
 
   useEffect(()=>{
+    let alive=true;
+    (async()=>{
     const params=new URLSearchParams(window.location.search);
-    const paid=params.get("paid");
+    const rawPaid=params.get("paid");
+    const sessionId=params.get("session_id");
+    const accessLink=params.get("access");
     const cancelled=params.get("cancelled");
+    let paid=null;
+    let keepUrl=false;
+    const noConfirm="We couldn't confirm that payment. If you were charged, email lqm@lqmmethod.com and we'll sort it out straight away.";
+
+    // (a) Sign-in link from a "restore purchase" email
+    if(accessLink){
+      const r=await checkAccess(accessLink);
+      if(r.ok) storeToken(accessLink);
+      else setPayNotice("That sign-in link isn't valid or has expired. Use Restore purchase to get a new one.");
+      window.history.replaceState({},"",window.location.pathname);
+    }
+
+    // (b) Back from Stripe: the SERVER asks Stripe whether this payment is real
+    if(rawPaid){
+      if(sessionId){
+        const r=await verifySession(sessionId);
+        if(r.ok){ storeToken(r.token); paid=productsToPaid(r.products); }
+        else if(r.pending||r.networkError){ keepUrl=true; setPayNotice("We're still confirming your payment. Please wait a moment, then refresh this page."); }
+        else setPayNotice(noConfirm);
+      } else setPayNotice(noConfirm);
+      if(!keepUrl && !paid) window.history.replaceState({},"",window.location.pathname);
+    }
+
+    // (c) Check the stored token with the server. Only this unlocks anything.
+    const tok=getStoredToken();
+    let verified=[];
+    if(tok){
+      const c=await checkAccess(tok);
+      if(c.ok) verified=c.products;
+      else if(!c.networkError) clearToken();   // server unreachable: keep the token, but unlock nothing until it can be checked
+    }
+    if(!alive) return;
+    mainPaidRef.current=verified.includes("main");
+    serverVerifiedProducts=verified;
+    setUnlocks(getUnlocks());
+    if(mainPaidRef.current && paid!=="main" && !JSON.parse(localStorage.getItem("lqm_delivery")||"{}").confirmed){
+      const rref="LQM-RST-"+Date.now().toString(36).toUpperCase();
+      const rts=new Date().toLocaleString("en-GB",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
+      localStorage.setItem("lqm_delivery",JSON.stringify({ref:rref,ts:rts,confirmed:true}));
+    }
 
     if(paid==="main"){
       const saved=JSON.parse(localStorage.getItem("lqm_pending_session")||"null");
@@ -388,8 +412,7 @@ export default function App() {
     }
 
     if(paid==="neural"||paid==="vital"||paid==="both"){
-      if(paid==="both"){ setUnlock("neural"); setUnlock("vital"); }
-      else { setUnlock(paid); }
+      setUnlocks(getUnlocks());
       const saved=JSON.parse(localStorage.getItem("lqm_session_state")||"null");
       if(saved&&saved.answers){
         const deliveryData=JSON.parse(localStorage.getItem("lqm_delivery")||"{}");
@@ -429,7 +452,7 @@ export default function App() {
     const delivery=localStorage.getItem("lqm_delivery");
     if(delivery&&phase==="landing"){
       const deliveryData=JSON.parse(delivery);
-      if(deliveryData.confirmed){
+      if(deliveryData.confirmed && (mainPaidRef.current||TEST_TOOLS_ALLOWED)){
         const savedAnswers=JSON.parse(localStorage.getItem("lqm_answers")||"null");
         if(savedAnswers&&savedAnswers.length>=10){
           setAnswers(savedAnswers);
@@ -451,6 +474,8 @@ export default function App() {
         }
       }
     }
+    })();
+    return ()=>{ alive=false; };
   },[]);
 
   function handleUnlockAddon(key) {
@@ -531,7 +556,7 @@ export default function App() {
             trackPatternDistribution(p);
             // Check if delivery already confirmed (e.g. restore code or previous purchase)
             const existingDelivery=JSON.parse(localStorage.getItem("lqm_delivery")||"{}");
-            if(existingDelivery.confirmed){
+            if(existingDelivery.confirmed && (mainPaidRef.current||TEST_TOOLS_ALLOWED)){
               // Already paid — skip teaser/payment, go straight to reveal
               setDeliveryRef(existingDelivery.ref||null);
               setDeliveryTs(existingDelivery.ts||null);
@@ -547,52 +572,19 @@ export default function App() {
     }
   };
 
-  function handleRestoreSuccess(result) {
-    const used = JSON.parse(localStorage.getItem("lqm_used_codes")||"[]");
-    used.push(result.codeKey);
-    localStorage.setItem("lqm_used_codes", JSON.stringify(used));
-    if (result.neural) setUnlock("neural");
-    if (result.vital)  setUnlock("vital");
-    if (result.report) {
-      const existing = JSON.parse(localStorage.getItem("lqm_delivery")||"{}");
-      if (!existing.confirmed) {
-        const ref = "LQM-RST-"+Date.now().toString(36).toUpperCase();
-        const ts = new Date().toLocaleString("en-GB",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
-        localStorage.setItem("lqm_delivery", JSON.stringify({ref,ts,confirmed:true}));
-      }
-    }
-    setUnlocks(getUnlocks());
-    setShowRestore(false);
-    if (result.report) {
-      const savedAnswers = JSON.parse(localStorage.getItem("lqm_answers")||"[]");
-      if (savedAnswers.length >= 10) {
-        const deliveryData = JSON.parse(localStorage.getItem("lqm_delivery")||"{}");
-        setAnswers(savedAnswers);
-        setCharType(calcType(savedAnswers));
-        setPatterns(calcPatterns(savedAnswers));
-        setDeliveryRef(deliveryData.ref || null);
-        setDeliveryTs(deliveryData.ts || null);
-        setPhase("paid");
-        setActiveView("report");
-        trackReturnVisit("restore_code");
-      } else {
-        // Answers lost but delivery confirmed via restore code.
-        // Send to quiz — quiz completion will detect confirmed delivery and skip payment.
-        const deliveryData = JSON.parse(localStorage.getItem("lqm_delivery")||"{}");
-        setDeliveryRef(deliveryData.ref || null);
-        setDeliveryTs(deliveryData.ts || null);
-        setPhase("quiz"); setQIdx(0); setSel(null);
-      }
-    }
-  }
-
-  if(showRestore) return <RestoreAccess onBack={()=>setShowRestore(false)} onSuccess={handleRestoreSuccess}/>;
+  if(showRestore) return <RestoreAccess onBack={()=>setShowRestore(false)}/>;
   if(activeAddon==="neural" && unlocks.neural) return <BrainTraining archetype={charType} onBack={()=>setActiveAddon(null)}/>;
   if(activeAddon==="vital"  && unlocks.vital)  return <QuantumLiving  archetype={charType} onBack={()=>setActiveAddon(null)}/>;
 
   return(
     <div style={{minHeight:"100vh",background:`radial-gradient(ellipse 90% 45% at 50% -5%,rgba(0,200,255,0.06) 0%,transparent 65%),${BG}`,fontFamily:"'Space Grotesk',sans-serif",color:WHITE,display:"flex",flexDirection:"column",alignItems:"center",padding:"0 16px 80px",position:"relative",overflow:"hidden"}}>
       <Particles/>
+      {payNotice && (
+        <div role="status" style={{position:"fixed",top:0,left:0,right:0,zIndex:10000,background:"#0D1830",borderBottom:"2px solid #FBBF24",padding:"14px 48px 14px 18px",color:"#FFFFFF",fontFamily:"'Space Grotesk',sans-serif",fontSize:15,lineHeight:1.5}}>
+          {payNotice}
+          <button onClick={()=>setPayNotice(null)} aria-label="Dismiss" style={{position:"absolute",top:8,right:12,background:"none",border:"none",color:"#FFFFFF",fontSize:24,cursor:"pointer"}}>×</button>
+        </div>
+      )}
       {!activeAddon && <>
         <div style={{width:"100%",borderBottom:`1px solid ${BORDER}`,padding:"13px 24px",display:"flex",alignItems:"center",justifyContent:"space-between",background:"rgba(7,15,30,0.88)",backdropFilter:"blur(14px)",position:"sticky",top:0,zIndex:100}}>
           <Logo size="sm"/>
@@ -669,65 +661,49 @@ function PrimaryBtn({onClick,children}){
   </button>);
 }
 
-function RestoreAccess({ onBack, onSuccess }) {
-  const [code, setCode]     = useState("");
-  const [error, setError]   = useState(null);
+function RestoreAccess({ onBack }) {
+  const [email, setEmail]   = useState("");
+  const [message, setMessage] = useState(null);
+  const [isError, setIsError] = useState(false);
   const [status, setStatus] = useState("idle");
-  function formatInput(raw) {
-    const clean = raw.replace(/[^A-Za-z0-9]/g,"").toUpperCase().slice(0,12);
-    if (clean.length <= 3)  return clean;
-    if (clean.length <= 7)  return clean.slice(0,3)+"-"+clean.slice(3);
-    return clean.slice(0,3)+"-"+clean.slice(3,7)+"-"+clean.slice(7);
+  const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+  async function handleSubmit() {
+    if (!valid || status === "sending") return;
+    setStatus("sending"); setMessage(null);
+    const r = await requestRestore(email.trim());
+    setIsError(!r.ok);
+    setMessage(r.message);
+    setStatus(r.ok ? "sent" : "idle");
   }
-  function handleChange(e) { setError(null); setCode(formatInput(e.target.value)); }
-  function handleSubmit() {
-    const result = lqmValidateCode(code);
-    if (!result.valid) { setError(result.reason); return; }
-    setStatus("success");
-    setTimeout(() => onSuccess(result), 1200);
-  }
-  const unlockLabel = (() => {
-    const clean = code.replace(/[-\s]/g,"").toUpperCase();
-    if (clean.length !== 12) return "your content";
-    try {
-      const data=clean.slice(3),b36=data.slice(0,7),raw=parseInt(b36,36)^LQM_SECRET,p=raw&0xF;
-      const parts=[];
-      if(p&1)parts.push("LQM Report");if(p&2)parts.push("Brain Training");if(p&4)parts.push("Quantum Living");
-      return parts.join(" + ")||"your content";
-    } catch { return "your content"; }
-  })();
   return (
-    <div style={{minHeight:"100vh",background:`radial-gradient(ellipse 80% 40% at 50% 0%,rgba(0,200,255,0.07),${BG})`,fontFamily:"'Space Grotesk',sans-serif",color:WHITE,display:"flex",flexDirection:"column",alignItems:"center",padding:"0 16px 80px"}}>
+    <div style={{minHeight:"100vh",background:`radial-gradient(ellipse 80% 40% at 50% 0%,rgba(0,200,255,0.07),${BG})`,fontFamily:"'Space Grotesk',sans-serif",color:WHITE,display:"flex",flexDirection:"column",alignItems:"center",padding:"0 24px 60px"}}>
       <div style={{width:"100%",borderBottom:`1px solid ${BORDER}`,padding:"13px 24px",display:"flex",alignItems:"center",background:"rgba(7,15,30,0.9)",backdropFilter:"blur(14px)",position:"sticky",top:0,zIndex:100}}>
-        <button onClick={onBack} style={{background:"rgba(0,200,255,0.07)",border:`1px solid ${BORDER}`,borderRadius:100,padding:"6px 16px",color:E_BLUE,fontSize:14,fontWeight:700,cursor:"pointer",fontFamily:"'Space Grotesk',sans-serif",letterSpacing:".06em"}}>← Back</button>
+        <button onClick={onBack} style={{background:"rgba(0,200,255,0.07)",border:`1px solid ${BORDER}`,borderRadius:100,padding:"6px 16px",color:E_BLUE,fontSize:14,fontWeight:700,cursor:"pointer",fontFamily:"'Space Grotesk',sans-serif"}}>← Back</button>
       </div>
-      <div style={{width:"100%",maxWidth:480,paddingTop:56,animation:"fadeUp .5s ease both"}}>
+      <div style={{width:"100%",maxWidth:480,paddingTop:56}}>
         <div style={{textAlign:"center",marginBottom:36}}>
           <div style={{fontSize:40,marginBottom:16}}>🔑</div>
-          <h1 style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:36,letterSpacing:2,color:WHITE,marginBottom:8}}>Restore Access</h1>
-          <p style={{fontSize:14,color:MUTED,lineHeight:1.7,maxWidth:360,margin:"0 auto"}}>Already purchased LQM? Enter your restore code below to unlock your content on this device. If you don't have a code, email <a href="mailto:lqm@lqmmethod.com" style={{color:E_BLUE,textDecoration:"none"}}>lqm@lqmmethod.com</a> with your Stripe reference.</p>
+          <h1 style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:36,letterSpacing:2,color:WHITE,marginBottom:8}}>Restore Purchase</h1>
+          <p style={{fontSize:14,color:MUTED,lineHeight:1.7,maxWidth:360,margin:"0 auto"}}>Already purchased LQM? Enter the email you paid with and we'll send you a link that restores your content on this device.</p>
         </div>
-        {status === "success" ? (
-          <div style={{background:"rgba(52,211,153,0.08)",border:"1px solid rgba(52,211,153,0.3)",borderRadius:16,padding:"32px 24px",textAlign:"center",animation:"fadeUp .3s ease both"}}>
-            <div style={{fontSize:40,marginBottom:12}}>✓</div>
-            <p style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:26,letterSpacing:1.5,color:"#34D399",marginBottom:8}}>Access Restored</p>
-            <p style={{fontSize:14,color:MUTED}}>{unlockLabel} unlocked — loading now…</p>
+        {status === "sent" ? (
+          <div style={{background:"rgba(52,211,153,0.08)",border:"1px solid rgba(52,211,153,0.3)",borderRadius:16,padding:"32px 24px",textAlign:"center"}}>
+            <div style={{fontSize:40,marginBottom:12}}>✉️</div>
+            <p style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:26,letterSpacing:1.5,color:"#34D399",marginBottom:8}}>Check Your Inbox</p>
+            <p style={{fontSize:14,color:MUTED,lineHeight:1.7}}>{message}</p>
           </div>
         ) : (
           <div style={{background:PANEL,border:`1px solid ${BORDER2}`,borderRadius:16,padding:"28px 24px"}}>
-            <p style={{fontSize:12,fontWeight:700,color:DIMMED,letterSpacing:".14em",textTransform:"uppercase",marginBottom:10}}>Your Restore Code</p>
-            <input value={code} onChange={handleChange} onKeyDown={e=>e.key==="Enter"&&handleSubmit()} placeholder="LQM-XXXX-XXXXX" spellCheck={false} autoComplete="off" style={{width:"100%",background:"rgba(0,200,255,0.04)",border:`1.5px solid ${error?"#EF4444":code.length===15?"rgba(0,200,255,0.55)":BORDER2}`,borderRadius:10,padding:"14px 16px",fontFamily:"'Space Grotesk',sans-serif",fontSize:22,fontWeight:700,letterSpacing:".12em",color:error?"#EF4444":E_BLUE,outline:"none",transition:"border-color .2s",textAlign:"center"}}/>
-            <div style={{display:"flex",justifyContent:"space-between",marginTop:6,marginBottom:16}}>
-              <p style={{fontSize:14,color:error?"#EF4444":MUTED}}>{error||"Format: LQM-XXXX-XXXXX"}</p>
-              <p style={{fontSize:13,color:code.replace(/-/g,"").length===12?"rgba(52,211,153,0.7)":DIMMED,fontWeight:700}}>{code.replace(/-/g,"").length}/12</p>
-            </div>
-            <button onClick={handleSubmit} disabled={code.replace(/-/g,"").length!==12} style={{width:"100%",padding:"14px",borderRadius:100,background:code.replace(/-/g,"").length===12?E_BLUE:"rgba(0,200,255,0.12)",border:"none",cursor:code.replace(/-/g,"").length===12?"pointer":"default",color:code.replace(/-/g,"").length===12?BG:"rgba(0,200,255,0.3)",fontFamily:"'Space Grotesk',sans-serif",fontWeight:800,fontSize:15,letterSpacing:".08em",transition:"all .2s"}}>Unlock My Content</button>
-            <p style={{fontSize:14,color:MUTED,textAlign:"center",marginTop:16,lineHeight:1.7}}>Codes are single-use and expire after 30 days.<br/>They are linked to your purchase record and cannot be shared.</p>
+            <p style={{fontSize:12,fontWeight:700,color:DIMMED,letterSpacing:".14em",textTransform:"uppercase",marginBottom:10}}>Email Used At Checkout</p>
+            <input type="email" value={email} onChange={e=>{setEmail(e.target.value);setMessage(null);}} onKeyDown={e=>e.key==="Enter"&&handleSubmit()} placeholder="you@example.com" autoComplete="email" style={{width:"100%",background:"rgba(0,200,255,0.04)",border:`1px solid ${BORDER}`,borderRadius:10,padding:"14px 16px",color:WHITE,fontSize:16,fontFamily:"'Space Grotesk',sans-serif",boxSizing:"border-box"}}/>
+            <p style={{fontSize:14,color:isError?"#EF4444":MUTED,marginTop:8,marginBottom:16,minHeight:20}}>{message||" "}</p>
+            <button onClick={handleSubmit} disabled={!valid||status==="sending"} style={{width:"100%",padding:"14px",borderRadius:100,background:valid?E_BLUE:"rgba(0,200,255,0.12)",border:"none",color:valid?BG:DIMMED,fontSize:16,fontWeight:800,cursor:valid?"pointer":"default",fontFamily:"'Space Grotesk',sans-serif"}}>{status==="sending"?"Sending…":"Email Me A Sign-In Link"}</button>
+            <p style={{fontSize:14,color:MUTED,textAlign:"center",marginTop:16,lineHeight:1.7}}>The link works for 30 days.<br/>Check your spam folder if it doesn't arrive.</p>
           </div>
         )}
         <div style={{marginTop:24,background:"rgba(255,255,255,0.02)",border:`1px solid ${BORDER2}`,borderRadius:12,padding:"16px 18px"}}>
-          <p style={{fontSize:13,fontWeight:700,color:MUTED,letterSpacing:".1em",textTransform:"uppercase",marginBottom:6}}>Don't have a code?</p>
-          <p style={{fontSize:13,color:MUTED,lineHeight:1.7}}>Email <a href="mailto:lqm@lqmmethod.com" style={{color:E_BLUE,textDecoration:"none",fontWeight:700}}>lqm@lqmmethod.com</a> and include your Stripe payment reference number. We'll generate a restore code and send it back within 48 hours.</p>
+          <p style={{fontSize:13,fontWeight:700,color:MUTED,letterSpacing:".1em",textTransform:"uppercase",marginBottom:6}}>Need help?</p>
+          <p style={{fontSize:13,color:MUTED,lineHeight:1.7}}>Email <a href="mailto:lqm@lqmmethod.com" style={{color:E_BLUE,textDecoration:"none",fontWeight:700}}>lqm@lqmmethod.com</a> and include the email you paid with.</p>
         </div>
       </div>
     </div>
