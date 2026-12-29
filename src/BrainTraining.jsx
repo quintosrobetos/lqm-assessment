@@ -2,7 +2,7 @@
 // LQM BRAIN TRAINING — 6 Science-Backed Cognitive Challenges
 // ════════════════════════════════════════════════════════════════════════════
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useLayoutEffect, useRef } from "react";
 import { 
   getChallengeData, 
   enrollInChallenge, 
@@ -104,29 +104,29 @@ function playMissSound() {
 }
 
 // ── Brand palette ─────────────────────────────────────────────────────────
-const BG      = "#070F1E";
-const DARK    = "#0D1830";
-const DARK2   = "#111E38";
-const PANEL   = "rgba(255,255,255,0.045)";
-const BORDER  = "rgba(0,200,255,0.18)";
-const BORDER2 = "rgba(255,255,255,0.08)";
-const WHITE   = "#FFFFFF";
-const MUTED   = "rgba(255,255,255,0.82)";
-const DIMMED  = "rgba(255,255,255,0.55)";
-const E_BLUE  = "#00C8FF";
-const E_BLUE2 = "#0EA5E9";
-const GREEN   = "#34D399";
-const AMBER   = "#FBBF24";
-const RED     = "#F87171";
-const VIOLET  = "#A78BFA";
-const PURPLE  = "#8B5CF6";
+const BG      = "#F4F7FB";
+const DARK    = "#FFFFFF";
+const DARK2   = "#EEF3FA";
+const PANEL   = "#FFFFFF";
+const BORDER  = "rgba(0,95,143,0.30)";
+const BORDER2 = "rgba(11,21,48,0.14)";
+const WHITE   = "#0B1530";
+const MUTED   = "#26304D";
+const DIMMED  = "#3E4966";
+const E_BLUE  = "#004E7C";
+const E_BLUE2 = "#003F66";
+const GREEN   = "#05563F";
+const AMBER   = "#92400E";
+const RED     = "#B91C1C";
+const VIOLET  = "#6D28D9";
+const PURPLE  = "#6D28D9";
 
 // ── Difficulty settings ───────────────────────────────────────────────────
 const DIFFICULTY = {
   beginner: {
     name: "Beginner",
     desc: "Gentler pace, more time to respond. Perfect for getting started.",
-    color: "#34D399",
+    color: "#047857",
     stroop: { time: 60, rounds: 15 },
     nback: { n: 1, length: 10, display: 2000, isi: 700 },
     matrix: { hints: 2, puzzles: 3 },
@@ -137,7 +137,7 @@ const DIFFICULTY = {
   standard: {
     name: "Standard",
     desc: "The original experience. Balanced challenge for most people.",
-    color: "#00C8FF",
+    color: "#004E7C",
     stroop: { time: 45, rounds: 18 },
     nback: { n: 2, length: 14, display: 1700, isi: 500 },
     matrix: { hints: 1, puzzles: 4 },
@@ -148,7 +148,7 @@ const DIFFICULTY = {
   advanced: {
     name: "Advanced",
     desc: "Faster pace, tighter timing. For experienced users seeking maximum challenge.",
-    color: "#A78BFA",
+    color: "#6D28D9",
     stroop: { time: 35, rounds: 20 },
     nback: { n: 3, length: 16, display: 1400, isi: 400 },
     matrix: { hints: 0, puzzles: 4 },
@@ -160,11 +160,11 @@ const DIFFICULTY = {
 
 // ── Neural levels ─────────────────────────────────────────────────────────
 const LEVELS = [
-  { name:"Initiate",     min:0,    color:"#64748B" },
-  { name:"Analyst",      min:300,  color:"#38BDF8" },
-  { name:"Strategist",   min:700,  color:"#34D399" },
-  { name:"Architect",    min:1400, color:"#FBBF24" },
-  { name:"Quantum Mind", min:2500, color:"#A78BFA" },
+  { name:"Initiate",     min:0,    color:"#475569" },
+  { name:"Analyst",      min:300,  color:"#0369A1" },
+  { name:"Strategist",   min:700,  color:"#047857" },
+  { name:"Architect",    min:1400, color:"#B45309" },
+  { name:"Quantum Mind", min:2500, color:"#6D28D9" },
 ];
 function getLevel(xp){ return [...LEVELS].reverse().find(l=>xp>=l.min)||LEVELS[0]; }
 
@@ -184,10 +184,10 @@ const DAILY_ACTIONS = [
 
 // ── Stroop data ───────────────────────────────────────────────────────────
 const STROOP_COLORS = [
-  { name:"RED",   hex:"#EF4444" },
-  { name:"BLUE",  hex:"#3B82F6" },
-  { name:"GREEN", hex:"#22C55E" },
-  { name:"AMBER", hex:"#F59E0B" },
+  { name:"RED",   hex:"#DC2626" },
+  { name:"BLUE",  hex:"#2563EB" },
+  { name:"GREEN", hex:"#15803D" },
+  { name:"AMBER", hex:"#C2410C" },
 ];
 function genStroopRound(){
   const ink  = STROOP_COLORS[Math.floor(Math.random()*STROOP_COLORS.length)];
@@ -243,7 +243,7 @@ const PATTERN_PUZZLES = [
 
 // ── Reaction shapes/colors ────────────────────────────────────────────────
 const REACTION_SHAPES = ["circle","square","diamond","triangle"];
-const REACTION_COLORS = ["#EF4444","#3B82F6","#22C55E","#F59E0B","#A78BFA"];
+const REACTION_COLORS = ["#EF4444","#3B82F6","#22C55E","#F59E0B","#6D28D9"];
 
 // ── Cognitive Switch items ────────────────────────────────────────────────
 const SWITCH_ITEMS = [
@@ -257,19 +257,19 @@ const SWITCH_ITEMS = [
 
 // ── Archetype personalisation ─────────────────────────────────────────────
 const ARCHETYPE_DATA = {
-  A: { name:"Systems Architect", color:"#00C8FF",
+  A: { name:"Systems Architect", color:"#004E7C",
     neuralProfile:"Systems Architects excel at pattern recognition and logical sequencing — your Matrix and Stroop scores reflect this natural precision.",
     strengths:{"Stroop Challenge":"Your executive control is strong — you can override automatic responses. This is the same mental muscle that lets you stay systematic under pressure.","2-Back Test":"Working memory is your architecture. The ability to hold and update multiple information streams simultaneously underpins your systems thinking.","Pattern Matrix":"Visual logic is where your mind is most at home. Abstract rule-finding mirrors how you instinctively approach complex problems.","Reaction Velocity":"Systems types can overthink reactive decisions. If your reaction time was slower here, that's the same pattern showing up in real decisions.","Cognitive Switch":"Rule-switching is your edge — or your gap. Systems Architects who resist switching rules in real life miss adaptive opportunities.","Neural Defense":"Sustained attention under pressure is trainable. Systems minds that treat every wave as a distinct system perform better than those trying to 'win' the whole game."},
     dailyEdge:"Your quantum edge today: build one system that eliminates a decision you currently make by willpower alone." },
-  B: { name:"Deep Learner", color:"#38BDF8",
+  B: { name:"Deep Learner", color:"#0369A1",
     neuralProfile:"Deep Learners show strong working memory and pattern depth — but may sacrifice speed for accuracy. Your 2-Back and Matrix scores are your cognitive signature.",
     strengths:{"Stroop Challenge":"Deep Learners often outperform here — your capacity to process conflicting information without rushing is a genuine edge.","2-Back Test":"This is your natural domain. Holding multiple layers of information, updating and comparing — this is how your mind works when it's reading, researching, analysing.","Pattern Matrix":"Abstract reasoning at depth is your strongest cognitive instrument. You don't just find patterns — you understand the logic beneath them.","Reaction Velocity":"This may be your lowest score — and that's the data. Deep Learners can over-process before acting. Speed of first instinct is a trainable skill.","Cognitive Switch":"Switching rules requires releasing the current frame of reference. Deep Learners who struggle here may also resist pivoting on research they've invested in.","Neural Defense":"The game-like format may feel trivial compared to 'serious' challenges. That resistance is the data. Flow under pressure without intellectual validation is a muscle worth building."},
     dailyEdge:"Your quantum edge today: take the first action on something you've been researching. 70% of information is enough. The rest is field data." },
-  C: { name:"Relational Catalyst", color:"#34D399",
+  C: { name:"Relational Catalyst", color:"#047857",
     neuralProfile:"Relational Catalysts bring high emotional processing capacity — your Focus Filter and Cognitive Switch scores reflect your sensitivity to contextual shifts.",
     strengths:{"Stroop Challenge":"Social reading requires the same conflict resolution as the Stroop — you process emotional cues and spoken words simultaneously every day. That's this skill applied.","2-Back Test":"Relational working memory — tracking who said what, who needs what — is a unique form of N-Back. Your score reflects this capacity.","Pattern Matrix":"Pattern Matrix is a solo, emotionally neutral task — notice if your score dips here. The absence of social context can reduce Relational motivation.","Reaction Velocity":"Your interpersonal sensitivity makes you fast at reading emotional tone shifts. Does this translate to visual reaction speed? Compare your results.","Cognitive Switch":"Switching between contexts — professional to personal, supportive to assertive — is something you do naturally. Your score here should reflect that strength.","Neural Defense":"Sustained solo performance without external validation is harder for Relational types. If this felt draining, that's meaningful data about your motivational architecture."},
     dailyEdge:"Your quantum edge today: tell one person specifically what you're working to improve. Verbal commitment is your highest-leverage accountability tool." },
-  D: { name:"Visionary Pioneer", color:"#A78BFA",
+  D: { name:"Visionary Pioneer", color:"#6D28D9",
     neuralProfile:"Visionary Pioneers show high creative reasoning — your Conceptual and Pattern scores reflect divergent thinking. Speed and consistency are the areas to develop.",
     strengths:{"Stroop Challenge":"Visionaries who resist convention do well here — the ability to ignore the obvious answer and trust a different response mirrors creative thinking.","2-Back Test":"If this was your lowest score, that's meaningful data. Sustained, repetitive tracking without novelty is the opposite of what drives Visionaries. That's the gap to train.","Pattern Matrix":"Abstract visual reasoning is a Visionary strength — you think in concepts and futures. This task speaks your language.","Reaction Velocity":"Visionaries have fast instinct but can second-guess it. Your first response is often right. Your score here measures whether you trusted it.","Cognitive Switch":"Switching rules is natural for Visionaries — you reframe constantly. The challenge is switching when mid-flow on a creative idea. That's the real-world version of this test.","Neural Defense":"This is the most game-like challenge. Visionaries often excel here because the novelty and flow are motivating. Use this as evidence that sustained performance doesn't require 'important' stakes."},
     dailyEdge:"Your quantum edge today: identify the one open project closest to completion. Give it 90 uninterrupted minutes before starting anything new." },
@@ -290,7 +290,7 @@ function GlobalStyles(){
       @keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
       @keyframes popIn{0%{transform:scale(0.8);opacity:0;}100%{transform:scale(1);opacity:1;}}
       @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
-      @keyframes scaleIn{from{transform:scale(1.15);opacity:0;}to{transform:scale(1);opacity:1;}}@keyframes flamePulse{0%,100%{filter:drop-shadow(0 0 2px #00C8FF) drop-shadow(0 0 5px rgba(0,200,255,0.35));transform:scaleY(1);}40%{filter:drop-shadow(0 0 5px #00C8FF) drop-shadow(0 0 14px rgba(0,200,255,0.65)) drop-shadow(0 0 26px rgba(0,200,255,0.25));transform:scaleY(1.06);}70%{filter:drop-shadow(0 0 3px #00C8FF) drop-shadow(0 0 8px rgba(0,200,255,0.45));transform:scaleY(0.97);}}@keyframes atomGlow{0%,100%{filter:drop-shadow(0 0 3px rgba(0,200,255,0.6)) drop-shadow(0 0 1px #fff);}50%{filter:drop-shadow(0 0 8px rgba(0,200,255,1)) drop-shadow(0 0 18px rgba(0,200,255,0.45)) drop-shadow(0 0 2px #fff);}}
+      @keyframes scaleIn{from{transform:scale(1.15);opacity:0;}to{transform:scale(1);opacity:1;}}@keyframes flamePulse{0%,100%{filter:drop-shadow(0 0 2px #004E7C) drop-shadow(0 0 5px rgba(0,78,124,0.35));transform:scaleY(1);}40%{filter:drop-shadow(0 0 5px #004E7C) drop-shadow(0 0 14px rgba(0,78,124,0.65)) drop-shadow(0 0 26px rgba(0,78,124,0.25));transform:scaleY(1.06);}70%{filter:drop-shadow(0 0 3px #004E7C) drop-shadow(0 0 8px rgba(0,78,124,0.45));transform:scaleY(0.97);}}@keyframes atomGlow{0%,100%{filter:drop-shadow(0 0 3px rgba(0,78,124,0.6)) drop-shadow(0 0 1px #fff);}50%{filter:drop-shadow(0 0 8px rgba(0,78,124,1)) drop-shadow(0 0 18px rgba(0,78,124,0.45)) drop-shadow(0 0 2px #fff);}}
       .fu{animation:fadeUp .5s ease both;}
       .fu1{animation:fadeUp .5s .08s ease both;}
       .fu2{animation:fadeUp .5s .18s ease both;}
@@ -332,7 +332,7 @@ const SCIENCE_CARDS = [
     science:"Task-switching ability, researched extensively by Monsell (2003), is a core component of executive function. Switching between active rules creates a measurable 'switch cost' — a brief delay and increased error rate as the brain reconfigures. People with high cognitive flexibility show significantly smaller switch costs. This skill directly predicts performance in dynamic, ambiguous, high-stakes environments.",
     task:"A shape in a colour will be shown. The active rule changes mid-task. When the rule is SHAPE — tap the button matching the shape. When the rule is COLOUR — tap the button matching the colour. The rule switches without warning.",
     metric:"Brain region trained: Anterior cingulate cortex · Prefrontal cortex · Cognitive flexibility" },
-  { round:6, icon:"🛡️", name:"Neural Defense", tag:"Sustained Attention", color:"#8B5CF6",
+  { round:6, icon:"🛡️", name:"Neural Defense", tag:"Sustained Attention", color:"#6D28D9",
     headline:"Real-time visual tracking and reaction under sustained pressure.",
     science:"Action video game research by Bavelier et al. (2003, 2012) demonstrates significant improvements in visual attention, multiple object tracking, and reaction time. Unlike isolated reaction tests, sustained gameplay requires continuous vigilance, spatial prediction, and rapid target acquisition — training the brain's attentional networks under dynamic conditions. This transfers to real-world performance in high-stakes, fast-moving environments.",
     task:"Shapes fall from above in three waves of increasing speed. Move your shield left and right to aim beneath them, then tap to fire and destroy each shape before it reaches the bottom. Don't let any escape — every miss breaks your combo and costs accuracy. This trains your brain's sustained attention, spatial prediction and rapid target acquisition under real pressure.",
@@ -344,7 +344,7 @@ function DifficultySelection({onSelect}){
   return(
     <div style={{animation:"fadeUp .6s ease both",maxWidth:520,margin:"0 auto"}}>
       <div style={{textAlign:"center",marginBottom:40}}>
-        <p style={{fontSize:14,fontWeight:700,color:E_BLUE,letterSpacing:".12em",textTransform:"uppercase",marginBottom:12}}>⚡ Choose Your Challenge Level</p>
+        <p style={{fontSize:16,fontWeight:700,color:E_BLUE,letterSpacing:".12em",textTransform:"uppercase",marginBottom:12}}>⚡ Choose Your Challenge Level</p>
         <h1 style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:"clamp(32px,7vw,48px)",letterSpacing:2,color:WHITE,marginBottom:12}}>Brain Training</h1>
         <p style={{fontFamily:"'Crimson Pro',serif",fontStyle:"italic",fontSize:18,color:MUTED,lineHeight:1.75}}>Select the difficulty that feels right for you. You can always change this later.</p>
       </div>
@@ -361,13 +361,13 @@ function DifficultySelection({onSelect}){
               <span style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:26,letterSpacing:2,color:diff.color}}>{diff.name}</span>
               <span style={{fontSize:24}}>→</span>
             </div>
-            <p style={{fontSize:16,color:MUTED,lineHeight:1.65,margin:0}}>{diff.desc}</p>
+            <p style={{fontSize:17,color:MUTED,lineHeight:1.65,margin:0}}>{diff.desc}</p>
           </button>
         ))}
       </div>
 
-      <div style={{marginTop:32,padding:"18px 20px",background:"rgba(255,255,255,0.03)",border:`1px solid ${BORDER2}`,borderRadius:12}}>
-        <p style={{fontSize:14,color:DIMMED,lineHeight:1.7,margin:0,textAlign:"center"}}>
+      <div style={{marginTop:32,padding:"18px 20px",background:"rgba(11,21,48,0.03)",border:`1px solid ${BORDER2}`,borderRadius:12}}>
+        <p style={{fontSize:16,color:DIMMED,lineHeight:1.7,margin:0,textAlign:"center"}}>
           <strong style={{color:MUTED}}>Not sure?</strong> Start with <span style={{color:E_BLUE,fontWeight:600}}>Standard</span>. You'll know within a few rounds if you want more challenge or a gentler pace.
         </p>
       </div>
@@ -388,7 +388,7 @@ function FlameIcon({size=16}) {
         transformOrigin:"center bottom",
         animation:"flamePulse 1.9s ease-in-out infinite"}}>
       <path d="M7.5 1C7.5 1 4.5 4.5 4.5 8C4.5 8 3 6 3.5 3.5C1 5.5 1 9.5 3 11.5C2 13 2 15 3 16.5C4.2 18.5 5.8 19.5 7.5 19.5C9.2 19.5 10.8 18.5 12 16.5C13 15 13 13 12 11.5C14 9.5 14 5.5 11.5 3.5C12 6 10.5 8 10.5 8C10.5 4.5 7.5 1 7.5 1Z"
-        fill="#7DD3FC" opacity="0.92"/>
+        fill="#0369A1" opacity="0.92"/>
       <path d="M7.5 8C7.5 8 6 10 6 12C6 12 5 11 5.5 9.5C4 11 4.5 13.5 6 15C6.5 16 7 17 7.5 17C8 17 8.5 16 9 15C10.5 13.5 11 11 9.5 9.5C10 11 9 12 9 12C9 10 7.5 8 7.5 8Z"
         fill="#FFFFFF" opacity="0.96"/>
     </svg>
@@ -401,14 +401,14 @@ function AtomIcon({size=16}) {
     <svg width={size} height={size} viewBox="0 0 24 24"
       style={{display:"inline-block",verticalAlign:"middle",flexShrink:0,
         animation:"atomGlow 2.4s ease-in-out infinite"}}>
-      <ellipse cx="12" cy="12" rx="10.5" ry="3.8" fill="none" stroke="#00C8FF" strokeWidth="1.1" opacity="0.85"/>
-      <ellipse cx="12" cy="12" rx="10.5" ry="3.8" fill="none" stroke="#7DD3FC" strokeWidth="0.9" opacity="0.65" transform="rotate(60 12 12)"/>
-      <ellipse cx="12" cy="12" rx="10.5" ry="3.8" fill="none" stroke="#BAE6FD" strokeWidth="0.8" opacity="0.50" transform="rotate(120 12 12)"/>
-      <circle cx="22.5" cy="12" r="1.6" fill="#00C8FF" opacity="0.9"/>
-      <circle cx="7.25" cy="5.05" r="1.4" fill="#7DD3FC" opacity="0.78"/>
-      <circle cx="7.25" cy="18.95" r="1.3" fill="#BAE6FD" opacity="0.65"/>
+      <ellipse cx="12" cy="12" rx="10.5" ry="3.8" fill="none" stroke="#004E7C" strokeWidth="1.1" opacity="0.85"/>
+      <ellipse cx="12" cy="12" rx="10.5" ry="3.8" fill="none" stroke="#0369A1" strokeWidth="0.9" opacity="0.65" transform="rotate(60 12 12)"/>
+      <ellipse cx="12" cy="12" rx="10.5" ry="3.8" fill="none" stroke="#075985" strokeWidth="0.8" opacity="0.50" transform="rotate(120 12 12)"/>
+      <circle cx="22.5" cy="12" r="1.6" fill="#004E7C" opacity="0.9"/>
+      <circle cx="7.25" cy="5.05" r="1.4" fill="#0369A1" opacity="0.78"/>
+      <circle cx="7.25" cy="18.95" r="1.3" fill="#075985" opacity="0.65"/>
       <circle cx="12" cy="12" r="2.6" fill="#FFFFFF" opacity="0.98"/>
-      <circle cx="12" cy="12" r="1.4" fill="#00C8FF" opacity="0.5"/>
+      <circle cx="12" cy="12" r="1.4" fill="#004E7C" opacity="0.5"/>
     </svg>
   );
 }
@@ -541,29 +541,29 @@ export default function BrainTraining({ onBack, archetype }){
   function startProtocol(){ setIsQuickPlay(false); setRound(0); setScores([]); setScreen("science"); }
 
   return(
-    <div style={{minHeight:"100vh",background:`radial-gradient(ellipse 70% 35% at 50% 0%,rgba(0,200,255,0.07) 0%,transparent 55%),${BG}`,fontFamily:"'Space Grotesk',sans-serif",color:WHITE,display:"flex",flexDirection:"column",alignItems:"center",padding:"0 0 60px"}}>
+    <div style={{minHeight:"100vh",background:`radial-gradient(ellipse 70% 35% at 50% 0%,rgba(0,78,124,0.07) 0%,transparent 55%),${BG}`,fontFamily:"'Space Grotesk',sans-serif",color:WHITE,display:"flex",flexDirection:"column",alignItems:"center",padding:"0 0 60px"}}>
       <GlobalStyles/>
       {/* Header */}
-      <div style={{width:"100%",borderBottom:`1px solid ${BORDER}`,padding:"11px 20px",display:"flex",alignItems:"center",justifyContent:"space-between",background:"rgba(7,15,30,0.92)",backdropFilter:"blur(16px)",position:"sticky",top:0,zIndex:100}}>
-        <button onClick={onBack} style={{background:"rgba(0,200,255,0.07)",border:"1px solid rgba(0,200,255,0.32)",borderRadius:100,padding:"7px 18px",color:E_BLUE,fontSize:13,fontWeight:700,cursor:"pointer",fontFamily:"'Space Grotesk',sans-serif",letterSpacing:".04em",transition:"all .18s"}} onMouseEnter={e=>{e.currentTarget.style.background="rgba(0,200,255,0.16)";e.currentTarget.style.borderColor="rgba(0,200,255,0.65)";}} onMouseLeave={e=>{e.currentTarget.style.background="rgba(0,200,255,0.07)";e.currentTarget.style.borderColor="rgba(0,200,255,0.32)";}}>← Back</button>
+      <div style={{width:"100%",borderBottom:`1px solid ${BORDER}`,padding:"11px 20px",display:"flex",alignItems:"center",justifyContent:"space-between",background:"rgba(244,247,251,0.92)",backdropFilter:"blur(16px)",position:"sticky",top:0,zIndex:100}}>
+        <button onClick={onBack} style={{background:"rgba(0,78,124,0.07)",border:"1px solid rgba(0,78,124,0.32)",borderRadius:100,padding:"7px 18px",color:E_BLUE,fontSize:15,fontWeight:700,cursor:"pointer",fontFamily:"'Space Grotesk',sans-serif",letterSpacing:".04em",transition:"all .18s"}} onMouseEnter={e=>{e.currentTarget.style.background="rgba(0,78,124,0.16)";e.currentTarget.style.borderColor="rgba(0,78,124,0.65)";}} onMouseLeave={e=>{e.currentTarget.style.background="rgba(0,78,124,0.07)";e.currentTarget.style.borderColor="rgba(0,78,124,0.32)";}}>← Back</button>
         <div style={{display:"flex",alignItems:"center",gap:7}}>
           <span style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:19,letterSpacing:2,color:WHITE}}>LQM</span>
-          <span style={{fontSize:14,color:E_BLUE,fontWeight:700,letterSpacing:".12em"}}>BRAIN TRAINING</span>
+          <span style={{fontSize:16,color:E_BLUE,fontWeight:700,letterSpacing:".12em"}}>BRAIN TRAINING</span>
         </div>
         <div style={{display:"flex",alignItems:"center",gap:12}}>
-          {streak>0&&<span style={{fontSize:15,color:AMBER,fontWeight:700}}><FlameIcon size={15}/>{streak}</span>}
-          <span style={{fontSize:14,color:level.color,fontWeight:700}}>{totalXP} XP</span>
+          {streak>0&&<span style={{fontSize:16,color:AMBER,fontWeight:700}}><FlameIcon size={15}/>{streak}</span>}
+          <span style={{fontSize:16,color:level.color,fontWeight:700}}>{totalXP} XP</span>
           {/* ── Voice narration toggle ── */}
           <button
             onClick={toggleSound}
             title={soundOn ? "Turn voice off" : "Turn voice on"}
             style={{
-              background: soundOn ? "rgba(0,200,255,0.1)" : "rgba(255,255,255,0.05)",
-              border: `1px solid ${soundOn ? "rgba(0,200,255,0.35)" : "rgba(255,255,255,0.12)"}`,
+              background: soundOn ? "rgba(0,78,124,0.1)" : "rgba(11,21,48,0.05)",
+              border: `1px solid ${soundOn ? "rgba(0,78,124,0.35)" : "rgba(11,21,48,0.12)"}`,
               borderRadius:100, width:34, height:34,
               display:"flex", alignItems:"center", justifyContent:"center",
               cursor:"pointer", transition:"all .2s", flexShrink:0,
-              fontSize:16,
+              fontSize:17,
             }}
           >
             {soundOn ? "🔊" : "🔇"}
@@ -615,11 +615,11 @@ function Intro({onStart,onQuickPlay,xp,streak,level,userData,challengeData,onVie
 
       {/* ── 1. HERO ─────────────────────────────────────────────────────── */}
       <div className="fu" style={{textAlign:"center",marginBottom:28}}>
-        <p style={{fontSize:12,fontWeight:700,letterSpacing:".2em",textTransform:"uppercase",color:E_BLUE,marginBottom:14}}>⚡ Daily Neural Protocol</p>
+        <p style={{fontSize:14,fontWeight:700,letterSpacing:".2em",textTransform:"uppercase",color:E_BLUE,marginBottom:14}}>⚡ Daily Neural Protocol</p>
         <h1 style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:"clamp(38px,8vw,60px)",letterSpacing:2,color:WHITE,lineHeight:1.0,marginBottom:16}}>
           Train Your<br/><span style={{color:E_BLUE}}>Quantum Mind</span>
         </h1>
-        <p style={{fontFamily:"'Crimson Pro',serif",fontStyle:"italic",fontSize:18,color:"rgba(255,255,255,0.92)",lineHeight:1.75,maxWidth:340,margin:"0 auto",textShadow:"0 0 20px rgba(0,200,255,0.15)",animation:"pulse 3.5s ease-in-out infinite"}}>
+        <p style={{fontFamily:"'Crimson Pro',serif",fontStyle:"italic",fontSize:18,color:"rgba(11,21,48,0.92)",lineHeight:1.75,maxWidth:340,margin:"0 auto",textShadow:"none",animation:"none"}}>
           "The exercised brain builds new neural pathways throughout life. Consistency compounds."
         </p>
       </div>
@@ -629,14 +629,14 @@ function Intro({onStart,onQuickPlay,xp,streak,level,userData,challengeData,onVie
         style={{width:"100%",border:"none",borderRadius:100,padding:"18px",fontSize:17,fontWeight:700,
           fontFamily:"'Space Grotesk',sans-serif",cursor:"pointer",letterSpacing:".06em",
           background:`linear-gradient(135deg,${E_BLUE2},${E_BLUE})`,color:BG,
-          boxShadow:`0 8px 32px rgba(0,200,255,0.28)`,transition:"all .2s",marginBottom:12}}
-        onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-2px)";e.currentTarget.style.boxShadow=`0 16px 44px rgba(0,200,255,0.4)`;}}
-        onMouseLeave={e=>{e.currentTarget.style.transform="translateY(0)";e.currentTarget.style.boxShadow=`0 8px 32px rgba(0,200,255,0.28)`;}}>
+          boxShadow:`0 8px 32px rgba(0,78,124,0.28)`,transition:"all .2s",marginBottom:12}}
+        onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-2px)";e.currentTarget.style.boxShadow=`0 16px 44px rgba(0,78,124,0.4)`;}}
+        onMouseLeave={e=>{e.currentTarget.style.transform="translateY(0)";e.currentTarget.style.boxShadow=`0 8px 32px rgba(0,78,124,0.28)`;}}>
         ⚡ Begin Full Protocol →
       </button>
 
       {/* ── 2b. BENCHMARK CONTEXT — sets expectation before they start ──── */}
-      <p style={{textAlign:"center",fontSize:15,color:MUTED,letterSpacing:".04em",marginBottom:12,marginTop:-2}}>
+      <p style={{textAlign:"center",fontSize:16,color:MUTED,letterSpacing:".04em",marginBottom:12,marginTop:-2}}>
         Avg score: ~420 pts · Top 20%: 480+ · Elite: 600+
       </p>
 
@@ -650,14 +650,14 @@ function Intro({onStart,onQuickPlay,xp,streak,level,userData,challengeData,onVie
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:7}}>
           <div style={{display:"flex",alignItems:"center",gap:9}}>
             <div style={{width:8,height:8,borderRadius:"50%",background:level.color,boxShadow:`0 0 8px ${level.color}`,flexShrink:0}}/>
-            <span style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:16,letterSpacing:2,color:level.color}}>{level.name}</span>
+            <span style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:17,letterSpacing:2,color:level.color}}>{level.name}</span>
           </div>
           <div style={{display:"flex",alignItems:"center",gap:10}}>
-            {nextLevel && <span style={{fontSize:14,color:MUTED}}>{nextLevel.min-xp} XP to <span style={{color:nextLevel.color}}>{nextLevel.name}</span></span>}
-            <span style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:16,letterSpacing:1,color:WHITE}}>{xp} XP</span>
+            {nextLevel && <span style={{fontSize:16,color:MUTED}}>{nextLevel.min-xp} XP to <span style={{color:nextLevel.color}}>{nextLevel.name}</span></span>}
+            <span style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:17,letterSpacing:1,color:WHITE}}>{xp} XP</span>
           </div>
         </div>
-        <div style={{height:3,background:"rgba(255,255,255,0.06)",borderRadius:100,overflow:"hidden"}}>
+        <div style={{height:3,background:"rgba(11,21,48,0.06)",borderRadius:100,overflow:"hidden"}}>
           <div style={{height:"100%",width:`${pct}%`,background:`linear-gradient(90deg,${level.color}55,${level.color})`,borderRadius:100}}/>
         </div>
       </div>
@@ -666,37 +666,37 @@ function Intro({onStart,onQuickPlay,xp,streak,level,userData,challengeData,onVie
       {streak>0 && (
         <div style={{
           marginBottom:14,padding:"8px 18px",
-          background:"rgba(251,191,36,0.05)",border:"1px solid rgba(251,191,36,0.16)",
+          background:"rgba(146,64,14,0.05)",border:"1px solid rgba(146,64,14,0.16)",
           borderTop:"none",borderRadius:"0 0 14px 14px",
           display:"flex",alignItems:"center",gap:8
         }}>
           <FlameIcon size={17}/>
-          <span style={{fontSize:14,color:AMBER,fontWeight:600}}>{streak}-day streak</span>
-          <span style={{fontSize:14,color:MUTED,marginLeft:"auto"}}>+{streak*5}% XP bonus active</span>
+          <span style={{fontSize:16,color:AMBER,fontWeight:600}}>{streak}-day streak</span>
+          <span style={{fontSize:16,color:MUTED,marginLeft:"auto"}}>+{streak*5}% XP bonus active</span>
         </div>
       )}
 
       {/* ── 4. 21-DAY PANEL — enrolled users only, logic identical ──────── */}
       {isEnrolled && (
-        <div style={{background:`linear-gradient(135deg,rgba(0,200,255,0.08),rgba(0,200,255,0.03))`,
+        <div style={{background:`linear-gradient(135deg,rgba(0,78,124,0.08),rgba(0,78,124,0.03))`,
           border:`1px solid ${E_BLUE}33`,borderRadius:14,padding:"14px 18px",marginBottom:14,
           animation:"fadeUp .5s ease both"}}>
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:8}}>
             <div>
-              <p style={{fontSize:12,fontWeight:700,color:E_BLUE,letterSpacing:".12em",textTransform:"uppercase",marginBottom:2}}>📅 21-Day Transformation</p>
+              <p style={{fontSize:14,fontWeight:700,color:E_BLUE,letterSpacing:".12em",textTransform:"uppercase",marginBottom:2}}>📅 21-Day Transformation</p>
               <p style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:20,letterSpacing:2,color:WHITE}}>Day {currentDay} of 21</p>
             </div>
             <div style={{textAlign:"right"}}>
-              <p style={{fontSize:14,color:MUTED,marginBottom:2}}>Complete</p>
+              <p style={{fontSize:16,color:MUTED,marginBottom:2}}>Complete</p>
               <p style={{fontSize:22,fontWeight:700,color:GREEN}}>{completionPct}%</p>
             </div>
           </div>
-          <div style={{height:5,background:"rgba(255,255,255,0.06)",borderRadius:100,overflow:"hidden"}}>
+          <div style={{height:5,background:"rgba(11,21,48,0.06)",borderRadius:100,overflow:"hidden"}}>
             <div style={{height:"100%",width:`${(currentDay/21)*100}%`,background:`linear-gradient(90deg,${E_BLUE},${GREEN})`,borderRadius:100}}/>
           </div>
-          {currentDay>=7  && <p style={{fontSize:15,color:GREEN,marginTop:6,fontWeight:600}}>✓ Week 1 milestone reached!</p>}
-          {currentDay>=14 && <p style={{fontSize:15,color:GREEN,marginTop:2,fontWeight:600}}>✓ Week 2 milestone reached!</p>}
-          {currentDay>=21 && <p style={{fontSize:15,color:AMBER,marginTop:2,fontWeight:700}}>🏆 21-Day Transformation Complete!</p>}
+          {currentDay>=7  && <p style={{fontSize:16,color:GREEN,marginTop:6,fontWeight:600}}>✓ Week 1 milestone reached!</p>}
+          {currentDay>=14 && <p style={{fontSize:16,color:GREEN,marginTop:2,fontWeight:600}}>✓ Week 2 milestone reached!</p>}
+          {currentDay>=21 && <p style={{fontSize:16,color:AMBER,marginTop:2,fontWeight:700}}>🏆 21-Day Transformation Complete!</p>}
         </div>
       )}
 
@@ -712,19 +712,19 @@ function Intro({onStart,onQuickPlay,xp,streak,level,userData,challengeData,onVie
           fontFamily:"'Space Grotesk',sans-serif",
           transition:"border-radius .25s, background .2s",
         }}
-          onMouseEnter={e=>e.currentTarget.style.background="rgba(255,255,255,0.06)"}
+          onMouseEnter={e=>e.currentTarget.style.background="rgba(11,21,48,0.06)"}
           onMouseLeave={e=>e.currentTarget.style.background=PANEL}>
           <div style={{display:"flex",alignItems:"center",gap:12}}>
             <AtomIcon size={20}/>
             <div style={{textAlign:"left"}}>
-              <p style={{fontSize:15,fontWeight:700,color:WHITE,marginBottom:1}}>6 Science-Backed Challenges</p>
-              <p style={{fontSize:15,color:MUTED}}>~6–7 min · Executive function to sustained attention</p>
+              <p style={{fontSize:16,fontWeight:700,color:WHITE,marginBottom:1}}>6 Science-Backed Challenges</p>
+              <p style={{fontSize:16,color:MUTED}}>~6–7 min · Executive function to sustained attention</p>
             </div>
           </div>
           {/* Animated chevron */}
           <div style={{
             width:28,height:28,borderRadius:"50%",flexShrink:0,
-            background:`rgba(0,200,255,0.07)`,border:`1px solid ${BORDER}`,
+            background:`rgba(0,78,124,0.07)`,border:`1px solid ${BORDER}`,
             display:"flex",alignItems:"center",justifyContent:"center",
             transition:"transform .35s cubic-bezier(.4,0,.2,1)",
             transform: showRounds ? "rotate(180deg)" : "rotate(0deg)"
@@ -749,21 +749,21 @@ function Intro({onStart,onQuickPlay,xp,streak,level,userData,challengeData,onVie
                 <div style={{
                   width:36,height:36,borderRadius:10,flexShrink:0,
                   background:`${r.color}10`,border:`1px solid ${r.color}30`,
-                  display:"flex",alignItems:"center",justifyContent:"center",fontSize:16
+                  display:"flex",alignItems:"center",justifyContent:"center",fontSize:17
                 }}><BTIcon icon={r.icon} size={16}/></div>
                 <div style={{flex:1,minWidth:0}}>
                   <div style={{display:"flex",alignItems:"center",gap:7,flexWrap:"wrap",marginBottom:2}}>
-                    <p style={{fontSize:14,fontWeight:600,color:WHITE}}>{r.name}</p>
+                    <p style={{fontSize:16,fontWeight:600,color:WHITE}}>{r.name}</p>
                     <span style={{
-                      fontSize:10,fontWeight:700,color:r.color,letterSpacing:".09em",
+                      fontSize:14,fontWeight:700,color:r.color,letterSpacing:".09em",
                       textTransform:"uppercase",background:`${r.color}10`,
                       border:`1px solid ${r.color}30`,borderRadius:100,
                       padding:"1px 7px",whiteSpace:"nowrap"
                     }}>{r.tag}</span>
                   </div>
-                  <p style={{fontSize:15,color:MUTED,lineHeight:1.7,fontStyle:"italic"}}>{r.brain}</p>
+                  <p style={{fontSize:16,color:MUTED,lineHeight:1.7,fontStyle:"italic"}}>{r.brain}</p>
                 </div>
-                <span style={{fontSize:14,color:MUTED,fontWeight:600,flexShrink:0,opacity:.7}}>{i+1}</span>
+                <span style={{fontSize:16,color:MUTED,fontWeight:600,flexShrink:0,opacity:.7}}>{i+1}</span>
               </div>
             ))}
           </div>
@@ -773,7 +773,7 @@ function Intro({onStart,onQuickPlay,xp,streak,level,userData,challengeData,onVie
       {/* ── 6. QUICK PLAY — secondary entry point ────────────────────────── */}
       <button onClick={()=>{stopWelcome();onQuickPlay();}}
         style={{width:"100%",border:`1.5px solid ${PURPLE}55`,borderRadius:100,padding:"14px",
-          fontSize:15,fontWeight:600,fontFamily:"'Space Grotesk',sans-serif",cursor:"pointer",
+          fontSize:16,fontWeight:600,fontFamily:"'Space Grotesk',sans-serif",cursor:"pointer",
           letterSpacing:".05em",background:"transparent",color:PURPLE,transition:"all .2s"}}
         onMouseEnter={e=>{e.currentTarget.style.background=`${PURPLE}11`;e.currentTarget.style.borderColor=PURPLE;}}
         onMouseLeave={e=>{e.currentTarget.style.background="transparent";e.currentTarget.style.borderColor=`${PURPLE}55`;}}>
@@ -789,19 +789,19 @@ function Intro({onStart,onQuickPlay,xp,streak,level,userData,challengeData,onVie
           : new Date(ls.date).toLocaleDateString("en-GB",{day:"numeric",month:"short"});
         return (
           <button onClick={onViewLastSession}
-            style={{width:"100%",border:`1px solid rgba(0,200,255,0.28)`,borderRadius:12,
+            style={{width:"100%",border:`1px solid rgba(0,78,124,0.28)`,borderRadius:12,
               padding:"13px 18px",marginTop:12,
-              fontSize:14,fontWeight:600,fontFamily:"'Space Grotesk',sans-serif",cursor:"pointer",
-              background:"rgba(0,200,255,0.05)",color:MUTED,
+              fontSize:16,fontWeight:600,fontFamily:"'Space Grotesk',sans-serif",cursor:"pointer",
+              background:"rgba(0,78,124,0.05)",color:MUTED,
               display:"flex",alignItems:"center",justifyContent:"space-between",
               transition:"all .18s",letterSpacing:".02em"}}
-            onMouseEnter={e=>{e.currentTarget.style.background="rgba(0,200,255,0.1)";e.currentTarget.style.borderColor="rgba(0,200,255,0.55)";e.currentTarget.style.color=WHITE;}}
-            onMouseLeave={e=>{e.currentTarget.style.background="rgba(0,200,255,0.05)";e.currentTarget.style.borderColor="rgba(0,200,255,0.28)";e.currentTarget.style.color=MUTED;}}>
+            onMouseEnter={e=>{e.currentTarget.style.background="rgba(0,78,124,0.1)";e.currentTarget.style.borderColor="rgba(0,78,124,0.55)";e.currentTarget.style.color=WHITE;}}
+            onMouseLeave={e=>{e.currentTarget.style.background="rgba(0,78,124,0.05)";e.currentTarget.style.borderColor="rgba(0,78,124,0.28)";e.currentTarget.style.color=MUTED;}}>
             <span style={{display:"flex",alignItems:"center",gap:8}}>
-              <span style={{fontSize:16}}>📋</span>
+              <span style={{fontSize:17}}>📋</span>
               <span>View last session results</span>
             </span>
-            <span style={{fontSize:13,color:E_BLUE,fontWeight:700}}>{ls.total} pts · {dateLabel} →</span>
+            <span style={{fontSize:15,color:E_BLUE,fontWeight:700}}>{ls.total} pts · {dateLabel} →</span>
           </button>
         );
       })()}
@@ -815,29 +815,29 @@ function ScienceCard({card:c,round,onBegin}){
   return(
     <div style={{animation:"fadeUp .5s ease both"}}>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:18}}>
-        <span style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:14,letterSpacing:2,color:DIMMED}}>ROUND {round+1} OF {TOTAL_ROUNDS}</span>
-        <span style={{fontSize:16,fontWeight:700,color:c.color,letterSpacing:".1em",textTransform:"uppercase",background:`${c.color}18`,border:`1px solid ${c.color}44`,borderRadius:100,padding:"4px 12px"}}>{c.tag}</span>
+        <span style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:16,letterSpacing:2,color:DIMMED}}>ROUND {round+1} OF {TOTAL_ROUNDS}</span>
+        <span style={{fontSize:17,fontWeight:700,color:c.color,letterSpacing:".1em",textTransform:"uppercase",background:`${c.color}18`,border:`1px solid ${c.color}44`,borderRadius:100,padding:"4px 12px"}}>{c.tag}</span>
       </div>
       <div style={{background:`linear-gradient(145deg,${DARK2},${DARK})`,border:`1px solid ${c.color}33`,borderTop:`2px solid ${c.color}`,borderRadius:18,overflow:"hidden",marginBottom:14}}>
         <div style={{padding:"28px 24px 20px",textAlign:"center",borderBottom:`1px solid ${BORDER2}`}}>
           <div style={{marginBottom:12,display:"flex",justifyContent:"center"}}><BTIcon icon={c.icon} size={44}/></div>
           <p style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:26,letterSpacing:2,color:WHITE,marginBottom:6}}>{c.name}</p>
-          <p style={{fontFamily:"'Crimson Pro',serif",fontStyle:"italic",fontSize:16,color:c.color,lineHeight:1.65}}>{c.headline}</p>
+          <p style={{fontFamily:"'Crimson Pro',serif",fontStyle:"italic",fontSize:17,color:c.color,lineHeight:1.65}}>{c.headline}</p>
         </div>
         <div style={{padding:"18px 22px",borderBottom:`1px solid ${BORDER2}`}}>
-          <p style={{fontSize:15,fontWeight:700,color:DIMMED,letterSpacing:".12em",textTransform:"uppercase",marginBottom:10}}>The Neuroscience</p>
-          <p style={{fontSize:16,lineHeight:1.85,color:MUTED,fontWeight:300}}>{c.science}</p>
+          <p style={{fontSize:16,fontWeight:700,color:DIMMED,letterSpacing:".12em",textTransform:"uppercase",marginBottom:10}}>The Neuroscience</p>
+          <p style={{fontSize:17,lineHeight:1.85,color:MUTED,fontWeight:300}}>{c.science}</p>
         </div>
         <div style={{padding:"16px 22px",background:`${c.color}08`,borderBottom:`1px solid ${BORDER2}`}}>
-          <p style={{fontSize:15,fontWeight:700,color:c.color,letterSpacing:".12em",textTransform:"uppercase",marginBottom:8}}>Your Task</p>
-          <p style={{fontSize:14,lineHeight:1.8,color:WHITE,fontWeight:400}}>{c.task}</p>
+          <p style={{fontSize:16,fontWeight:700,color:c.color,letterSpacing:".12em",textTransform:"uppercase",marginBottom:8}}>Your Task</p>
+          <p style={{fontSize:16,lineHeight:1.8,color:WHITE,fontWeight:400}}>{c.task}</p>
         </div>
         <div style={{padding:"12px 22px",display:"flex",gap:8,alignItems:"flex-start"}}>
-          <span style={{fontSize:15,color:DIMMED,flexShrink:0}}>📊</span>
-          <p style={{fontSize:14,color:DIMMED,lineHeight:1.5,fontStyle:"italic"}}>{c.metric}</p>
+          <span style={{fontSize:16,color:DIMMED,flexShrink:0}}>📊</span>
+          <p style={{fontSize:16,color:DIMMED,lineHeight:1.5,fontStyle:"italic"}}>{c.metric}</p>
         </div>
       </div>
-      <button onClick={onBegin} style={{width:"100%",border:"none",borderRadius:100,padding:"16px",fontSize:16,fontWeight:700,fontFamily:"'Space Grotesk',sans-serif",cursor:"pointer",letterSpacing:".05em",background:`linear-gradient(135deg,${c.color}bb,${c.color})`,color:BG,boxShadow:`0 6px 24px ${c.color}33`,transition:"all .2s"}}
+      <button onClick={onBegin} style={{width:"100%",border:"none",borderRadius:100,padding:"16px",fontSize:17,fontWeight:700,fontFamily:"'Space Grotesk',sans-serif",cursor:"pointer",letterSpacing:".05em",background:`linear-gradient(135deg,${c.color}bb,${c.color})`,color:BG,boxShadow:`0 6px 24px ${c.color}33`,transition:"all .2s"}}
         onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-2px)";}}
         onMouseLeave={e=>{e.currentTarget.style.transform="translateY(0)";}}>
         Begin Round {round+1} →
@@ -851,7 +851,7 @@ function RoundProgress({round}){
   return(
     <div style={{display:"flex",gap:6,marginBottom:20}}>
       {Array.from({length:TOTAL_ROUNDS},(_,i)=>(
-        <div key={i} style={{flex:1,height:3,borderRadius:100,background:i<round?E_BLUE:i===round?"rgba(0,200,255,0.35)":"rgba(255,255,255,0.06)",transition:"background .3s"}}/>
+        <div key={i} style={{flex:1,height:3,borderRadius:100,background:i<round?E_BLUE:i===round?"rgba(0,78,124,0.35)":"rgba(11,21,48,0.06)",transition:"background .3s"}}/>
       ))}
     </div>
   );
@@ -862,7 +862,7 @@ function TimerRing({timeLeft,total,color=E_BLUE}){
   const r=26,circ=2*Math.PI*r,offset=circ*(1-timeLeft/total),urgent=timeLeft<=7;
   return(
     <svg width={64} height={64}>
-      <circle cx={32} cy={32} r={r} fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth={4}/>
+      <circle cx={32} cy={32} r={r} fill="none" stroke="rgba(11,21,48,0.06)" strokeWidth={4}/>
       <circle cx={32} cy={32} r={r} fill="none" stroke={urgent?RED:color} strokeWidth={4} strokeLinecap="round"
         strokeDasharray={circ} strokeDashoffset={offset} transform="rotate(-90 32 32)" style={{transition:"stroke-dashoffset .9s linear,stroke .3s"}}/>
       <text x={32} y={37} textAnchor="middle" fill={urgent?RED:WHITE} fontSize={13} fontWeight="700" fontFamily="Space Grotesk">{timeLeft}</text>
@@ -874,9 +874,9 @@ function TimerRing({timeLeft,total,color=E_BLUE}){
 function FeedbackPop({show,correct,pts}){
   if(!show) return null;
   return(
-    <div className="pop" style={{position:"fixed",top:"50%",left:"50%",transform:"translate(-50%,-50%)",background:correct?"rgba(52,211,153,0.15)":"rgba(248,113,113,0.12)",border:`2px solid ${correct?GREEN:RED}`,borderRadius:18,padding:"14px 28px",textAlign:"center",zIndex:999,pointerEvents:"none",backdropFilter:"blur(8px)"}}>
+    <div className="pop" style={{position:"fixed",top:"50%",left:"50%",transform:"translate(-50%,-50%)",background:correct?"rgba(5,86,63,0.15)":"rgba(185,28,28,0.12)",border:`2px solid ${correct?GREEN:RED}`,borderRadius:18,padding:"14px 28px",textAlign:"center",zIndex:999,pointerEvents:"none",backdropFilter:"blur(8px)"}}>
       <p style={{fontSize:24,fontWeight:800,color:correct?GREEN:RED}}>{correct?"✓":"✗"}</p>
-      {pts!==undefined&&<p style={{fontSize:15,fontWeight:700,color:correct?GREEN:RED}}>{correct?`+${pts} pts`:"No points"}</p>}
+      {pts!==undefined&&<p style={{fontSize:16,fontWeight:700,color:correct?GREEN:RED}}>{correct?`+${pts} pts`:"No points"}</p>}
     </div>
   );
 }
@@ -960,33 +960,33 @@ function StroopChallenge({onComplete, difficulty, soundOn, voiceClip}){
     <div>
       <RoundProgress round={1}/>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:16}}>
-        <div><p style={{fontSize:15,fontWeight:700,color:DIMMED,letterSpacing:".1em",textTransform:"uppercase",marginBottom:3}}>Stroop Challenge</p><p style={{fontSize:15,color:MUTED}}>{correct}/{total} · {score} pts</p></div>
+        <div><p style={{fontSize:16,fontWeight:700,color:DIMMED,letterSpacing:".1em",textTransform:"uppercase",marginBottom:3}}>Stroop Challenge</p><p style={{fontSize:16,color:MUTED}}>{correct}/{total} · {score} pts</p></div>
         {started&&<TimerRing timeLeft={tLeft} total={TIME}/>}
       </div>
       {!started?(
         <div style={{background:PANEL,border:`1px solid ${BORDER2}`,borderRadius:18,padding:"36px 24px",textAlign:"center"}}>
           <div style={{fontSize:44,marginBottom:14}}>🎨</div>
           <h2 style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:28,letterSpacing:2,color:WHITE,marginBottom:10}}>Tap the Ink Colour</h2>
-          <p style={{fontSize:14,color:MUTED,lineHeight:1.7,marginBottom:20}}>The word says one thing. The ink shows another.<br/>Tap the colour of the <strong style={{color:WHITE}}>INK</strong> — ignore the word.</p>
+          <p style={{fontSize:16,color:MUTED,lineHeight:1.7,marginBottom:20}}>The word says one thing. The ink shows another.<br/>Tap the colour of the <strong style={{color:WHITE}}>INK</strong> — ignore the word.</p>
           <div style={{display:"flex",justifyContent:"center",alignItems:"center",gap:16,marginBottom:24}}>
             <div style={{padding:"12px 20px",background:"rgba(59,130,246,0.1)",border:"2px solid #3B82F6",borderRadius:12,fontFamily:"'Bebas Neue',sans-serif",fontSize:30,letterSpacing:2,color:"#EF4444"}}>BLUE</div>
-            <span style={{color:MUTED,fontSize:14}}>→ tap Red</span>
+            <span style={{color:MUTED,fontSize:16}}>→ tap Red</span>
           </div>
-          <button onClick={()=>{stopVoice();finishedRef.current=false; setSt(true);startRef.current=Date.now();}} style={{border:"none",borderRadius:100,padding:"14px 40px",fontSize:16,fontWeight:700,fontFamily:"'Space Grotesk',sans-serif",cursor:"pointer",background:`linear-gradient(135deg,${E_BLUE2},${E_BLUE})`,color:BG,letterSpacing:".05em"}}>Start →</button>
+          <button onClick={()=>{stopVoice();finishedRef.current=false; setSt(true);startRef.current=Date.now();}} style={{border:"none",borderRadius:100,padding:"14px 40px",fontSize:17,fontWeight:700,fontFamily:"'Space Grotesk',sans-serif",cursor:"pointer",background:`linear-gradient(135deg,${E_BLUE2},${E_BLUE})`,color:BG,letterSpacing:".05em"}}>Start →</button>
         </div>
       ):(
         <div>
           <div className="scaleIn" key={idx} style={{background:PANEL,border:`1px solid ${BORDER2}`,borderRadius:18,padding:"36px 24px",textAlign:"center",marginBottom:14,minHeight:140,display:"flex",alignItems:"center",justifyContent:"center"}}>
             <p style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:"clamp(54px,13vw,84px)",letterSpacing:4,color:item.inkColor,lineHeight:1,userSelect:"none"}}>{item.word}</p>
           </div>
-          <p style={{textAlign:"center",fontSize:16,color:DIMMED,fontWeight:700,letterSpacing:".12em",textTransform:"uppercase",marginBottom:12}}>Tap the ink colour</p>
+          <p style={{textAlign:"center",fontSize:17,color:DIMMED,fontWeight:700,letterSpacing:".12em",textTransform:"uppercase",marginBottom:12}}>Tap the ink colour</p>
           <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
             {STROOP_COLORS.map(c=>(
               <button key={c.name} onClick={()=>handleAnswer(c.name)} style={{border:`2px solid ${c.hex}44`,borderRadius:14,padding:"16px 0",background:`${c.hex}0c`,cursor:"pointer",display:"flex",flexDirection:"column",alignItems:"center",gap:8,transition:"all .12s",fontFamily:"'Space Grotesk',sans-serif"}}
                 onMouseEnter={e=>e.currentTarget.style.background=`${c.hex}22`}
                 onMouseLeave={e=>e.currentTarget.style.background=`${c.hex}0c`}>
                 <div style={{width:28,height:28,borderRadius:"50%",background:c.hex,boxShadow:`0 0 14px ${c.hex}88`}}/>
-                <span style={{fontSize:15,fontWeight:700,color:WHITE,letterSpacing:".06em"}}>{c.name}</span>
+                <span style={{fontSize:16,fontWeight:700,color:WHITE,letterSpacing:".06em"}}>{c.name}</span>
               </button>
             ))}
           </div>
@@ -1047,37 +1047,37 @@ function NBackChallenge({onComplete, difficulty, soundOn, voiceClip}){
     <div>
       <RoundProgress round={2}/>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:16}}>
-        <div><p style={{fontSize:15,fontWeight:700,color:DIMMED,letterSpacing:".1em",textTransform:"uppercase",marginBottom:3}}>2-Back Test</p><p style={{fontSize:15,color:MUTED}}>{hits} matches · {score} pts</p></div>
-        {cur>=0&&cur<seq.length&&<div style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:16,letterSpacing:2,color:DIMMED}}>{cur+1}/{seq.length}</div>}
+        <div><p style={{fontSize:16,fontWeight:700,color:DIMMED,letterSpacing:".1em",textTransform:"uppercase",marginBottom:3}}>2-Back Test</p><p style={{fontSize:16,color:MUTED}}>{hits} matches · {score} pts</p></div>
+        {cur>=0&&cur<seq.length&&<div style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:17,letterSpacing:2,color:DIMMED}}>{cur+1}/{seq.length}</div>}
       </div>
       {phase==="ready"?(
         <div style={{background:PANEL,border:`1px solid ${BORDER2}`,borderRadius:18,padding:"32px 24px",textAlign:"center"}}>
           <div style={{marginBottom:14,display:"flex",justifyContent:"center"}}><AtomIcon size={52}/></div>
           <h2 style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:26,letterSpacing:2,color:WHITE,marginBottom:10}}>2-Back Memory Test</h2>
-          <p style={{fontSize:16,color:MUTED,lineHeight:1.85,marginBottom:16}}>
+          <p style={{fontSize:17,color:MUTED,lineHeight:1.85,marginBottom:16}}>
             <strong style={{color:WHITE}}>THE RULE:</strong><br/>
             A coloured square flashes in the grid.<br/>
             Press <strong style={{color:VIOLET}}>MATCH</strong> if its position is the same<br/>
             as the square from <strong style={{color:WHITE}}>2 items ago.</strong><br/>
-            <span style={{fontSize:14,color:DIMMED}}>(Ignore colour — only position matters)</span>
+            <span style={{fontSize:16,color:DIMMED}}>(Ignore colour — only position matters)</span>
           </p>
 
-          <button onClick={()=>{stopVoice();runSequence();}} style={{border:"none",borderRadius:100,padding:"14px 40px",fontSize:16,fontWeight:700,fontFamily:"'Space Grotesk',sans-serif",cursor:"pointer",background:`linear-gradient(135deg,${VIOLET}cc,${VIOLET})`,color:BG,letterSpacing:".05em"}}>Start →</button>
+          <button onClick={()=>{stopVoice();runSequence();}} style={{border:"none",borderRadius:100,padding:"14px 40px",fontSize:17,fontWeight:700,fontFamily:"'Space Grotesk',sans-serif",cursor:"pointer",background:`linear-gradient(135deg,${VIOLET}cc,${VIOLET})`,color:BG,letterSpacing:".05em"}}>Start →</button>
         </div>
       ):(
         <div>
           <div style={{background:PANEL,border:`1px solid ${BORDER2}`,borderRadius:18,padding:"20px",marginBottom:14}}>
-            {cur<N&&<p style={{textAlign:"center",fontSize:15,color:DIMMED,marginBottom:10}}>Memorising first {N} items — matching starts soon...</p>}
+            {cur<N&&<p style={{textAlign:"center",fontSize:16,color:DIMMED,marginBottom:10}}>Memorising first {N} items — matching starts soon...</p>}
             <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:10,maxWidth:240,margin:"0 auto"}}>
               {Array.from({length:9}).map((_,i)=>{
                 const active=phase==="show"&&item&&item.pos===i;
                 return(
-                  <div key={i} style={{aspectRatio:"1",borderRadius:12,background:active?item.color:"rgba(255,255,255,0.04)",border:`1.5px solid ${active?item.color+"88":BORDER2}`,boxShadow:active?`0 0 20px ${item.color}55`:"none",transition:"all .15s"}}/>
+                  <div key={i} style={{aspectRatio:"1",borderRadius:12,background:active?item.color:"rgba(11,21,48,0.72)",border:`1.5px solid ${active?item.color+"88":BORDER2}`,boxShadow:active?`0 0 20px ${item.color}55`:"none",transition:"all .15s"}}/>
                 );
               })}
             </div>
           </div>
-          <button onClick={handleMatch} disabled={!canMatch} style={{width:"100%",border:`2px solid ${canMatch?VIOLET:"rgba(255,255,255,0.08)"}`,borderRadius:100,padding:"18px",fontSize:15,fontWeight:700,background:canMatch?"rgba(167,139,250,0.1)":"rgba(255,255,255,0.02)",color:canMatch?VIOLET:DIMMED,cursor:canMatch?"pointer":"default",fontFamily:"'Space Grotesk',sans-serif",letterSpacing:".04em",transition:"all .2s"}}>
+          <button onClick={handleMatch} disabled={!canMatch} style={{width:"100%",border:`2px solid ${canMatch?VIOLET:"rgba(11,21,48,0.08)"}`,borderRadius:100,padding:"18px",fontSize:16,fontWeight:700,background:canMatch?"rgba(109,40,217,0.1)":"rgba(11,21,48,0.02)",color:canMatch?VIOLET:DIMMED,cursor:canMatch?"pointer":"default",fontFamily:"'Space Grotesk',sans-serif",letterSpacing:".04em",transition:"all .2s"}}>
             {responded?"✓ Matched":canMatch?"⚡ Match":"Watching..."}
           </button>
         </div>
@@ -1122,41 +1122,41 @@ function MatrixChallenge({onComplete, difficulty, soundOn, voiceClip}){
     <div>
       <RoundProgress round={3}/>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:16}}>
-        <div><p style={{fontSize:15,fontWeight:700,color:DIMMED,letterSpacing:".1em",textTransform:"uppercase",marginBottom:3}}>Pattern Matrix</p><p style={{fontSize:15,color:MUTED}}>Puzzle {done+1} of {puzzles.length} · {score} pts</p></div>
-        <span style={{fontSize:16,color:GREEN,fontWeight:700,background:"rgba(52,211,153,0.08)",border:"1px solid rgba(52,211,153,0.2)",borderRadius:100,padding:"4px 12px"}}>Spatial Reasoning</span>
+        <div><p style={{fontSize:16,fontWeight:700,color:DIMMED,letterSpacing:".1em",textTransform:"uppercase",marginBottom:3}}>Pattern Matrix</p><p style={{fontSize:16,color:MUTED}}>Puzzle {done+1} of {puzzles.length} · {score} pts</p></div>
+        <span style={{fontSize:17,color:GREEN,fontWeight:700,background:"rgba(5,86,63,0.08)",border:"1px solid rgba(5,86,63,0.2)",borderRadius:100,padding:"4px 12px"}}>Spatial Reasoning</span>
       </div>
 
       {!started ? (
         <div style={{background:PANEL,border:`1px solid ${BORDER2}`,borderRadius:18,padding:"36px 24px",textAlign:"center"}}>
           <div style={{fontSize:48,marginBottom:14}}>🔷</div>
           <h2 style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:28,letterSpacing:2,color:WHITE,marginBottom:10}}>Pattern Matrix</h2>
-          <p style={{fontSize:16,color:MUTED,lineHeight:1.8,marginBottom:20}}>
+          <p style={{fontSize:17,color:MUTED,lineHeight:1.8,marginBottom:20}}>
             A 3×3 grid is shown with <strong style={{color:WHITE}}>one piece missing.</strong><br/>
             Study the pattern — a rule governs both <strong style={{color:WHITE}}>shape and colour.</strong><br/>
             Select the correct missing piece from the four options below.<br/>
-            <span style={{fontSize:14,color:DIMMED}}>{NUM_PUZZLES} puzzles · Hint available (−15 pts)</span>
+            <span style={{fontSize:16,color:DIMMED}}>{NUM_PUZZLES} puzzles · Hint available (−15 pts)</span>
           </p>
-          <button onClick={()=>{stopVoice();setStarted(true);}} style={{border:"none",borderRadius:100,padding:"14px 40px",fontSize:16,fontWeight:700,fontFamily:"'Space Grotesk',sans-serif",cursor:"pointer",background:`linear-gradient(135deg,${GREEN}cc,${GREEN})`,color:BG,letterSpacing:".05em"}}>Start →</button>
+          <button onClick={()=>{stopVoice();setStarted(true);}} style={{border:"none",borderRadius:100,padding:"14px 40px",fontSize:17,fontWeight:700,fontFamily:"'Space Grotesk',sans-serif",cursor:"pointer",background:`linear-gradient(135deg,${GREEN}cc,${GREEN})`,color:BG,letterSpacing:".05em"}}>Start →</button>
         </div>
       ) : (
         <>
           <div style={{background:PANEL,border:`1px solid ${BORDER2}`,borderRadius:18,padding:"24px",marginBottom:12}}>
-            <p style={{fontSize:16,color:DIMMED,textAlign:"center",marginBottom:16,letterSpacing:".08em",textTransform:"uppercase"}}>Find the missing piece</p>
+            <p style={{fontSize:17,color:DIMMED,textAlign:"center",marginBottom:16,letterSpacing:".08em",textTransform:"uppercase"}}>Find the missing piece</p>
             <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:10,maxWidth:240,margin:"0 auto"}}>
               {p.grid.map((cell,i)=>(
-                <div key={i} style={{aspectRatio:"1",borderRadius:12,background:"rgba(255,255,255,0.04)",border:`1.5px solid ${cell?BORDER2:"rgba(0,200,255,0.45)"}`,display:"flex",alignItems:"center",justifyContent:"center",boxShadow:!cell?`0 0 18px rgba(0,200,255,0.12)`:"none"}}>
-                  {cell?<ShapeEl shape={cell.sh} color={cell.co} size={44}/>:<span style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:24,color:E_BLUE,opacity:.65}}>?</span>}
+                <div key={i} style={{aspectRatio:"1",borderRadius:12,background:"rgba(11,21,48,0.04)",border:`1.5px solid ${cell?BORDER2:"rgba(0,78,124,0.45)"}`,display:"flex",alignItems:"center",justifyContent:"center",boxShadow:!cell?`0 0 18px rgba(0,78,124,0.12)`:"none"}}>
+                  {cell?<ShapeEl shape={cell.sh} color={cell.co} size={44}/>:<span style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:24,color:E_BLUE,opacity:.9}}>?</span>}
                 </div>
               ))}
             </div>
           </div>
-          {hint&&<div style={{background:"rgba(52,211,153,0.05)",border:"1px solid rgba(52,211,153,0.2)",borderRadius:12,padding:"10px 16px",marginBottom:12,fontSize:16,color:"rgba(52,211,153,0.85)",fontStyle:"italic"}}>💡 {p.rule}</div>}
-          {!hint&&!fb&&<button onClick={()=>{setHint(true);setUH(true);}} style={{background:"none",border:"none",color:DIMMED,fontSize:15,cursor:"pointer",textDecoration:"underline",fontFamily:"'Space Grotesk',sans-serif",marginBottom:12,display:"block",margin:"0 auto 12px"}}>Hint? (−15 pts)</button>}
+          {hint&&<div style={{background:"rgba(5,86,63,0.05)",border:"1px solid rgba(5,86,63,0.2)",borderRadius:12,padding:"10px 16px",marginBottom:12,fontSize:17,color:"rgba(5,86,63,0.88)",fontStyle:"italic"}}>💡 {p.rule}</div>}
+          {!hint&&!fb&&<button onClick={()=>{setHint(true);setUH(true);}} style={{background:"none",border:"none",color:DIMMED,fontSize:16,cursor:"pointer",textDecoration:"underline",fontFamily:"'Space Grotesk',sans-serif",marginBottom:12,display:"block",margin:"0 auto 12px"}}>Hint? (−15 pts)</button>}
           <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
             {p.options.map((opt,i)=>{
               const correct=fb&&opt.sh===p.answer.sh&&opt.co===p.answer.co;
               return(
-                <button key={i} onClick={()=>!fb&&handleAnswer(opt)} style={{border:`1.5px solid ${correct?GREEN:BORDER2}`,borderRadius:14,padding:"18px",background:correct?"rgba(52,211,153,0.1)":"rgba(255,255,255,0.03)",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",transition:"all .15s",minHeight:74}}
+                <button key={i} onClick={()=>!fb&&handleAnswer(opt)} style={{border:`1.5px solid ${correct?GREEN:BORDER2}`,borderRadius:14,padding:"18px",background:correct?"rgba(5,86,63,0.1)":"rgba(11,21,48,0.03)",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",transition:"all .15s",minHeight:74}}
                   onMouseEnter={e=>!fb&&(e.currentTarget.style.borderColor=GREEN)}
                   onMouseLeave={e=>!fb&&(e.currentTarget.style.borderColor=BORDER2)}>
                   <ShapeEl shape={opt.sh} color={opt.co} size={46}/>
@@ -1224,17 +1224,17 @@ function ReactionChallenge({onComplete, difficulty, soundOn, voiceClip}){
     <div>
       <RoundProgress round={4}/>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:16}}>
-        <div><p style={{fontSize:15,fontWeight:700,color:DIMMED,letterSpacing:".1em",textTransform:"uppercase",marginBottom:3}}>Reaction Velocity</p><p style={{fontSize:15,color:MUTED}}>{rep}/{REPS}{avgMs?` · avg ${avgMs}ms`:""} · {score} pts</p></div>
-        <span style={{fontSize:16,color:AMBER,fontWeight:700,background:"rgba(251,191,36,0.08)",border:"1px solid rgba(251,191,36,0.2)",borderRadius:100,padding:"4px 12px"}}>Processing Speed</span>
+        <div><p style={{fontSize:16,fontWeight:700,color:DIMMED,letterSpacing:".1em",textTransform:"uppercase",marginBottom:3}}>Reaction Velocity</p><p style={{fontSize:16,color:MUTED}}>{rep}/{REPS}{avgMs?` · avg ${avgMs}ms`:""} · {score} pts</p></div>
+        <span style={{fontSize:17,color:AMBER,fontWeight:700,background:"rgba(146,64,14,0.08)",border:"1px solid rgba(146,64,14,0.2)",borderRadius:100,padding:"4px 12px"}}>Processing Speed</span>
       </div>
-      <div onClick={["waiting","go"].includes(phase)?handleTap:undefined} style={{background:phase==="go"?`${target?.color}12`:"rgba(255,255,255,0.03)",border:`2px solid ${phase==="go"?target?.color:phase==="hit"?GREEN:phase==="miss"?RED:BORDER2}`,borderRadius:22,minHeight:260,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",cursor:["waiting","go"].includes(phase)?"pointer":"default",transition:"all .2s",marginBottom:14,gap:14}}>
-        {phase==="ready"&&<><div style={{fontSize:42}}>⚡</div><h2 style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:24,letterSpacing:2,color:WHITE,textAlign:"center"}}>Tap when the shape appears</h2><p style={{fontSize:16,color:MUTED,textAlign:"center",maxWidth:260,lineHeight:1.6}}>Random delay before each target. Do not tap early.</p></>}
-        {phase==="waiting"&&<><div className="pulse" style={{width:16,height:16,borderRadius:"50%",background:E_BLUE,boxShadow:`0 0 18px ${E_BLUE}`}}/><p style={{fontSize:16,color:DIMMED,letterSpacing:".08em"}}>Waiting... don't tap yet</p></>}
-        {phase==="go"&&target&&<><div className="pop"><ShapeEl shape={target.shape} color={target.color} size={110}/></div><p style={{fontSize:14,fontWeight:700,color:target.color,letterSpacing:".12em"}}>TAP NOW!</p></>}
-        {phase==="hit"&&<><p style={{fontSize:38}}>✓</p><p style={{fontSize:15,fontWeight:700,color:GREEN}}>{msg}</p></>}
-        {phase==="miss"&&<><p style={{fontSize:38}}>✗</p><p style={{fontSize:16,color:RED,textAlign:"center"}}>{msg}</p></>}
+      <div onClick={["waiting","go"].includes(phase)?handleTap:undefined} style={{background:phase==="go"?`${target?.color}12`:"rgba(11,21,48,0.03)",border:`2px solid ${phase==="go"?target?.color:phase==="hit"?GREEN:phase==="miss"?RED:BORDER2}`,borderRadius:22,minHeight:260,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",cursor:["waiting","go"].includes(phase)?"pointer":"default",transition:"all .2s",marginBottom:14,gap:14}}>
+        {phase==="ready"&&<><div style={{fontSize:42}}>⚡</div><h2 style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:24,letterSpacing:2,color:WHITE,textAlign:"center"}}>Tap when the shape appears</h2><p style={{fontSize:17,color:MUTED,textAlign:"center",maxWidth:260,lineHeight:1.6}}>Random delay before each target. Do not tap early.</p></>}
+        {phase==="waiting"&&<><div className="pulse" style={{width:16,height:16,borderRadius:"50%",background:E_BLUE,boxShadow:`0 0 18px ${E_BLUE}`}}/><p style={{fontSize:17,color:DIMMED,letterSpacing:".08em"}}>Waiting... don't tap yet</p></>}
+        {phase==="go"&&target&&<><div className="pop"><ShapeEl shape={target.shape} color={target.color} size={110}/></div><p style={{fontSize:16,fontWeight:700,color:WHITE,letterSpacing:".12em"}}>TAP NOW!</p></>}
+        {phase==="hit"&&<><p style={{fontSize:38}}>✓</p><p style={{fontSize:16,fontWeight:700,color:GREEN}}>{msg}</p></>}
+        {phase==="miss"&&<><p style={{fontSize:38}}>✗</p><p style={{fontSize:17,color:RED,textAlign:"center"}}>{msg}</p></>}
       </div>
-      {phase==="ready"&&<button onClick={()=>{stopVoice();nextRep(0);}} style={{width:"100%",border:"none",borderRadius:100,padding:"16px",fontSize:16,fontWeight:700,fontFamily:"'Space Grotesk',sans-serif",cursor:"pointer",background:`linear-gradient(135deg,${AMBER}cc,${AMBER})`,color:BG,letterSpacing:".05em"}}>Start →</button>}
+      {phase==="ready"&&<button onClick={()=>{stopVoice();nextRep(0);}} style={{width:"100%",border:"none",borderRadius:100,padding:"16px",fontSize:17,fontWeight:700,fontFamily:"'Space Grotesk',sans-serif",cursor:"pointer",background:`linear-gradient(135deg,${AMBER}cc,${AMBER})`,color:BG,letterSpacing:".05em"}}>Start →</button>}
     </div>
   );
 }
@@ -1279,44 +1279,44 @@ function SwitchChallenge({onComplete, difficulty, soundOn, voiceClip}){
     <div>
       <RoundProgress round={5}/>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:16}}>
-        <div><p style={{fontSize:15,fontWeight:700,color:DIMMED,letterSpacing:".1em",textTransform:"uppercase",marginBottom:3}}>Cognitive Switch</p><p style={{fontSize:15,color:MUTED}}>{correct}/{idx} · {score} pts</p></div>
-        <span style={{fontSize:16,color:RED,fontWeight:700,background:"rgba(248,113,113,0.08)",border:"1px solid rgba(248,113,113,0.2)",borderRadius:100,padding:"4px 12px"}}>Flexibility</span>
+        <div><p style={{fontSize:16,fontWeight:700,color:DIMMED,letterSpacing:".1em",textTransform:"uppercase",marginBottom:3}}>Cognitive Switch</p><p style={{fontSize:16,color:MUTED}}>{correct}/{idx} · {score} pts</p></div>
+        <span style={{fontSize:17,color:RED,fontWeight:700,background:"rgba(185,28,28,0.08)",border:"1px solid rgba(185,28,28,0.2)",borderRadius:100,padding:"4px 12px"}}>Flexibility</span>
       </div>
       {!started?(
         <div style={{background:PANEL,border:`1px solid ${BORDER2}`,borderRadius:18,padding:"32px 24px",textAlign:"center"}}>
           <div style={{fontSize:44,marginBottom:14}}>🔄</div>
           <h2 style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:26,letterSpacing:2,color:WHITE,marginBottom:14}}>Cognitive Switch</h2>
           <div style={{display:"flex",gap:12,marginBottom:18}}>
-            <div style={{flex:1,background:"rgba(255,255,255,0.04)",border:`1px solid ${BORDER2}`,borderRadius:12,padding:"14px"}}>
-              <p style={{fontSize:16,fontWeight:700,color:E_BLUE,marginBottom:6,letterSpacing:".1em"}}>SHAPE RULE</p>
-              <p style={{fontSize:16,color:MUTED}}>Tap the button matching the <strong style={{color:WHITE}}>shape</strong></p>
+            <div style={{flex:1,background:"rgba(11,21,48,0.04)",border:`1px solid ${BORDER2}`,borderRadius:12,padding:"14px"}}>
+              <p style={{fontSize:17,fontWeight:700,color:E_BLUE,marginBottom:6,letterSpacing:".1em"}}>SHAPE RULE</p>
+              <p style={{fontSize:17,color:MUTED}}>Tap the button matching the <strong style={{color:WHITE}}>shape</strong></p>
             </div>
-            <div style={{flex:1,background:"rgba(255,255,255,0.04)",border:`1px solid ${BORDER2}`,borderRadius:12,padding:"14px"}}>
-              <p style={{fontSize:16,fontWeight:700,color:RED,marginBottom:6,letterSpacing:".1em"}}>COLOUR RULE</p>
-              <p style={{fontSize:16,color:MUTED}}>Tap the button matching the <strong style={{color:WHITE}}>colour</strong></p>
+            <div style={{flex:1,background:"rgba(11,21,48,0.04)",border:`1px solid ${BORDER2}`,borderRadius:12,padding:"14px"}}>
+              <p style={{fontSize:17,fontWeight:700,color:RED,marginBottom:6,letterSpacing:".1em"}}>COLOUR RULE</p>
+              <p style={{fontSize:17,color:MUTED}}>Tap the button matching the <strong style={{color:WHITE}}>colour</strong></p>
             </div>
           </div>
-          <p style={{fontSize:16,color:AMBER,marginBottom:22}}>⚠ The rule switches mid-task without warning.</p>
-          <button onClick={()=>{stopVoice();setSt(true);}} style={{border:"none",borderRadius:100,padding:"14px 40px",fontSize:16,fontWeight:700,fontFamily:"'Space Grotesk',sans-serif",cursor:"pointer",background:`linear-gradient(135deg,${RED}cc,${RED})`,color:WHITE,letterSpacing:".05em"}}>Start →</button>
+          <p style={{fontSize:17,color:AMBER,marginBottom:22}}>⚠ The rule switches mid-task without warning.</p>
+          <button onClick={()=>{stopVoice();setSt(true);}} style={{border:"none",borderRadius:100,padding:"14px 40px",fontSize:17,fontWeight:700,fontFamily:"'Space Grotesk',sans-serif",cursor:"pointer",background:`linear-gradient(135deg,${RED}cc,${RED})`,color:WHITE,letterSpacing:".05em"}}>Start →</button>
         </div>
       ):(
         <div>
-          <div style={{background:switched?"rgba(251,191,36,0.09)":"rgba(0,200,255,0.04)",border:`1.5px solid ${switched?AMBER:BORDER}`,borderRadius:12,padding:"10px 16px",marginBottom:12,textAlign:"center",transition:"all .3s"}}>
-            {switched&&<p className="pulse" style={{fontSize:15,fontWeight:700,color:AMBER,letterSpacing:".12em",textTransform:"uppercase",marginBottom:2}}>⚠ RULE SWITCH!</p>}
-            <p style={{fontSize:16,fontWeight:700,color:switched?AMBER:E_BLUE}}>Active rule: <strong>{rule==="shape"?"SORT BY SHAPE":"SORT BY COLOUR"}</strong></p>
+          <div style={{background:switched?"rgba(146,64,14,0.09)":"rgba(0,78,124,0.04)",border:`1.5px solid ${switched?AMBER:BORDER}`,borderRadius:12,padding:"10px 16px",marginBottom:12,textAlign:"center",transition:"all .3s"}}>
+            {switched&&<p className="pulse" style={{fontSize:16,fontWeight:700,color:AMBER,letterSpacing:".12em",textTransform:"uppercase",marginBottom:2}}>⚠ RULE SWITCH!</p>}
+            <p style={{fontSize:17,fontWeight:700,color:switched?AMBER:E_BLUE}}>Active rule: <strong>{rule==="shape"?"SORT BY SHAPE":"SORT BY COLOUR"}</strong></p>
           </div>
           <div style={{background:PANEL,border:`1px solid ${BORDER2}`,borderRadius:18,padding:"24px",textAlign:"center",marginBottom:12,minHeight:120,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:6}}>
             <ShapeEl shape={item.shape} color={item.color} size={82}/>
-            <p style={{fontSize:16,color:DIMMED,letterSpacing:".1em",textTransform:"uppercase",marginTop:4}}>Item {idx+1} of {items.length}</p>
+            <p style={{fontSize:17,color:DIMMED,letterSpacing:".1em",textTransform:"uppercase",marginTop:4}}>Item {idx+1} of {items.length}</p>
           </div>
           {rule==="shape"?(
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
               {SHAPE_BTNS.map(sh=>(
-                <button key={sh} onClick={()=>handleAnswer(sh)} style={{border:`1.5px solid ${BORDER2}`,borderRadius:14,padding:"14px",background:"rgba(255,255,255,0.03)",cursor:"pointer",display:"flex",flexDirection:"column",alignItems:"center",gap:8,transition:"all .12s"}}
+                <button key={sh} onClick={()=>handleAnswer(sh)} style={{border:`1.5px solid ${BORDER2}`,borderRadius:14,padding:"14px",background:"rgba(11,21,48,0.03)",cursor:"pointer",display:"flex",flexDirection:"column",alignItems:"center",gap:8,transition:"all .12s"}}
                   onMouseEnter={e=>e.currentTarget.style.borderColor=E_BLUE}
                   onMouseLeave={e=>e.currentTarget.style.borderColor=BORDER2}>
                   <ShapeEl shape={sh} color={WHITE} size={32}/>
-                  <span style={{fontSize:14,fontWeight:700,color:MUTED,textTransform:"capitalize",letterSpacing:".06em",fontFamily:"'Space Grotesk',sans-serif"}}>{sh}</span>
+                  <span style={{fontSize:16,fontWeight:700,color:MUTED,textTransform:"capitalize",letterSpacing:".06em",fontFamily:"'Space Grotesk',sans-serif"}}>{sh}</span>
                 </button>
               ))}
             </div>
@@ -1327,7 +1327,7 @@ function SwitchChallenge({onComplete, difficulty, soundOn, voiceClip}){
                   onMouseEnter={e=>e.currentTarget.style.background=`${cb.c}22`}
                   onMouseLeave={e=>e.currentTarget.style.background=`${cb.c}0e`}>
                   <div style={{width:24,height:24,borderRadius:"50%",background:cb.c,boxShadow:`0 0 10px ${cb.c}77`,flexShrink:0}}/>
-                  <span style={{fontSize:16,fontWeight:700,color:WHITE,fontFamily:"'Space Grotesk',sans-serif"}}>{cb.n}</span>
+                  <span style={{fontSize:17,fontWeight:700,color:WHITE,fontFamily:"'Space Grotesk',sans-serif"}}>{cb.n}</span>
                 </button>
               ))}
             </div>
@@ -1363,7 +1363,13 @@ function NeuralDefense({onComplete, difficulty, soundOn, voiceClip}){
   const [score, setScore] = useState(0);
   const [hits, setHits] = useState(0);
   const [misses, setMisses] = useState(0);
-  const [shieldX, setShieldX] = useState(GAME_WIDTH/2 - SHIELD_WIDTH/2);
+  // Shield position lives in a ref (read every render), so dragging never forces its own re-render
+  const shieldXRef = useRef(GAME_WIDTH/2 - SHIELD_WIDTH/2);
+  const shieldElRef = useRef(null);   // the shield div, moved directly for instant response
+  const boxRef = useRef(null);        // outer play-area box (measured for scale)
+  const worldRef = useRef(null);      // inner 400x500 world, scaled to fit the box
+  const pointersRef = useRef({});     // active pointers: {id: {startX,startY,startT,moved}}
+  const [worldScale, setWorldScale] = useState(1); // box width / 400, so phones play the same 400-wide world
   const [shapes, setShapes] = useState([]);
   const [particles, setParticles] = useState([]);
   const [waveTime, setWaveTime] = useState(WAVE_DURATION);
@@ -1531,13 +1537,13 @@ function NeuralDefense({onComplete, difficulty, soundOn, voiceClip}){
       });
       
       // Decay particles
-      setParticles(prev => prev.map(p => ({...p, life: p.life - 1})).filter(p => p.life > 0));
+      setParticles(prev => prev.length ? prev.map(p => ({...p, life: p.life - 1})).filter(p => p.life > 0) : prev);
       
       // Decay lightning bolts
-      setLightningBolts(prev => prev.map(l => ({...l, life: l.life - 1, targetY: l.targetY - 20})).filter(l => l.life > 0));
+      setLightningBolts(prev => prev.length ? prev.map(l => ({...l, life: l.life - 1, targetY: l.targetY - 20})).filter(l => l.life > 0) : prev);
       
       // Decay score popups
-      setScorePopups(prev => prev.map(p => ({...p, life: p.life - 1, y: p.y - 2})).filter(p => p.life > 0));
+      setScorePopups(prev => prev.length ? prev.map(p => ({...p, life: p.life - 1, y: p.y - 2})).filter(p => p.life > 0) : prev);
       
       gameLoopRef.current = requestAnimationFrame(gameLoop);
     }
@@ -1546,6 +1552,22 @@ function NeuralDefense({onComplete, difficulty, soundOn, voiceClip}){
     return () => {
       if(gameLoopRef.current) cancelAnimationFrame(gameLoopRef.current);
     };
+  }, [phase]);
+
+  // Fit the 400-wide game world to the real box width (phones are narrower than 400px)
+  useLayoutEffect(()=>{
+    if(phase !== "playing") return;
+    const el = boxRef.current;
+    if(!el) return;
+    const measure = () => {
+      const w = el.clientWidth;               // inside the border
+      if(w > 0) setWorldScale(Math.min(1, w / GAME_WIDTH));
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    let ro = null;
+    if(typeof ResizeObserver !== "undefined"){ ro = new ResizeObserver(measure); ro.observe(el); }
+    return () => { window.removeEventListener("resize", measure); if(ro) ro.disconnect(); };
   }, [phase]);
 
   // Cleanup on unmount
@@ -1573,7 +1595,7 @@ function NeuralDefense({onComplete, difficulty, soundOn, voiceClip}){
     playShootSound();
     
     // 🎆 LIGHTNING BOLT EFFECT
-    const shieldCenter = shieldX + shieldWidthRef.current/2;
+    const shieldCenter = shieldXRef.current + shieldWidthRef.current/2;
     setLightningBolts(prev => [...prev, {
       id: Math.random(),
       x: shieldCenter,
@@ -1687,25 +1709,54 @@ function NeuralDefense({onComplete, difficulty, soundOn, voiceClip}){
     }
   }
 
-  function handleMouseMove(e){
-    if(phase !== "playing") return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left - shieldWidthRef.current/2;
-    setShieldX(Math.max(0, Math.min(GAME_WIDTH - shieldWidthRef.current, x)));
+  // ── Input: pointer events (touch, mouse and pen share one path) ─────────────
+  // Convert a screen x position into the 400-wide game world, whatever the real box width is.
+  function worldXFromClient(clientX){
+    const rect = worldRef.current.getBoundingClientRect();
+    const scale = rect.width / GAME_WIDTH || 1;
+    return (clientX - rect.left) / scale;
+  }
+  function moveShieldTo(clientX){
+    if(!worldRef.current) return;
+    const x = worldXFromClient(clientX) - shieldWidthRef.current/2;
+    const clamped = Math.max(0, Math.min(GAME_WIDTH - shieldWidthRef.current, x));
+    shieldXRef.current = clamped;
+    if(shieldElRef.current) shieldElRef.current.style.left = clamped + "px"; // immediate, no re-render
   }
 
-  function handleTouchMove(e){
+  function handlePointerDown(e){
     if(phase !== "playing") return;
-    e.preventDefault();
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.touches[0].clientX - rect.left - shieldWidthRef.current/2;
-    setShieldX(Math.max(0, Math.min(GAME_WIDTH - shieldWidthRef.current, x)));
+    pointersRef.current[e.pointerId] = {startX:e.clientX, startY:e.clientY, startT:Date.now(), moved:false, primary:e.isPrimary};
+    try { e.currentTarget.setPointerCapture(e.pointerId); } catch(_) {}
+    // The first finger steers: the shield jumps under it at once (no waiting for a slide)
+    if(e.isPrimary) moveShieldTo(e.clientX);
   }
 
-  function handleTouchEnd(e){
+  function handlePointerMove(e){
     if(phase !== "playing") return;
-    e.preventDefault(); // CHANGE 1: stops browser synthesising a ghost onClick ~300ms after touchend
-    handleShoot();
+    const ptr = pointersRef.current[e.pointerId];
+    if(e.pointerType === "mouse"){
+      // Mouse: the shield follows the cursor without clicking
+      moveShieldTo(e.clientX);
+      if(ptr && Math.hypot(e.clientX-ptr.startX, e.clientY-ptr.startY) > 10) ptr.moved = true;
+      return;
+    }
+    if(!ptr) return;
+    if(Math.hypot(e.clientX-ptr.startX, e.clientY-ptr.startY) > 10) ptr.moved = true;
+    if(ptr.primary) moveShieldTo(e.clientX);   // only the first finger steers
+  }
+
+  function handlePointerUp(e){
+    const ptr = pointersRef.current[e.pointerId];
+    delete pointersRef.current[e.pointerId];
+    try { e.currentTarget.releasePointerCapture(e.pointerId); } catch(_) {}
+    if(phase !== "playing" || !ptr) return;
+    // A tap (short, barely moved) shoots. A drag never shoots when you lift your finger.
+    if(!ptr.moved && Date.now() - ptr.startT < 500) handleShoot();
+  }
+
+  function handlePointerCancel(e){
+    delete pointersRef.current[e.pointerId];
   }
 
   // Render shape SVG
@@ -1724,20 +1775,20 @@ function NeuralDefense({onComplete, difficulty, soundOn, voiceClip}){
         <div style={{background:PANEL,border:`1px solid ${BORDER2}`,borderRadius:18,padding:"32px 24px",textAlign:"center"}}>
           <div style={{fontSize:48,marginBottom:14}}>🛡️</div>
           <h2 style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:26,letterSpacing:2,color:WHITE,marginBottom:10}}>Neural Defense</h2>
-          <p style={{fontSize:16,color:MUTED,lineHeight:1.85,marginBottom:20}}>
+          <p style={{fontSize:17,color:MUTED,lineHeight:1.85,marginBottom:20}}>
             <strong style={{color:WHITE}}>THE OBJECTIVE:</strong><br/>
             Shapes fall from above in three waves.<br/>
             <strong style={{color:PURPLE}}>Move your shield</strong> left and right to aim,<br/>
             then <strong style={{color:PURPLE}}>tap to fire</strong> and destroy every shape.<br/>
-            <span style={{fontSize:14,color:DIMMED}}>Don't let any reach the bottom — each miss breaks your combo</span><br/>
-            <span style={{fontSize:14,color:"#FFD700"}}>⭐ Watch for gold stars — destroy them for 30 bonus points!</span>
+            <span style={{fontSize:16,color:DIMMED}}>Don't let any reach the bottom — each miss breaks your combo</span><br/>
+            <span style={{fontSize:16,color:AMBER}}>⭐ Watch for gold stars — destroy them for 30 bonus points!</span>
           </p>
-          <div style={{background:"rgba(139,92,246,0.08)",border:"1px solid rgba(139,92,246,0.25)",borderRadius:12,padding:"16px 18px",marginBottom:22}}>
-            <p style={{fontSize:14,color:MUTED,lineHeight:1.75}}>
+          <div style={{background:"rgba(109,40,217,0.08)",border:"1px solid rgba(109,40,217,0.25)",borderRadius:12,padding:"16px 18px",marginBottom:22}}>
+            <p style={{fontSize:16,color:MUTED,lineHeight:1.75}}>
               This trains your brain's <strong style={{color:WHITE}}>sustained attention, spatial prediction and rapid target acquisition</strong> — the attentional networks that govern performance under real pressure.
             </p>
           </div>
-          <button onClick={()=>{stopVoice();startGame();}} style={{border:"none",borderRadius:100,padding:"14px 40px",fontSize:16,fontWeight:700,fontFamily:"'Space Grotesk',sans-serif",cursor:"pointer",background:`linear-gradient(135deg,${PURPLE}cc,${PURPLE})`,color:WHITE,letterSpacing:".05em",boxShadow:`0 6px 28px ${PURPLE}44`,animation:"pulse 2s infinite"}}>
+          <button onClick={()=>{stopVoice();startGame();}} style={{border:"none",borderRadius:100,padding:"14px 40px",fontSize:17,fontWeight:700,fontFamily:"'Space Grotesk',sans-serif",cursor:"pointer",background:`linear-gradient(135deg,${PURPLE}cc,${PURPLE})`,color:WHITE,letterSpacing:".05em",boxShadow:`0 6px 28px ${PURPLE}44`,animation:"pulse 2s infinite"}}>
             ⚡ Start →
           </button>
         </div>
@@ -1750,7 +1801,7 @@ function NeuralDefense({onComplete, difficulty, soundOn, voiceClip}){
       <RoundProgress round={6}/>
       
       {/* 🎮 DRAMATIC GAME HUD */}
-      <div style={{background:"rgba(7,15,30,0.95)",border:`2px solid ${waveTime<=5?"rgba(239,68,68,0.6)":waveTime<=10?"rgba(251,191,36,0.4)":"rgba(139,92,246,0.3)"}`,borderRadius:14,padding:"12px 16px",marginBottom:10,boxShadow:waveTime<=5?`0 0 20px rgba(239,68,68,0.3)`:waveTime<=10?`0 0 15px rgba(251,191,36,0.2)`:"none",transition:"all .3s"}}>
+      <div style={{background:"rgba(244,247,251,0.95)",border:`2px solid ${waveTime<=5?"rgba(185,28,28,0.6)":waveTime<=10?"rgba(146,64,14,0.4)":"rgba(109,40,217,0.3)"}`,borderRadius:14,padding:"12px 16px",marginBottom:10,boxShadow:waveTime<=5?`0 0 20px rgba(185,28,28,0.3)`:waveTime<=10?`0 0 15px rgba(146,64,14,0.2)`:"none",transition:"all .3s"}}>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
           {/* Left: Wave + Hits */}
           <div>
@@ -1758,18 +1809,18 @@ function NeuralDefense({onComplete, difficulty, soundOn, voiceClip}){
               {[1,2,3].map(w=>(
                 <div key={w} style={{width:28,height:6,borderRadius:3,background:w<=wave?`linear-gradient(90deg,${PURPLE},${E_BLUE})`:BORDER2,transition:"all .3s"}}/>
               ))}
-              <span style={{fontSize:12,color:DIMMED,fontWeight:700,marginLeft:4}}>WAVE {wave}/3</span>
+              <span style={{fontSize:14,color:DIMMED,fontWeight:700,marginLeft:4}}>WAVE {wave}/3</span>
             </div>
             <div style={{display:"flex",gap:12,alignItems:"center"}}>
-              <span style={{fontSize:13,color:MUTED}}>🎯 <strong style={{color:GREEN}}>{hits}</strong> hits</span>
-              <span style={{fontSize:13,color:MUTED}}>❌ <strong style={{color:RED}}>{misses}</strong> missed</span>
+              <span style={{fontSize:15,color:MUTED}}>🎯 <strong style={{color:GREEN}}>{hits}</strong> hits</span>
+              <span style={{fontSize:15,color:MUTED}}>❌ <strong style={{color:RED}}>{misses}</strong> missed</span>
               {combo >= 3 && (
                 <span style={{
-                  fontSize:11, fontWeight:700, letterSpacing:".08em",
+                  fontSize:14, fontWeight:700, letterSpacing:".08em",
                   padding:"2px 8px", borderRadius:100,
-                  background: combo >= 10 ? `rgba(167,139,250,0.18)` : `rgba(251,191,36,0.15)`,
+                  background: combo >= 10 ? `rgba(109,40,217,0.18)` : `rgba(146,64,14,0.15)`,
                   color: combo >= 10 ? VIOLET : AMBER,
-                  border: `1px solid ${combo >= 10 ? "rgba(167,139,250,0.4)" : "rgba(251,191,36,0.35)"}`,
+                  border: `1px solid ${combo >= 10 ? "rgba(109,40,217,0.4)" : "rgba(146,64,14,0.35)"}`,
                   animation:"pulse 0.8s infinite"
                 }}>
                   <FlameIcon size={13}/> ×{combo >= 10 ? "2" : "1.5"}
@@ -1780,42 +1831,48 @@ function NeuralDefense({onComplete, difficulty, soundOn, voiceClip}){
           {/* Centre: Score */}
           <div style={{textAlign:"center"}}>
             <p style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:32,letterSpacing:2,color:WHITE,lineHeight:1}}>{score}</p>
-            <p style={{fontSize:11,color:DIMMED,letterSpacing:".1em"}}>POINTS</p>
+            <p style={{fontSize:14,color:DIMMED,letterSpacing:".1em"}}>POINTS</p>
           </div>
           {/* Right: Countdown clock */}
           <div style={{textAlign:"right"}}>
-            <div style={{background:waveTime<=5?"rgba(239,68,68,0.15)":waveTime<=10?"rgba(251,191,36,0.1)":"rgba(139,92,246,0.1)",border:`2px solid ${waveTime<=5?"rgba(239,68,68,0.7)":waveTime<=10?AMBER:PURPLE}`,borderRadius:10,padding:"6px 12px",minWidth:58,textAlign:"center"}}>
+            <div style={{background:waveTime<=5?"rgba(185,28,28,0.15)":waveTime<=10?"rgba(146,64,14,0.1)":"rgba(109,40,217,0.1)",border:`2px solid ${waveTime<=5?"rgba(185,28,28,0.7)":waveTime<=10?AMBER:PURPLE}`,borderRadius:10,padding:"6px 12px",minWidth:58,textAlign:"center"}}>
               <p style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:28,letterSpacing:1,color:waveTime<=5?RED:waveTime<=10?AMBER:PURPLE,lineHeight:1,animation:waveTime<=5?"screen-shake .2s infinite":"none"}}>{waveTime}</p>
-              <p style={{fontSize:10,color:DIMMED,letterSpacing:".1em"}}>SECS</p>
+              <p style={{fontSize:14,color:DIMMED,letterSpacing:".1em"}}>SECS</p>
             </div>
           </div>
         </div>
         {/* Wave progress bar */}
-        <div style={{marginTop:8,height:4,background:"rgba(255,255,255,0.05)",borderRadius:100,overflow:"hidden"}}>
-          <div style={{height:"100%",background:waveTime<=5?`linear-gradient(90deg,${RED},#FF6B6B)`:waveTime<=10?`linear-gradient(90deg,${AMBER},#FDE68A)`:`linear-gradient(90deg,${PURPLE},${E_BLUE})`,width:`${(waveTime/WAVE_DURATION)*100}%`,transition:"width 1s linear",borderRadius:100}}/>
+        <div style={{marginTop:8,height:4,background:"rgba(11,21,48,0.05)",borderRadius:100,overflow:"hidden"}}>
+          <div style={{height:"100%",background:waveTime<=5?`linear-gradient(90deg,${RED},#DC2626)`:waveTime<=10?`linear-gradient(90deg,${AMBER},#FDE68A)`:`linear-gradient(90deg,${PURPLE},${E_BLUE})`,width:`${(waveTime/WAVE_DURATION)*100}%`,transition:"width 1s linear",borderRadius:100}}/>
         </div>
       </div>
 
-      {/* Game area */}
-      <div 
-        onMouseMove={handleMouseMove}
-        onTouchMove={handleTouchMove}
-        onTouchEnd={handleTouchEnd}
-        onClick={handleShoot}
+      {/* Game area: outer box handles input and size; inner world is always 400x500 and is scaled to fit */}
+      <div
+        ref={boxRef}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerCancel}
         style={{
           position:"relative",
           width:GAME_WIDTH,
           maxWidth:"100%",
-          height:GAME_HEIGHT,
+          height:GAME_HEIGHT*worldScale + 4,   // + the 2px top and bottom border
           margin:"0 auto",
-          background:"linear-gradient(180deg, rgba(13,24,48,0.4), rgba(7,15,30,0.95))",
+          background:"linear-gradient(180deg, rgba(255,255,255,0.4), rgba(244,247,251,0.95))",
           border:`2px solid ${BORDER}`,
           borderRadius:16,
           overflow:"hidden",
           cursor:"crosshair",
-          touchAction:"none"
+          touchAction:"none",
+          userSelect:"none",
+          WebkitUserSelect:"none",
+          WebkitTouchCallout:"none",
+          WebkitTapHighlightColor:"transparent"
         }}
       >
+      <div ref={worldRef} style={{position:"absolute",left:0,top:0,width:GAME_WIDTH,height:GAME_HEIGHT,transform:`scale(${worldScale})`,transformOrigin:"top left"}}>
         {/* Falling shapes */}
         {shapes.map(s => (
           <div key={s.id} style={{position:"absolute",left:s.x,top:s.y,pointerEvents:"none"}}>
@@ -1925,16 +1982,16 @@ function NeuralDefense({onComplete, difficulty, soundOn, voiceClip}){
             left:0,
             right:0,
             bottom:0,
-            background:"rgba(239,68,68,0.3)",
+            background:"rgba(185,28,28,0.3)",
             pointerEvents:"none",
             animation:"screen-shake 0.2s"
           }}/>
         )}
         
         {/* Shield with glow effect */}
-        <div style={{
+        <div ref={shieldElRef} style={{
           position:"absolute",
-          left:shieldX,
+          left:shieldXRef.current,
           bottom:20,
           width:curShieldWidth,
           height:12,
@@ -1942,15 +1999,15 @@ function NeuralDefense({onComplete, difficulty, soundOn, voiceClip}){
           borderRadius:6,
           boxShadow:shieldActive ? `0 0 30px ${PURPLE}, 0 0 60px ${PURPLE}88` : `0 0 16px ${PURPLE}88`,
           pointerEvents:"none",
-          transition:"all 0.08s",
+          transition:"transform 0.08s, box-shadow 0.08s",   // not "all": easing the left position made the shield trail the finger
           transform:shieldActive ? "scale(1.1)" : "scale(1)"
         }}/>
         
         {/* Tap instruction — only shown until first shot */}
         {!hintDismissed && (
-          <div style={{position:"absolute",bottom:50,left:"50%",transform:"translateX(-50%)",fontSize:14,color:MUTED,pointerEvents:"none",textAlign:"center",transition:"opacity .3s"}}>
+          <div style={{position:"absolute",bottom:50,left:"50%",transform:"translateX(-50%)",fontSize:16,color:MUTED,pointerEvents:"none",textAlign:"center",transition:"opacity .3s"}}>
             <div style={{marginBottom:4}}>Tap anywhere to shoot</div>
-            <div style={{fontSize:14,color:PURPLE,background:"rgba(139,92,246,0.12)",padding:"5px 10px",borderRadius:6}}>
+            <div style={{fontSize:16,color:PURPLE,background:"rgba(109,40,217,0.12)",padding:"5px 10px",borderRadius:6}}>
               🛡️ Shield blocks incoming shapes
             </div>
           </div>
@@ -1960,14 +2017,14 @@ function NeuralDefense({onComplete, difficulty, soundOn, voiceClip}){
         {waveTransition && (
           <div style={{
             position:"absolute", inset:0,
-            background:"rgba(7,15,30,0.88)",
+            background:"rgba(244,247,251,0.88)",
             display:"flex", flexDirection:"column",
             alignItems:"center", justifyContent:"center",
             pointerEvents:"none",
             animation:"fadeUp 0.35s ease both",
           }}>
             <div style={{
-              fontSize:11, fontWeight:700, letterSpacing:".22em",
+              fontSize:14, fontWeight:700, letterSpacing:".22em",
               textTransform:"uppercase", color:PURPLE,
               marginBottom:10, opacity:0.8,
             }}>Get ready</div>
@@ -2002,6 +2059,7 @@ function NeuralDefense({onComplete, difficulty, soundOn, voiceClip}){
             </div>
           </div>
         )}
+      </div>
       </div>
       
       {/* Add CSS keyframes for lightning flicker and screen shake */}
@@ -2105,27 +2163,27 @@ function Results({scores,level,newLevel,streak,dailyAction,arch,challengeData,is
 
       {/* ── 1. LEVEL UP BANNER ── */}
       {levelUp&&<div style={{background:`linear-gradient(135deg,${newLevel.color}22,transparent)`,border:`2px solid ${newLevel.color}`,borderRadius:16,padding:"18px 22px",textAlign:"center",marginBottom:14}}>
-        <p style={{fontSize:16,fontWeight:700,color:newLevel.color,letterSpacing:".16em",textTransform:"uppercase",marginBottom:6}}>⚡ Level Up!</p>
+        <p style={{fontSize:17,fontWeight:700,color:newLevel.color,letterSpacing:".16em",textTransform:"uppercase",marginBottom:6}}>⚡ Level Up!</p>
         <p style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:26,letterSpacing:2,color:WHITE}}>You are now a <span style={{color:newLevel.color}}>{newLevel.name}</span></p>
       </div>}
 
       {/* ── 2. SCORE HERO ── */}
       <div style={{background:`linear-gradient(145deg,${DARK2},${DARK})`,border:`1px solid ${gradeColor}22`,borderRadius:20,padding:"30px 24px",textAlign:"center",marginBottom:14}}>
-        <p style={{fontSize:15,fontWeight:700,color:DIMMED,letterSpacing:".14em",textTransform:"uppercase",marginBottom:10}}>Brain Training Complete</p>
+        <p style={{fontSize:16,fontWeight:700,color:DIMMED,letterSpacing:".14em",textTransform:"uppercase",marginBottom:10}}>Brain Training Complete</p>
         <div style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:72,letterSpacing:2,color:gradeColor,lineHeight:1,marginBottom:4}}>{total}</div>
         <p style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:18,letterSpacing:4,color:gradeColor,marginBottom:8}}>{grade}</p>
-        {avgMs&&<p style={{fontSize:16,color:MUTED,marginBottom:10}}>Avg reaction time: <strong style={{color:WHITE}}>{avgMs}ms</strong>{avgMs<270?"  ⚡":avgMs<370?"  ✓":""}</p>}
-        {streak>0&&<div style={{display:"inline-flex",alignItems:"center",gap:8,background:"rgba(251,191,36,0.06)",border:"1px solid rgba(251,191,36,0.16)",borderRadius:100,padding:"6px 14px",fontSize:14,color:AMBER,fontWeight:600}}><FlameIcon size={14}/> {streak}-day streak · +{streak*5}% bonus</div>}
+        {avgMs&&<p style={{fontSize:17,color:MUTED,marginBottom:10}}>Avg reaction time: <strong style={{color:WHITE}}>{avgMs}ms</strong>{avgMs<270?"  ⚡":avgMs<370?"  ✓":""}</p>}
+        {streak>0&&<div style={{display:"inline-flex",alignItems:"center",gap:8,background:"rgba(146,64,14,0.06)",border:"1px solid rgba(146,64,14,0.16)",borderRadius:100,padding:"6px 14px",fontSize:16,color:AMBER,fontWeight:600}}><FlameIcon size={14}/> {streak}-day streak · +{streak*5}% bonus</div>}
       </div>
 
       {/* ── 2b. IMPROVEMENT VS FIRST SESSION — only when genuine ── */}
       {improvement && (
         <div style={{background:`linear-gradient(135deg,${GREEN}14,${GREEN}05)`,border:`1px solid ${GREEN}44`,borderRadius:16,padding:"16px 20px",marginBottom:14,animation:"fadeUp .4s ease both"}}>
-          <p style={{fontSize:12,fontWeight:700,color:GREEN,letterSpacing:".16em",textTransform:"uppercase",marginBottom:6}}>▲ Improving</p>
-          <p style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:30,letterSpacing:1.5,color:WHITE,lineHeight:1.1,marginBottom:8}}>+{improvement.average}% <span style={{fontSize:16,color:MUTED,letterSpacing:1}}>vs your first session</span></p>
+          <p style={{fontSize:14,fontWeight:700,color:GREEN,letterSpacing:".16em",textTransform:"uppercase",marginBottom:6}}>▲ Improving</p>
+          <p style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:30,letterSpacing:1.5,color:WHITE,lineHeight:1.1,marginBottom:8}}>+{improvement.average}% <span style={{fontSize:17,color:MUTED,letterSpacing:1}}>vs your first session</span></p>
           <div style={{display:"flex",flexWrap:"wrap",gap:8}}>
             {Object.entries(improvement.individual).filter(([,v])=>v>=IMPROVEMENT_MIN).map(([k,v])=>(
-              <span key={k} style={{fontSize:13,fontWeight:700,color:GREEN,background:`${GREEN}14`,border:`1px solid ${GREEN}33`,borderRadius:100,padding:"4px 12px"}}>{improvementNames[k]||k} +{v}%</span>
+              <span key={k} style={{fontSize:15,fontWeight:700,color:GREEN,background:`${GREEN}14`,border:`1px solid ${GREEN}33`,borderRadius:100,padding:"4px 12px"}}>{improvementNames[k]||k} +{v}%</span>
             ))}
           </div>
         </div>
@@ -2133,7 +2191,7 @@ function Results({scores,level,newLevel,streak,dailyAction,arch,challengeData,is
 
       {/* ── 3. TODAY'S FOCUS — hidden until user expands full analysis ── */}
       {showDetails && (<div style={{
-        background:`linear-gradient(135deg,rgba(0,200,255,0.07),rgba(0,200,255,0.02))`,
+        background:`linear-gradient(135deg,rgba(0,78,124,0.07),rgba(0,78,124,0.02))`,
         border:`1px solid ${E_BLUE}44`,
         borderLeft:`4px solid ${E_BLUE}`,
         borderRadius:"0 16px 16px 0",
@@ -2142,56 +2200,56 @@ function Results({scores,level,newLevel,streak,dailyAction,arch,challengeData,is
         animation:"fadeUp .3s ease both",
       }}>
         {/* Label */}
-        <p style={{fontSize:11,fontWeight:700,color:E_BLUE,letterSpacing:".2em",textTransform:"uppercase",marginBottom:10}}>⚡ Today's Focus</p>
+        <p style={{fontSize:14,fontWeight:700,color:E_BLUE,letterSpacing:".2em",textTransform:"uppercase",marginBottom:10}}>⚡ Today's Focus</p>
         {/* Action title — this is the headline */}
         <p style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:26,letterSpacing:1.5,color:WHITE,lineHeight:1.1,marginBottom:12}}>{dailyAction.title}</p>
         {/* The action itself — readable and prominent */}
-        <p style={{fontSize:16,color:MUTED,lineHeight:1.8,marginBottom:16,fontWeight:400}}>{dailyAction.action}</p>
+        <p style={{fontSize:17,color:MUTED,lineHeight:1.8,marginBottom:16,fontWeight:400}}>{dailyAction.action}</p>
         {/* Neuroscience — de-emphasised supporting note */}
         <div style={{
           display:"flex",gap:10,alignItems:"flex-start",
           padding:"10px 12px",
-          background:"rgba(255,255,255,0.025)",
-          border:`1px solid rgba(255,255,255,0.05)`,
+          background:"rgba(11,21,48,0.025)",
+          border:`1px solid rgba(11,21,48,0.05)`,
           borderRadius:10,
         }}>
-          <span style={{fontSize:13,flexShrink:0,marginTop:1,opacity:.6}}>🔬</span>
-          <p style={{fontSize:15,color:MUTED,lineHeight:1.75,fontStyle:"italic"}}>{dailyAction.science}</p>
+          <span style={{fontSize:15,flexShrink:0,marginTop:1,opacity:.6}}>🔬</span>
+          <p style={{fontSize:16,color:MUTED,lineHeight:1.75,fontStyle:"italic"}}>{dailyAction.science}</p>
         </div>
       </div>)}
 
       {/* ── 4. 21-DAY COMEBACK — hidden until user expands full analysis ── */}
       {showDetails && challengeData && (
         <div style={{
-          background:`linear-gradient(135deg,rgba(251,191,36,0.06),rgba(251,191,36,0.02))`,
-          border:`1px solid rgba(251,191,36,0.22)`,
+          background:`linear-gradient(135deg,rgba(146,64,14,0.06),rgba(146,64,14,0.02))`,
+          border:`1px solid rgba(146,64,14,0.22)`,
           borderRadius:16,
           padding:"20px",
           marginBottom:14,
           animation:"fadeUp .35s ease both",
         }}>
           {/* Comeback message — this is the emotional lead */}
-          <div style={{display:"flex",gap:14,alignItems:"center",marginBottom:16,paddingBottom:16,borderBottom:`1px solid rgba(255,255,255,0.06)`}}>
+          <div style={{display:"flex",gap:14,alignItems:"center",marginBottom:16,paddingBottom:16,borderBottom:`1px solid rgba(11,21,48,0.06)`}}>
             <div style={{
               width:44,height:44,borderRadius:12,flexShrink:0,
-              background:"rgba(251,191,36,0.1)",border:"1px solid rgba(251,191,36,0.25)",
+              background:"rgba(146,64,14,0.1)",border:"1px solid rgba(146,64,14,0.25)",
               display:"flex",alignItems:"center",justifyContent:"center",fontSize:22
             }}><FlameIcon size={18}/></div>
             <div>
-              <p style={{fontSize:16,fontWeight:700,color:WHITE,marginBottom:3}}>
+              <p style={{fontSize:17,fontWeight:700,color:WHITE,marginBottom:3}}>
                 {streak>1 ? `${streak}-day streak — you're building momentum.` : "Day 1 complete. The streak starts now."}
               </p>
-              <p style={{fontSize:14,color:AMBER,lineHeight:1.5}}>
+              <p style={{fontSize:16,color:AMBER,lineHeight:1.5}}>
                 Return tomorrow to keep it alive — consistency is where the real transformation happens.
               </p>
             </div>
           </div>
           {/* Progress — supporting data below the message */}
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10}}>
-            <p style={{fontSize:12,fontWeight:700,color:DIMMED,letterSpacing:".1em",textTransform:"uppercase"}}></p>
-            <span style={{fontSize:13,color:E_BLUE,fontWeight:700}}>Day {challengeData.currentDay||1} of 21</span>
+            <p style={{fontSize:14,fontWeight:700,color:DIMMED,letterSpacing:".1em",textTransform:"uppercase"}}></p>
+            <span style={{fontSize:15,color:E_BLUE,fontWeight:700}}>Day {challengeData.currentDay||1} of 21</span>
           </div>
-          <div style={{height:6,background:"rgba(255,255,255,0.06)",borderRadius:100,overflow:"hidden",marginBottom:10}}>
+          <div style={{height:6,background:"rgba(11,21,48,0.06)",borderRadius:100,overflow:"hidden",marginBottom:10}}>
             <div style={{height:"100%",width:`${((challengeData.currentDay||1)/21)*100}%`,background:`linear-gradient(90deg,${AMBER}88,${AMBER})`,borderRadius:100,transition:"width .6s ease"}}/>
           </div>
           {/* Milestone markers */}
@@ -2199,7 +2257,7 @@ function Results({scores,level,newLevel,streak,dailyAction,arch,challengeData,is
             {[{day:7,label:"Week 1",icon:"⭐"},{day:14,label:"Week 2",icon:"🌟"},{day:21,label:"Complete",icon:"🏆"}].map(m=>(
               <div key={m.day} style={{textAlign:"center",flex:1}}>
                 <div style={{fontSize:18,marginBottom:2,opacity:(challengeData.currentDay||0)>=m.day?1:0.25}}>{m.icon}</div>
-                <p style={{fontSize:12,color:(challengeData.currentDay||0)>=m.day?AMBER:DIMMED,fontWeight:700}}>{m.label}</p>
+                <p style={{fontSize:14,color:(challengeData.currentDay||0)>=m.day?AMBER:DIMMED,fontWeight:700}}>{m.label}</p>
               </div>
             ))}
           </div>
@@ -2208,7 +2266,7 @@ function Results({scores,level,newLevel,streak,dailyAction,arch,challengeData,is
 
       {/* ── 5. ROUND BREAKDOWN ── */}
       <div style={{background:PANEL,border:`1px solid ${BORDER2}`,borderRadius:16,padding:"20px",marginBottom:14}}>
-        <p style={{fontSize:15,fontWeight:700,color:DIMMED,letterSpacing:".12em",textTransform:"uppercase",marginBottom:14}}>{isQuickPlay?"Quick Play Result":"Round Breakdown"}</p>
+        <p style={{fontSize:16,fontWeight:700,color:DIMMED,letterSpacing:".12em",textTransform:"uppercase",marginBottom:14}}>{isQuickPlay?"Quick Play Result":"Round Breakdown"}</p>
         {scores.map((s,i)=>{
           const m=roundMetaByLabel[s.label]||{icon:"🧠",label:s.label,tag:"",max:150}; const pct=Math.min(100,(s.score/m.max)*100);
           const col=pct>65?GREEN:pct>35?AMBER:RED;
@@ -2217,14 +2275,14 @@ function Results({scores,level,newLevel,streak,dailyAction,arch,challengeData,is
               <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:5}}>
                 <div style={{display:"flex",alignItems:"center",gap:8}}>
                   <BTIcon icon={m.icon} size={18}/>
-                  <div><p style={{fontSize:15,fontWeight:600,color:WHITE}}>{m.label}</p><p style={{fontSize:16,color:DIMMED}}>{m.tag}</p></div>
+                  <div><p style={{fontSize:16,fontWeight:600,color:WHITE}}>{m.label}</p><p style={{fontSize:17,color:DIMMED}}>{m.tag}</p></div>
                 </div>
                 <div style={{display:"flex",alignItems:"center",gap:8}}>
-                  {s.reactionMs&&<p style={{fontSize:16,color:DIMMED}}>{s.reactionMs}ms</p>}
-                  <p style={{fontSize:14,fontWeight:700,color:col}}>{s.score}</p>
+                  {s.reactionMs&&<p style={{fontSize:17,color:DIMMED}}>{s.reactionMs}ms</p>}
+                  <p style={{fontSize:16,fontWeight:700,color:col}}>{s.score}</p>
                 </div>
               </div>
-              <div style={{height:4,background:"rgba(255,255,255,0.05)",borderRadius:100,overflow:"hidden"}}>
+              <div style={{height:4,background:"rgba(11,21,48,0.05)",borderRadius:100,overflow:"hidden"}}>
                 <div style={{height:"100%",width:`${pct}%`,background:`linear-gradient(90deg,${col}88,${col})`,borderRadius:100,transition:"width 1.2s ease"}}/>
               </div>
             </div>
@@ -2235,40 +2293,40 @@ function Results({scores,level,newLevel,streak,dailyAction,arch,challengeData,is
       {/* ── 6. BENCHMARK — full sessions only ── */}
       {benchmark && (
         <div style={{background:PANEL,border:`1px solid ${benchmark.color}33`,borderRadius:16,padding:"20px",marginBottom:14}}>
-          <p style={{fontSize:15,fontWeight:700,color:DIMMED,letterSpacing:".12em",textTransform:"uppercase",marginBottom:14}}>📊 How You Rank</p>
+          <p style={{fontSize:16,fontWeight:700,color:DIMMED,letterSpacing:".12em",textTransform:"uppercase",marginBottom:14}}>📊 How You Rank</p>
           <div style={{marginBottom:16}}>
             <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",marginBottom:8}}>
-              <span style={{fontSize:14,color:MUTED}}>Population percentile (estimated)</span>
+              <span style={{fontSize:16,color:MUTED}}>Population percentile (estimated)</span>
               <span style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:22,letterSpacing:1,color:benchmark.color}}>{benchmark.label}</span>
             </div>
-            <div style={{height:10,background:"rgba(255,255,255,0.05)",borderRadius:100,overflow:"hidden"}}>
+            <div style={{height:10,background:"rgba(11,21,48,0.05)",borderRadius:100,overflow:"hidden"}}>
               <div style={{height:"100%",width:`${benchmark.bar}%`,background:`linear-gradient(90deg,${benchmark.color}66,${benchmark.color})`,borderRadius:100,transition:"width 1.4s ease"}}/>
             </div>
             <div style={{display:"flex",justifyContent:"space-between",marginTop:5}}>
-              <span style={{fontSize:13,color:MUTED}}>0</span>
-              <span style={{fontSize:13,color:MUTED}}>Average</span>
-              <span style={{fontSize:13,color:MUTED}}>Elite</span>
+              <span style={{fontSize:15,color:MUTED}}>0</span>
+              <span style={{fontSize:15,color:MUTED}}>Average</span>
+              <span style={{fontSize:15,color:MUTED}}>Elite</span>
             </div>
           </div>
           <div style={{display:"flex",gap:10}}>
-            <div style={{flex:1,background:"rgba(255,255,255,0.025)",border:`1px solid ${BORDER2}`,borderRadius:10,padding:"12px 14px",textAlign:"center"}}>
-              <p style={{fontSize:12,color:DIMMED,letterSpacing:".1em",textTransform:"uppercase",marginBottom:6}}>This Session</p>
+            <div style={{flex:1,background:"rgba(11,21,48,0.025)",border:`1px solid ${BORDER2}`,borderRadius:10,padding:"12px 14px",textAlign:"center"}}>
+              <p style={{fontSize:14,color:DIMMED,letterSpacing:".1em",textTransform:"uppercase",marginBottom:6}}>This Session</p>
               <p style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:28,letterSpacing:1,color:gradeColor}}>{total}</p>
             </div>
-            <div style={{flex:1,background:"rgba(255,255,255,0.025)",border:`1px solid ${bestScore>0?AMBER+"33":BORDER2}`,borderRadius:10,padding:"12px 14px",textAlign:"center"}}>
-              <p style={{fontSize:12,color:DIMMED,letterSpacing:".1em",textTransform:"uppercase",marginBottom:6}}>Personal Best</p>
+            <div style={{flex:1,background:"rgba(11,21,48,0.025)",border:`1px solid ${bestScore>0?AMBER+"33":BORDER2}`,borderRadius:10,padding:"12px 14px",textAlign:"center"}}>
+              <p style={{fontSize:14,color:DIMMED,letterSpacing:".1em",textTransform:"uppercase",marginBottom:6}}>Personal Best</p>
               <p style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:28,letterSpacing:1,color:bestScore>0?AMBER:DIMMED}}>{bestScore>0?Math.max(bestScore,total):"—"}</p>
             </div>
             {pbDiff !== null && (
-              <div style={{flex:1,background:pbDiff>=0?"rgba(52,211,153,0.05)":"rgba(248,113,113,0.05)",border:`1px solid ${pbDiff>=0?GREEN+"33":RED+"33"}`,borderRadius:10,padding:"12px 14px",textAlign:"center"}}>
-                <p style={{fontSize:12,color:DIMMED,letterSpacing:".1em",textTransform:"uppercase",marginBottom:6}}>vs Best</p>
+              <div style={{flex:1,background:pbDiff>=0?"rgba(5,86,63,0.05)":"rgba(185,28,28,0.05)",border:`1px solid ${pbDiff>=0?GREEN+"33":RED+"33"}`,borderRadius:10,padding:"12px 14px",textAlign:"center"}}>
+                <p style={{fontSize:14,color:DIMMED,letterSpacing:".1em",textTransform:"uppercase",marginBottom:6}}>vs Best</p>
                 <p style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:28,letterSpacing:1,color:pbDiff>=0?GREEN:RED}}>{pbDiff>=0?`+${pbDiff}`:pbDiff}</p>
               </div>
             )}
           </div>
           {isPB && (
             <div style={{marginTop:12,textAlign:"center",padding:"8px",background:`${GREEN}0a`,border:`1px solid ${GREEN}33`,borderRadius:10}}>
-              <span style={{fontSize:14,fontWeight:700,color:GREEN}}>🏆 New Personal Best!</span>
+              <span style={{fontSize:16,fontWeight:700,color:GREEN}}>🏆 New Personal Best!</span>
             </div>
           )}
         </div>
@@ -2286,11 +2344,11 @@ function Results({scores,level,newLevel,streak,dailyAction,arch,challengeData,is
           animation:"fadeUp .4s ease both",
         }}>
           {/* Section header */}
-          <p style={{fontSize:11,fontWeight:700,color:arch.color,letterSpacing:".2em",textTransform:"uppercase",marginBottom:6}}>⚛ {arch.name}</p>
+          <p style={{fontSize:14,fontWeight:700,color:arch.color,letterSpacing:".2em",textTransform:"uppercase",marginBottom:6}}>⚛ {arch.name}</p>
           <p style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:22,letterSpacing:1.5,color:WHITE,marginBottom:10}}>Your Cognitive Blueprint</p>
 
           {/* Orienting summary — always visible, earns the section */}
-          <p style={{fontFamily:"'Crimson Pro',serif",fontStyle:"italic",fontSize:15,color:MUTED,lineHeight:1.75,marginBottom:16,paddingBottom:16,borderBottom:`1px solid rgba(255,255,255,0.06)`}}>{arch.neuralProfile}</p>
+          <p style={{fontFamily:"'Crimson Pro',serif",fontStyle:"italic",fontSize:16,color:MUTED,lineHeight:1.75,marginBottom:16,paddingBottom:16,borderBottom:`1px solid rgba(11,21,48,0.06)`}}>{arch.neuralProfile}</p>
 
           {/* Discoverable insight cards */}
           <div style={{display:"flex",flexDirection:"column",gap:8,marginBottom:12}}>
@@ -2304,8 +2362,8 @@ function Results({scores,level,newLevel,streak,dailyAction,arch,challengeData,is
 
               return(
                 <div key={i} style={{
-                  background:"rgba(255,255,255,0.025)",
-                  border:`1px solid ${isOpen ? arch.color+"44" : "rgba(255,255,255,0.06)"}`,
+                  background:"rgba(11,21,48,0.025)",
+                  border:`1px solid ${isOpen ? arch.color+"44" : "rgba(11,21,48,0.06)"}`,
                   borderRadius:12,
                   overflow:"hidden",
                   transition:"border-color .2s",
@@ -2323,13 +2381,13 @@ function Results({scores,level,newLevel,streak,dailyAction,arch,challengeData,is
                     <div style={{
                       width:32,height:32,borderRadius:8,flexShrink:0,
                       background:`${arch.color}14`,border:`1px solid ${arch.color}30`,
-                      display:"flex",alignItems:"center",justifyContent:"center",fontSize:15,
+                      display:"flex",alignItems:"center",justifyContent:"center",fontSize:16,
                     }}>{iconStr}</div>
 
                     {/* Label + question */}
                     <div style={{flex:1,minWidth:0}}>
-                      <p style={{fontSize:13,fontWeight:700,color:arch.color,letterSpacing:".07em",marginBottom:2}}>{s.label}</p>
-                      <p style={{fontSize:13,color:isOpen?MUTED:MUTED,lineHeight:1.45,transition:"color .2s"}}>{question}</p>
+                      <p style={{fontSize:15,fontWeight:700,color:arch.color,letterSpacing:".07em",marginBottom:2}}>{s.label}</p>
+                      <p style={{fontSize:15,color:isOpen?MUTED:MUTED,lineHeight:1.45,transition:"color .2s"}}>{question}</p>
                     </div>
 
                     {/* Animated chevron */}
@@ -2352,7 +2410,7 @@ function Results({scores,level,newLevel,streak,dailyAction,arch,challengeData,is
                       padding:"0 14px 14px 57px",
                       animation:"fadeUp .22s ease both",
                     }}>
-                      <p style={{fontSize:14,color:MUTED,lineHeight:1.7,fontWeight:300}}>{insight}</p>
+                      <p style={{fontSize:16,color:MUTED,lineHeight:1.7,fontWeight:300}}>{insight}</p>
                     </div>
                   )}
                 </div>
@@ -2362,8 +2420,8 @@ function Results({scores,level,newLevel,streak,dailyAction,arch,challengeData,is
 
           {/* Quantum Edge — always visible, the actionable summary */}
           <div style={{padding:"12px 14px",background:`${arch.color}0c`,border:`1px solid ${arch.color}22`,borderRadius:10}}>
-            <p style={{fontSize:12,fontWeight:700,color:arch.color,letterSpacing:".12em",textTransform:"uppercase",marginBottom:5}}>⚡ Your Quantum Edge Today</p>
-            <p style={{fontSize:14,color:MUTED,lineHeight:1.6}}>{arch.dailyEdge}</p>
+            <p style={{fontSize:14,fontWeight:700,color:arch.color,letterSpacing:".12em",textTransform:"uppercase",marginBottom:5}}>⚡ Your Quantum Edge Today</p>
+            <p style={{fontSize:16,color:MUTED,lineHeight:1.6}}>{arch.dailyEdge}</p>
           </div>
         </div>
       )}
@@ -2372,26 +2430,26 @@ function Results({scores,level,newLevel,streak,dailyAction,arch,challengeData,is
       <button
         onClick={()=>setShowDetails(d=>!d)}
         style={{
-          width:"100%",border:`1px solid ${showDetails?"rgba(255,255,255,0.14)":"rgba(0,200,255,0.28)"}`,
+          width:"100%",border:`1px solid ${showDetails?"rgba(11,21,48,0.14)":"rgba(0,78,124,0.28)"}`,
           borderRadius:100,padding:"13px",marginBottom:10,
-          fontSize:13,fontWeight:700,
-          background:showDetails?"rgba(255,255,255,0.03)":"rgba(0,200,255,0.06)",
+          fontSize:15,fontWeight:700,
+          background:showDetails?"rgba(11,21,48,0.03)":"rgba(0,78,124,0.06)",
           color:showDetails?DIMMED:E_BLUE,cursor:"pointer",
           fontFamily:"'Space Grotesk',sans-serif",letterSpacing:".05em",
           transition:"all .2s",
         }}
         onMouseEnter={e=>{e.currentTarget.style.borderColor=E_BLUE;e.currentTarget.style.color=E_BLUE;}}
-        onMouseLeave={e=>{e.currentTarget.style.borderColor=showDetails?"rgba(255,255,255,0.14)":"rgba(0,200,255,0.28)";e.currentTarget.style.color=showDetails?DIMMED:E_BLUE;}}
+        onMouseLeave={e=>{e.currentTarget.style.borderColor=showDetails?"rgba(11,21,48,0.14)":"rgba(0,78,124,0.28)";e.currentTarget.style.color=showDetails?DIMMED:E_BLUE;}}
       >
         {showDetails ? "↑ Hide full analysis" : "📋 See full analysis →"}
       </button>
 
       {/* ── 8. BUTTONS ── */}
       <div style={{display:"flex",gap:10}}>
-        <button onClick={onRetry} style={{flex:1,border:`1px solid ${BORDER}`,borderRadius:100,padding:"14px",fontSize:14,fontWeight:700,background:"rgba(255,255,255,0.03)",color:MUTED,cursor:"pointer",fontFamily:"'Space Grotesk',sans-serif",transition:"all .15s"}}
+        <button onClick={onRetry} style={{flex:1,border:`1px solid ${BORDER}`,borderRadius:100,padding:"14px",fontSize:16,fontWeight:700,background:"rgba(11,21,48,0.03)",color:MUTED,cursor:"pointer",fontFamily:"'Space Grotesk',sans-serif",transition:"all .15s"}}
           onMouseEnter={e=>{e.currentTarget.style.color=WHITE;e.currentTarget.style.borderColor=E_BLUE;}}
           onMouseLeave={e=>{e.currentTarget.style.color=MUTED;e.currentTarget.style.borderColor=BORDER;}}>↺ Retry</button>
-        <button onClick={onBack} style={{flex:2,border:"none",borderRadius:100,padding:"14px",fontSize:14,fontWeight:700,background:`linear-gradient(135deg,${E_BLUE2},${E_BLUE})`,color:BG,cursor:"pointer",fontFamily:"'Space Grotesk',sans-serif",letterSpacing:".05em",transition:"all .2s"}}
+        <button onClick={onBack} style={{flex:2,border:"none",borderRadius:100,padding:"14px",fontSize:16,fontWeight:700,background:`linear-gradient(135deg,${E_BLUE2},${E_BLUE})`,color:BG,cursor:"pointer",fontFamily:"'Space Grotesk',sans-serif",letterSpacing:".05em",transition:"all .2s"}}
           onMouseEnter={e=>e.currentTarget.style.transform="translateY(-2px)"}
           onMouseLeave={e=>e.currentTarget.style.transform="translateY(0)"}>{fromRecall ? "← Back to Home" : "← Back to LQM"}</button>
       </div>

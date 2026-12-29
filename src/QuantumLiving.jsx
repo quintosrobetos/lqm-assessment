@@ -2,19 +2,19 @@ import NaturalRemedySearch from "./NaturalRemedySearch.jsx";
 import { useState, useEffect } from "react";
 import { playQuantumSound } from "./sounds";
 
-const E_BLUE  = "#00C8FF";
-const E_BLUE2 = "#0EA5E9";
-const BG      = "#070F1E";
-const DARK    = "#0D1830";
-const DARK2   = "#111E38";
-const PANEL   = "rgba(255,255,255,0.055)";
-const BORDER  = "rgba(0,200,255,0.18)";
-const BORDER2 = "rgba(255,255,255,0.09)";
-const WHITE   = "#FFFFFF";
-const MUTED   = "rgba(255,255,255,0.80)";
-const DIMMED  = "rgba(255,255,255,0.55)";
-const GREEN   = "#34D399";
-const AMBER   = "#FBBF24";
+const E_BLUE  = "#004E7C";
+const E_BLUE2 = "#003F66";
+const BG      = "#F4F7FB";
+const DARK    = "#FFFFFF";
+const DARK2   = "#EEF3FA";
+const PANEL   = "#FFFFFF";
+const BORDER  = "rgba(0,95,143,0.30)";
+const BORDER2 = "rgba(11,21,48,0.14)";
+const WHITE   = "#0B1530";
+const MUTED   = "#26304D";
+const DIMMED  = "#3E4966";
+const GREEN   = "#05563F";
+const AMBER   = "#92400E";
 
 // ── Daily Insights (30 wellness facts, rotates daily) ────────────────────────
 const DAILY_INSIGHTS = [
@@ -57,7 +57,7 @@ const LAWS = [
     sym: "◎",
     title: "Quantum Rest",
     subtitle: "Law of Proper Sleep",
-    color: "#818CF8",
+    color: "#4338CA",
     glow: "rgba(129,140,248,0.12)",
     icon: "🌙",
     principle: "Sleep is not recovery from life. Sleep is where life is built.",
@@ -80,8 +80,8 @@ const LAWS = [
     sym: "⟁",
     title: "Quantum Breath",
     subtitle: "Law of Fresh Air",
-    color: "#34D399",
-    glow: "rgba(52,211,153,0.12)",
+    color: "#05563F",
+    glow: "rgba(5,86,63,0.12)",
     icon: "🌿",
     principle: "The body is designed for oxygen-rich environments. Most people are living in chronic low-grade oxygen debt.",
     truth: "Fresh air isn't simply pleasant — it's neurologically essential. Oxygen is the primary fuel for your brain. Poor indoor air quality, reduced time outside, and shallow breathing patterns deprive your prefrontal cortex — the seat of focus, decision-making, and emotional regulation — of its primary resource.",
@@ -103,7 +103,7 @@ const LAWS = [
     sym: "◈",
     title: "Quantum Balance",
     subtitle: "Law of Temperance",
-    color: "#F59E0B",
+    color: "#B45309",
     glow: "rgba(245,158,11,0.12)",
     icon: "⚖️",
     principle: "True balance is not just physical and mental. It is the alignment of body, mind and spirit — the complete you.",
@@ -126,8 +126,8 @@ const LAWS = [
     sym: "△",
     title: "Quantum Motion",
     subtitle: "Law of Exercise",
-    color: "#00C8FF",
-    glow: "rgba(0,200,255,0.12)",
+    color: "#004E7C",
+    glow: "rgba(0,78,124,0.12)",
     icon: "⚡",
     principle: "The body in motion produces a brain in flow. Physical training is cognitive training.",
     truth: "Exercise is not a vanity practice. It is neuroscience in action. Physical movement triggers the release of BDNF — Brain-Derived Neurotrophic Factor — which accelerates the growth of new neural connections. It also regulates mood, reduces anxiety, improves sleep quality, and increases the capacity for sustained focus. Moving your body is one of the highest-return investments available to you.",
@@ -149,8 +149,8 @@ const LAWS = [
     sym: "⬡",
     title: "Quantum Fuel",
     subtitle: "Law of Simple Nourishment",
-    color: "#A78BFA",
-    glow: "rgba(167,139,250,0.12)",
+    color: "#6D28D9",
+    glow: "rgba(109,40,217,0.12)",
     icon: "🌱",
     principle: "The body performs at the level of the fuel it receives. Complexity in diet creates complexity in function.",
     truth: "The most well-researched diets in the world share one characteristic: they are built around whole, unprocessed plant foods. Fruits, vegetables, legumes, grains, nuts, and seeds provide everything the human brain and body require to function at their highest capacity. Simple, close-to-source food creates stable energy, clear cognition, and sustained physical vitality.",
@@ -258,7 +258,7 @@ const DISCOVERY_QUESTIONS = [
 
 const SHOP_CATEGORIES = [
   {
-    lawNum:"01", lawTitle:"Quantum Rest", icon:"🌙", color:"#818CF8",
+    lawNum:"01", lawTitle:"Quantum Rest", icon:"🌙", color:"#4338CA",
     tagline:"Sleep & Recovery",
     description:"The body repairs, consolidates memory, and recalibrates the nervous system during deep sleep. Every formula in the QL Rest range is built around compounds that research consistently links to sleep quality, circadian alignment, and overnight recovery.",
     products:[
@@ -269,7 +269,7 @@ const SHOP_CATEGORIES = [
     comingSoon:true,
   },
   {
-    lawNum:"02", lawTitle:"Quantum Breath", icon:"🌿", color:"#34D399",
+    lawNum:"02", lawTitle:"Quantum Breath", icon:"🌿", color:"#05563F",
     tagline:"Oxygen & Vitality",
     description:"The lungs are the body's primary interface with the environment. The QL Breath range supports respiratory function, oxygen utilisation, and the sustained energy that comes from breathing well — day and night.",
     products:[
@@ -280,7 +280,7 @@ const SHOP_CATEGORIES = [
     comingSoon:true,
   },
   {
-    lawNum:"03", lawTitle:"Quantum Balance", icon:"⚖️", color:"#F59E0B",
+    lawNum:"03", lawTitle:"Quantum Balance", icon:"⚖️", color:"#92400E",
     tagline:"Harmony & Restoration",
     description:"Temperance is not deprivation — it is calibration. The QL Balance range uses botanicals with the deepest research backing for mood stability, stress adaptation, and the neurological conditions that allow sustained mental clarity.",
     products:[
@@ -291,7 +291,7 @@ const SHOP_CATEGORIES = [
     comingSoon:true,
   },
   {
-    lawNum:"04", lawTitle:"Quantum Motion", icon:"⚡", color:"#00C8FF",
+    lawNum:"04", lawTitle:"Quantum Motion", icon:"⚡", color:"#004E7C",
     tagline:"Performance & Recovery",
     description:"Movement is the brain's most reliable cognitive enhancer. The QL Motion range supports both the performance phase and the recovery phase — without synthetic stimulants, without compromise.",
     products:[
@@ -302,7 +302,7 @@ const SHOP_CATEGORIES = [
     comingSoon:true,
   },
   {
-    lawNum:"05", lawTitle:"Quantum Fuel", icon:"🌱", color:"#A78BFA",
+    lawNum:"05", lawTitle:"Quantum Fuel", icon:"🌱", color:"#6D28D9",
     tagline:"Nourishment & Clarity",
     description:"The Quantum Plate principle: whole food first, supplementation as precision support. The QL Fuel range provides the micronutrient density and cognitive building blocks that modern diets consistently fall short of.",
     products:[
@@ -353,7 +353,7 @@ function FlameIcon({size=16}) {
         transformOrigin:"center bottom",
         animation:"flamePulse 1.9s ease-in-out infinite"}}>
       <path d="M7.5 1C7.5 1 4.5 4.5 4.5 8C4.5 8 3 6 3.5 3.5C1 5.5 1 9.5 3 11.5C2 13 2 15 3 16.5C4.2 18.5 5.8 19.5 7.5 19.5C9.2 19.5 10.8 18.5 12 16.5C13 15 13 13 12 11.5C14 9.5 14 5.5 11.5 3.5C12 6 10.5 8 10.5 8C10.5 4.5 7.5 1 7.5 1Z"
-        fill="#7DD3FC" opacity="0.92"/>
+        fill="#0369A1" opacity="0.92"/>
       <path d="M7.5 8C7.5 8 6 10 6 12C6 12 5 11 5.5 9.5C4 11 4.5 13.5 6 15C6.5 16 7 17 7.5 17C8 17 8.5 16 9 15C10.5 13.5 11 11 9.5 9.5C10 11 9 12 9 12C9 10 7.5 8 7.5 8Z"
         fill="#FFFFFF" opacity="0.96"/>
     </svg>
@@ -368,10 +368,10 @@ function RocketIcon({size=20}) {
         animation:"rocketFloat 2.6s ease-in-out infinite"}}>
       <path d="M6.5 1C6.5 1 3.5 4 3.5 9.5L3.5 14L9.5 14L9.5 9.5C9.5 4 6.5 1 6.5 1Z"
         fill="#FFFFFF" opacity="0.92"/>
-      <circle cx="6.5" cy="9" r="1.6" fill="#00C8FF" opacity="0.88"/>
-      <path d="M3.5 12L1.5 16.5L3.5 14Z" fill="#7DD3FC" opacity="0.82"/>
-      <path d="M9.5 12L11.5 16.5L9.5 14Z" fill="#7DD3FC" opacity="0.82"/>
-      <path d="M4.5 14L4.5 17C4.5 17 6.5 18 8.5 17L8.5 14Z" fill="#00C8FF" opacity="0.65"/>
+      <circle cx="6.5" cy="9" r="1.6" fill="#004E7C" opacity="0.88"/>
+      <path d="M3.5 12L1.5 16.5L3.5 14Z" fill="#0369A1" opacity="0.82"/>
+      <path d="M9.5 12L11.5 16.5L9.5 14Z" fill="#0369A1" opacity="0.82"/>
+      <path d="M4.5 14L4.5 17C4.5 17 6.5 18 8.5 17L8.5 14Z" fill="#004E7C" opacity="0.65"/>
       <path d="M5.5 17C5.5 17 6.5 19.5 7.5 17Z" fill="#FFFFFF" opacity="0.75"/>
     </svg>
   );
@@ -410,7 +410,7 @@ export default function QuantumLiving({ onBack, archetype }) {
   const arch = archetype || null;
 
   const ARCH_NAMES  = {A:"Systems Architect", B:"Deep Learner", C:"Relational Catalyst", D:"Visionary Pioneer"};
-  const ARCH_COLORS = {A:"#00C8FF", B:"#38BDF8", C:"#34D399", D:"#A78BFA"};
+  const ARCH_COLORS = {A:"#004E7C", B:"#075985", C:"#05563F", D:"#6D28D9"};
   const archColor   = arch ? ARCH_COLORS[arch] : E_BLUE;
   const archName    = arch ? ARCH_NAMES[arch]  : "Your Archetype";
 
@@ -431,29 +431,29 @@ export default function QuantumLiving({ onBack, archetype }) {
       @keyframes moonGlow{0%,100%{filter:drop-shadow(0 0 8px rgba(129,140,248,0.6));transform:scale(1);}50%{filter:drop-shadow(0 0 16px rgba(129,140,248,0.9));transform:scale(1.05);}}
       @keyframes leafSway{0%,100%{transform:rotate(-5deg) translateY(0);}50%{transform:rotate(5deg) translateY(-3px);}}
       @keyframes scalesTilt{0%,100%{transform:rotate(0deg);}25%{transform:rotate(-8deg);}50%{transform:rotate(0deg);}75%{transform:rotate(8deg);}}
-      @keyframes lightningPulse{0%,100%{filter:drop-shadow(0 0 4px rgba(251,191,36,0.6));opacity:1;}50%{filter:drop-shadow(0 0 12px rgba(251,191,36,1));opacity:0.8;}}
-      @keyframes fruitShine{0%,100%{filter:brightness(1) drop-shadow(0 0 4px rgba(52,211,153,0.4));}50%{filter:brightness(1.2) drop-shadow(0 0 8px rgba(52,211,153,0.6));}}
+      @keyframes lightningPulse{0%,100%{filter:drop-shadow(0 0 4px rgba(146,64,14,0.6));opacity:1;}50%{filter:drop-shadow(0 0 12px rgba(146,64,14,1));opacity:0.8;}}
+      @keyframes fruitShine{0%,100%{filter:brightness(1) drop-shadow(0 0 4px rgba(5,86,63,0.4));}50%{filter:brightness(1.2) drop-shadow(0 0 8px rgba(5,86,63,0.6));}}
       .law-icon-0{animation:moonGlow 3s ease-in-out infinite;}
       .law-icon-1{animation:leafSway 4s ease-in-out infinite;}
       .law-icon-2{animation:scalesTilt 5s ease-in-out infinite;}
       .law-icon-3{animation:lightningPulse 2s ease-in-out infinite;}
       .law-icon-4{animation:fruitShine 3s ease-in-out infinite;}
-      @keyframes focusPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,0.0);}60%{box-shadow:0 0 0 8px rgba(255,255,255,0.04);}}
+      @keyframes focusPulse{0%,100%{box-shadow:0 0 0 0 rgba(11,21,48,0.0);}60%{box-shadow:0 0 0 8px rgba(11,21,48,0.04);}}
       @keyframes focusGlow{0%,100%{opacity:0.7;}50%{opacity:1;}}
       .focus-law-item{animation:focusPulse 2.5s ease-in-out infinite;}
       @keyframes todayRing{0%{transform:scale(1);opacity:0.9;}50%{transform:scale(1.18);opacity:0.35;}100%{transform:scale(1);opacity:0.9;}}
       @keyframes todayBadge{0%,100%{opacity:0.8;transform:scale(1);}50%{opacity:1;transform:scale(1.06);}}
-      @keyframes shopGlow{0%,100%{box-shadow:0 0 0 0 rgba(52,211,153,0.0);border-color:rgba(52,211,153,0.25);}50%{box-shadow:0 0 20px rgba(52,211,153,0.2);border-color:rgba(52,211,153,0.55);}}
-      @keyframes pct20Pulse{0%,100%{color:#ffffff;text-shadow:0 0 8px rgba(255,255,255,0.3);}50%{color:#34D399;text-shadow:0 0 20px rgba(52,211,153,0.8),0 0 40px rgba(52,211,153,0.3);}}
+      @keyframes shopGlow{0%,100%{box-shadow:0 0 0 0 rgba(5,86,63,0.0);border-color:rgba(5,86,63,0.25);}50%{box-shadow:0 0 20px rgba(5,86,63,0.2);border-color:rgba(5,86,63,0.55);}}
+      @keyframes pct20Pulse{0%,100%{color:#0B1530;text-shadow:0 0 8px rgba(11,21,48,0.3);}50%{color:#047857;text-shadow:0 0 20px rgba(5,86,63,0.8),0 0 40px rgba(5,86,63,0.3);}}
       @keyframes hiCardPulse{0%,100%{border-color:rgba(200,185,154,0.18);box-shadow:none;}50%{border-color:rgba(200,185,154,0.42);box-shadow:0 0 12px rgba(200,185,154,0.1);}}
       @keyframes guidePulse{0%,100%{opacity:0.5;transform:translateX(0);}50%{opacity:1;transform:translateX(3px);}}
       @keyframes todayDone{0%,100%{opacity:0.7;transform:scale(1);}50%{opacity:1;transform:scale(1.1);}}
       @keyframes orbIdle{0%,100%{transform:scale(1);filter:brightness(1);}50%{transform:scale(1.07);filter:brightness(1.35);}}
       @keyframes orbBloom{0%{transform:scale(1);}40%{transform:scale(1.12);}100%{transform:scale(1.06);}}
       @keyframes orbRing{0%{transform:scale(1);opacity:0.6;}100%{transform:scale(2.2);opacity:0;}}
-      @keyframes flamePulse{0%,100%{filter:drop-shadow(0 0 2px #00C8FF) drop-shadow(0 0 5px rgba(0,200,255,0.35));transform:scaleY(1);}40%{filter:drop-shadow(0 0 5px #00C8FF) drop-shadow(0 0 14px rgba(0,200,255,0.65)) drop-shadow(0 0 26px rgba(0,200,255,0.25));transform:scaleY(1.06);}70%{filter:drop-shadow(0 0 3px #00C8FF) drop-shadow(0 0 8px rgba(0,200,255,0.45));transform:scaleY(0.97);}}
-      @keyframes atomGlow{0%,100%{filter:drop-shadow(0 0 3px rgba(0,200,255,0.6)) drop-shadow(0 0 1px #fff);}50%{filter:drop-shadow(0 0 8px rgba(0,200,255,1)) drop-shadow(0 0 18px rgba(0,200,255,0.45)) drop-shadow(0 0 2px #fff);}}
-      @keyframes rocketFloat{0%,100%{filter:drop-shadow(0 0 3px rgba(0,200,255,0.55));transform:translateY(0);}50%{filter:drop-shadow(0 0 7px rgba(0,200,255,0.9)) drop-shadow(0 0 18px rgba(0,200,255,0.3));transform:translateY(-2px);}}
+      @keyframes flamePulse{0%,100%{filter:drop-shadow(0 0 2px #004E7C) drop-shadow(0 0 5px rgba(0,78,124,0.35));transform:scaleY(1);}40%{filter:drop-shadow(0 0 5px #004E7C) drop-shadow(0 0 14px rgba(0,78,124,0.65)) drop-shadow(0 0 26px rgba(0,78,124,0.25));transform:scaleY(1.06);}70%{filter:drop-shadow(0 0 3px #004E7C) drop-shadow(0 0 8px rgba(0,78,124,0.45));transform:scaleY(0.97);}}
+      @keyframes atomGlow{0%,100%{filter:drop-shadow(0 0 3px rgba(0,78,124,0.6)) drop-shadow(0 0 1px #fff);}50%{filter:drop-shadow(0 0 8px rgba(0,78,124,1)) drop-shadow(0 0 18px rgba(0,78,124,0.45)) drop-shadow(0 0 2px #fff);}}
+      @keyframes rocketFloat{0%,100%{filter:drop-shadow(0 0 3px rgba(0,78,124,0.55));transform:translateY(0);}50%{filter:drop-shadow(0 0 7px rgba(0,78,124,0.9)) drop-shadow(0 0 18px rgba(0,78,124,0.3));transform:translateY(-2px);}}
     `;
     document.head.appendChild(s);
     return () => { const el = document.getElementById(id); if(el) el.remove(); };
@@ -500,7 +500,7 @@ export default function QuantumLiving({ onBack, archetype }) {
   if (showRemedySearch) return <NaturalRemedySearch onBack={()=>setShowRemedySearch(false)}/>;
 
   return (
-    <div style={{minHeight:"100vh", background:`radial-gradient(ellipse 80% 40% at 50% 0%,rgba(52,211,153,0.06) 0%,transparent 60%),${BG}`, fontFamily:"'Space Grotesk',sans-serif", color:WHITE, display:"flex", flexDirection:"column", alignItems:"center", padding:"0 16px 60px", position:"relative", overflow:"hidden"}}>
+    <div style={{minHeight:"100vh", background:`radial-gradient(ellipse 80% 40% at 50% 0%,rgba(5,86,63,0.06) 0%,transparent 60%),${BG}`, fontFamily:"'Space Grotesk',sans-serif", color:WHITE, display:"flex", flexDirection:"column", alignItems:"center", padding:"0 16px 60px", position:"relative", overflow:"hidden"}}>
 
       {/* Floating leaves */}
       <div style={{position:"fixed",top:0,left:0,width:"100%",height:"100%",pointerEvents:"none",zIndex:0,opacity:0.12}}>
@@ -510,18 +510,18 @@ export default function QuantumLiving({ onBack, archetype }) {
       </div>
 
       {/* Header */}
-      <div style={{width:"100%",borderBottom:`1px solid ${BORDER}`,padding:"12px 20px",display:"flex",alignItems:"center",justifyContent:"space-between",background:"rgba(7,15,30,0.9)",backdropFilter:"blur(14px)",position:"sticky",top:0,zIndex:100}}>
-        <button onClick={onBack} style={{background:"rgba(52,211,153,0.08)",border:"1px solid rgba(52,211,153,0.35)",borderRadius:100,padding:"8px 18px",color:GREEN,fontSize:13,fontWeight:700,cursor:"pointer",fontFamily:"'Space Grotesk',sans-serif",letterSpacing:".04em",transition:"all .18s"}} onMouseEnter={e=>{e.currentTarget.style.background="rgba(52,211,153,0.18)";e.currentTarget.style.borderColor="rgba(52,211,153,0.7)";}} onMouseLeave={e=>{e.currentTarget.style.background="rgba(52,211,153,0.08)";e.currentTarget.style.borderColor="rgba(52,211,153,0.35)";}}>← Back</button>
+      <div style={{width:"100%",borderBottom:`1px solid ${BORDER}`,padding:"12px 16px",display:"flex",flexWrap:"wrap",rowGap:8,columnGap:10,alignItems:"center",justifyContent:"space-between",background:"rgba(244,247,251,0.9)",backdropFilter:"blur(14px)",position:"sticky",top:0,zIndex:100}}>
+        <button onClick={onBack} style={{background:"rgba(5,86,63,0.08)",border:"1px solid rgba(5,86,63,0.35)",borderRadius:100,padding:"8px 18px",color:GREEN,fontSize:15,fontWeight:700,cursor:"pointer",fontFamily:"'Space Grotesk',sans-serif",letterSpacing:".04em",transition:"all .18s"}} onMouseEnter={e=>{e.currentTarget.style.background="rgba(5,86,63,0.18)";e.currentTarget.style.borderColor="rgba(5,86,63,0.7)";}} onMouseLeave={e=>{e.currentTarget.style.background="rgba(5,86,63,0.08)";e.currentTarget.style.borderColor="rgba(5,86,63,0.35)";}}>← Back</button>
         <div style={{display:"flex",alignItems:"center",gap:8}}>
           <span style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:18,letterSpacing:2,color:WHITE}}>LQM</span>
-          <span style={{fontSize:14,color:GREEN,fontWeight:700,letterSpacing:".1em"}}>QUANTUM LIVING</span>
+          <span style={{fontSize:15,color:GREEN,fontWeight:700,letterSpacing:".06em",whiteSpace:"nowrap"}}>QUANTUM LIVING</span>
         </div>
-        <div style={{display:"flex",gap:8,alignItems:"center"}}>
-          <span style={{fontSize:13,fontWeight:700,color:checklist[todayLawIdx]?GREEN:MUTED}}>
+        <div style={{display:"flex",gap:8,alignItems:"center",whiteSpace:"nowrap"}}>
+          <span style={{fontSize:15,fontWeight:700,color:checklist[todayLawIdx]?GREEN:MUTED}}>
             {checklist[todayLawIdx]?"1":"0"}{" of 1 "}<FlameIcon size={13}/>
           </span>
-          <span style={{fontSize:12,color:DIMMED}}>+</span>
-          <span style={{fontSize:13,fontWeight:700,color:AMBER}}>
+          <span style={{fontSize:14,color:DIMMED}}>+</span>
+          <span style={{fontSize:15,fontWeight:700,color:AMBER}}>
             {checklist.filter((v,i)=>v && i!==todayLawIdx).length}{" of 4 ⭐"}
           </span>
         </div>
@@ -535,29 +535,29 @@ export default function QuantumLiving({ onBack, archetype }) {
             <div style={{display:"flex",alignItems:"center",gap:10}}>
               <span style={{fontSize:28}}>{todayLaw.icon}</span>
               <div>
-                <p style={{fontSize:11,fontWeight:700,color:todayLaw.color,letterSpacing:".14em",textTransform:"uppercase",marginBottom:2}}>Law {todayLaw.num} · Today's Focus</p>
+                <p style={{fontSize:14,fontWeight:700,color:todayLaw.color,letterSpacing:".14em",textTransform:"uppercase",marginBottom:2}}>Law {todayLaw.num} · Today's Focus</p>
                 <h2 style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:28,letterSpacing:2,color:WHITE,lineHeight:1}}>{todayLaw.title}</h2>
               </div>
             </div>
             {streak > 0 && <div style={{background:AMBER+"15",border:`1px solid ${AMBER}44`,borderRadius:100,padding:"5px 12px",flexShrink:0}}>
-              <span style={{fontSize:13,color:AMBER,fontWeight:700}}><FlameIcon size={13}/> {streak} days</span>
+              <span style={{fontSize:15,color:AMBER,fontWeight:700}}><FlameIcon size={13}/> {streak} days</span>
             </div>}
           </div>
-          <p style={{fontFamily:"'Crimson Pro',serif",fontStyle:"italic",fontSize:16,color:todayLaw.color,lineHeight:1.6,marginBottom:14,paddingLeft:4}}>"{todayLaw.principle}"</p>
+          <p style={{fontFamily:"'Crimson Pro',serif",fontStyle:"italic",fontSize:17,color:todayLaw.color,lineHeight:1.6,marginBottom:14,paddingLeft:4}}>"{todayLaw.principle}"</p>
           <div style={{background:`linear-gradient(135deg,${todayLaw.color}0e,${DARK2})`,border:`1.5px solid ${todayLaw.color}44`,borderRadius:14,padding:"14px 16px",marginBottom:12}}>
-            <p style={{fontSize:11,fontWeight:700,color:todayLaw.color,letterSpacing:".12em",textTransform:"uppercase",marginBottom:8}}>◈ Your Practice Today</p>
-            <p style={{fontSize:15,color:"rgba(255,255,255,0.78)",lineHeight:1.85,fontWeight:400}}>{todayLaw.dailyPractice}</p>
+            <p style={{fontSize:14,fontWeight:700,color:todayLaw.color,letterSpacing:".12em",textTransform:"uppercase",marginBottom:8}}>◈ Your Practice Today</p>
+            <p style={{fontSize:16,color:"rgba(11,21,48,0.78)",lineHeight:1.85,fontWeight:400}}>{todayLaw.dailyPractice}</p>
           </div>
           {todayArchNote && (
             <div style={{background:`${archColor}0a`,borderLeft:`3px solid ${archColor}`,borderRadius:"0 10px 10px 0",padding:"12px 14px",marginBottom:12}}>
-              <p style={{fontSize:11,fontWeight:700,color:archColor,letterSpacing:".1em",textTransform:"uppercase",marginBottom:5}}>⚛ For {archName}</p>
-              <p style={{fontSize:14,color:"rgba(255,255,255,0.72)",lineHeight:1.75,fontWeight:400}}>{todayArchNote}</p>
+              <p style={{fontSize:14,fontWeight:700,color:archColor,letterSpacing:".1em",textTransform:"uppercase",marginBottom:5}}>⚛ For {archName}</p>
+              <p style={{fontSize:16,color:"rgba(11,21,48,0.72)",lineHeight:1.75,fontWeight:400}}>{todayArchNote}</p>
             </div>
           )}
           <div onClick={()=>toggleCheck(todayLawIdx)} style={{
             display:"flex",alignItems:"center",gap:14,
             padding:"14px 16px",borderRadius:14,cursor:"pointer",
-            background:checklist[todayLawIdx]?`${todayLaw.color}18`:"rgba(255,255,255,0.03)",
+            background:checklist[todayLawIdx]?`${todayLaw.color}18`:"rgba(11,21,48,0.03)",
             border:`2px solid ${checklist[todayLawIdx]?todayLaw.color:todayLaw.color+"55"}`,
             boxShadow:checklist[todayLawIdx]?`0 0 20px ${todayLaw.color}22`:"none",
             transition:"all .3s",marginBottom:8
@@ -574,14 +574,14 @@ export default function QuantumLiving({ onBack, archetype }) {
                 : <span style={{display:"inline-block"}}>{todayLaw.icon}</span>}
             </div>
             <div style={{flex:1}}>
-              <p style={{fontSize:16,fontWeight:700,color:checklist[todayLawIdx]?todayLaw.color:WHITE,transition:"color .2s",marginBottom:2}}>
+              <p style={{fontSize:17,fontWeight:700,color:checklist[todayLawIdx]?todayLaw.color:WHITE,transition:"color .2s",marginBottom:2}}>
                 {checklist[todayLawIdx] ? "Done for today ✓" : todayLaw.title}
               </p>
-              <p style={{fontSize:15,color:MUTED,lineHeight:1.65}}>{checklist[todayLawIdx] ? "Streak logged — come back tomorrow" : todayLaw.todaySummary}</p>
+              <p style={{fontSize:16,color:MUTED,lineHeight:1.65}}>{checklist[todayLawIdx] ? "Streak logged — come back tomorrow" : todayLaw.todaySummary}</p>
             </div>
             {!checklist[todayLawIdx] && (
               <div style={{
-                background:todayLaw.color,color:BG,fontWeight:800,fontSize:13,
+                background:todayLaw.color,color:BG,fontWeight:800,fontSize:15,
                 borderRadius:100,padding:"8px 16px",flexShrink:0,
                 boxShadow:`0 0 14px ${todayLaw.color}66`,
                 animation:"focusGlow 2s ease-in-out infinite",
@@ -591,7 +591,7 @@ export default function QuantumLiving({ onBack, archetype }) {
           </div>
           <button onClick={()=>setActiveLaw(todayLawIdx)} style={{
             width:"100%",border:`1px solid ${todayLaw.color}33`,borderRadius:100,
-            padding:"10px",fontSize:13,fontWeight:700,background:"transparent",
+            padding:"10px",fontSize:15,fontWeight:700,background:"transparent",
             color:todayLaw.color,cursor:"pointer",fontFamily:"'Space Grotesk',sans-serif",
             letterSpacing:".06em",opacity:.8
           }}
@@ -604,8 +604,8 @@ export default function QuantumLiving({ onBack, archetype }) {
         {/* ── SECTION 2: YOUR TIP ── */}
         {dailyArchTip && (
           <div style={{background:`${archColor}08`,border:`1px solid ${archColor}25`,borderRadius:14,padding:"16px 18px",marginBottom:16,animation:"fadeUp .5s .08s ease both"}}>
-            <p style={{fontSize:11,fontWeight:700,color:archColor,letterSpacing:".12em",textTransform:"uppercase",marginBottom:8}}>💡 Your Edge Today — {archName}</p>
-            <p style={{fontSize:15,color:"rgba(255,255,255,0.78)",lineHeight:1.8,fontWeight:400}}>{dailyArchTip}</p>
+            <p style={{fontSize:14,fontWeight:700,color:archColor,letterSpacing:".12em",textTransform:"uppercase",marginBottom:8}}>💡 Your Edge Today — {archName}</p>
+            <p style={{fontSize:16,color:"rgba(11,21,48,0.78)",lineHeight:1.8,fontWeight:400}}>{dailyArchTip}</p>
           </div>
         )}
 
@@ -613,9 +613,9 @@ export default function QuantumLiving({ onBack, archetype }) {
         <div
           onClick={()=>setNatureExpanded(v=>!v)}
           style={{
-            background: natureExpanded ? `linear-gradient(135deg,${todayLaw.color}08,rgba(52,211,153,0.04))` : "rgba(255,255,255,0.03)",
-            border: natureExpanded ? `1px solid ${todayLaw.color}40` : "1px solid rgba(255,255,255,0.09)",
-            borderLeft: `3px solid ${natureExpanded ? todayLaw.color : "rgba(52,211,153,0.4)"}`,
+            background: natureExpanded ? `linear-gradient(135deg,${todayLaw.color}08,rgba(5,86,63,0.04))` : "rgba(11,21,48,0.03)",
+            border: natureExpanded ? `1px solid ${todayLaw.color}40` : "1px solid rgba(11,21,48,0.09)",
+            borderLeft: `3px solid ${natureExpanded ? todayLaw.color : "rgba(5,86,63,0.4)"}`,
             borderRadius:"0 14px 14px 0",
             padding:"13px 16px",
             marginBottom:16,
@@ -625,24 +625,24 @@ export default function QuantumLiving({ onBack, archetype }) {
           }}>
           <div style={{display:"flex",alignItems:"center",justifyContent:"space-between"}}>
             <div style={{display:"flex",alignItems:"center",gap:8}}>
-              <span style={{fontSize:14}}>🌿</span>
+              <span style={{fontSize:16}}>🌿</span>
               <div>
-                <p style={{fontSize:12,fontWeight:700,color:"rgba(52,211,153,0.65)",letterSpacing:".14em",textTransform:"uppercase",marginBottom:2}}>Today's Natural Intelligence</p>
-                <p style={{fontSize:15,fontWeight:700,color:GREEN,letterSpacing:".03em"}}>{todayFact.ingredient}</p>
+                <p style={{fontSize:14,fontWeight:700,color:"rgba(5,86,63,0.88)",letterSpacing:".14em",textTransform:"uppercase",marginBottom:2}}>Today's Natural Intelligence</p>
+                <p style={{fontSize:16,fontWeight:700,color:GREEN,letterSpacing:".03em"}}>{todayFact.ingredient}</p>
               </div>
             </div>
-            <span style={{fontSize:12,fontWeight:700,color: natureExpanded ? todayLaw.color : "rgba(255,255,255,0.3)",letterSpacing:".06em",transition:"color .3s",flexShrink:0,marginLeft:8}}>{natureExpanded ? "↑ Less" : "Read →"}</span>
+            <span style={{fontSize:14,fontWeight:700,color: natureExpanded ? todayLaw.color : "rgba(11,21,48,0.72)",letterSpacing:".06em",transition:"color .3s",flexShrink:0,marginLeft:8}}>{natureExpanded ? "↑ Less" : "Read →"}</span>
           </div>
           {natureExpanded && (
             <div style={{marginTop:14,animation:"fadeUp .25s ease both"}}>
-              <p style={{fontSize:14,color:"rgba(255,255,255,0.78)",lineHeight:1.85,marginBottom:16}}>{todayFact.fact}</p>
+              <p style={{fontSize:16,color:"rgba(11,21,48,0.78)",lineHeight:1.85,marginBottom:16}}>{todayFact.fact}</p>
               <div style={{borderTop:`1px solid ${todayLaw.color}22`,paddingTop:14}}>
                 <div style={{display:"flex",alignItems:"center",gap:6,marginBottom:8}}>
-                  <span style={{fontSize:12}}>📖</span>
-                  <p style={{fontSize:12,fontWeight:700,color:todayLaw.color,letterSpacing:".14em",textTransform:"uppercase"}}>Nature's Wisdom · {todayLaw.subtitle}</p>
+                  <span style={{fontSize:14}}>📖</span>
+                  <p style={{fontSize:14,fontWeight:700,color:todayLaw.color,letterSpacing:".14em",textTransform:"uppercase"}}>Nature's Wisdom · {todayLaw.subtitle}</p>
                 </div>
-                <p style={{fontSize:15,color:"rgba(255,255,255,0.82)",lineHeight:1.9,fontWeight:300,fontStyle:"italic"}}>{todayLaw.natureWisdom}</p>
-                <p style={{fontSize:12,color:MUTED,marginTop:10,letterSpacing:".06em"}}>Traditional healing wisdom · Referenced in Back to Eden</p>
+                <p style={{fontSize:16,color:"rgba(11,21,48,0.82)",lineHeight:1.9,fontWeight:300,fontStyle:"italic"}}>{todayLaw.natureWisdom}</p>
+                <p style={{fontSize:14,color:MUTED,marginTop:10,letterSpacing:".06em"}}>Traditional healing wisdom · Referenced in Back to Eden</p>
               </div>
             </div>
           )}
@@ -651,10 +651,10 @@ export default function QuantumLiving({ onBack, archetype }) {
         {/* ── THE 5 QUANTUM LAWS ── */}
         <div style={{marginBottom:16,animation:"fadeUp .5s .16s ease both"}}>
           <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:14}}>
-            <p style={{fontSize:11,fontWeight:700,color:DIMMED,letterSpacing:".14em",textTransform:"uppercase"}}>⭐ The 5 Quantum Laws</p>
+            <p style={{fontSize:14,fontWeight:700,color:DIMMED,letterSpacing:".14em",textTransform:"uppercase"}}>⭐ The 5 Quantum Laws</p>
             <div style={{display:"flex",alignItems:"center",gap:5,background:`${todayLaw.color}15`,border:`1px solid ${todayLaw.color}55`,borderRadius:100,padding:"5px 12px",animation:"todayBadge 2.2s ease-in-out infinite"}}>
-              <span style={{fontSize:11}}>{todayLaw.icon}</span>
-              <span style={{fontSize:12,fontWeight:700,color:todayLaw.color,letterSpacing:".1em",textTransform:"uppercase"}}>Today's Focus</span>
+              <span style={{fontSize:14}}>{todayLaw.icon}</span>
+              <span style={{fontSize:14,fontWeight:700,color:todayLaw.color,letterSpacing:".1em",textTransform:"uppercase"}}>Today's Focus</span>
             </div>
           </div>
 
@@ -666,55 +666,55 @@ export default function QuantumLiving({ onBack, archetype }) {
               return (
                 <button key={i}
                   onClick={()=>{ setActiveLaw(i); }}
-                  style={{flex:1,display:"flex",flexDirection:"column",alignItems:"center",gap:5,background:"transparent",border:"none",cursor:"pointer",padding:"4px 0",fontFamily:"'Space Grotesk',sans-serif",opacity: (!isToday && !isTicked) ? 0.72 : 1,transition:"opacity .3s"}}>
+                  style={{flex:1,display:"flex",flexDirection:"column",alignItems:"center",gap:5,background:"transparent",border:"none",cursor:"pointer",padding:"4px 0",fontFamily:"'Space Grotesk',sans-serif",opacity: (!isToday && !isTicked) ? 0.92 : 1,transition:"opacity .3s"}}>
                   <div style={{position:"relative",width:circleSize,height:circleSize,flexShrink:0}}>
                     {isToday && !isTicked && (<div style={{position:"absolute",inset:-5,borderRadius:"50%",border:`1.5px solid ${law.color}66`,animation:"todayRing 2.4s ease-in-out infinite",pointerEvents:"none"}}/>)}
                     {isToday && isTicked && (<div style={{position:"absolute",inset:-4,borderRadius:"50%",border:`1.5px solid ${law.color}bb`,animation:"todayDone 2.8s ease-in-out infinite",pointerEvents:"none"}}/>)}
-                    <div style={{width:"100%",height:"100%",borderRadius:"50%",background: isToday && isTicked ? `radial-gradient(circle at 38% 32%, ${law.color}55, ${law.color}28)` : isToday ? `radial-gradient(circle at 38% 32%, ${law.color}38, ${law.color}14)` : isTicked ? `rgba(52,211,153,0.08)` : `radial-gradient(circle at 38% 32%, ${law.color}1a, ${law.color}08)`,border: isToday ? `2px solid ${law.color}${isTicked?"":"99"}` : isTicked ? `1px solid rgba(52,211,153,0.4)` : `1.5px solid ${law.color}33`,boxShadow: isToday && !isTicked ? `0 0 22px ${law.color}33, 0 0 6px ${law.color}22` : isToday && isTicked ? `0 0 16px ${law.color}33` : "none",display:"flex",alignItems:"center",justifyContent:"center",fontSize: isToday ? 26 : isTicked ? 14 : 18,transition:"all .35s cubic-bezier(.4,0,.2,1)"}}>
-                      {isTicked ? <span style={{color: isToday ? law.color : "rgba(52,211,153,0.55)",fontWeight:900,fontSize: isToday ? 22 : 13,filter: isToday ? `drop-shadow(0 0 4px ${law.color}88)` : "none"}}>✓</span> : <span className={`law-icon-${i}`}>{law.icon}</span>}
+                    <div style={{width:"100%",height:"100%",borderRadius:"50%",background: isToday && isTicked ? `radial-gradient(circle at 38% 32%, ${law.color}55, ${law.color}28)` : isToday ? `radial-gradient(circle at 38% 32%, ${law.color}38, ${law.color}14)` : isTicked ? `rgba(5,86,63,0.08)` : `radial-gradient(circle at 38% 32%, ${law.color}1a, ${law.color}08)`,border: isToday ? `2px solid ${law.color}${isTicked?"":"99"}` : isTicked ? `1px solid rgba(5,86,63,0.4)` : `1.5px solid ${law.color}33`,boxShadow: isToday && !isTicked ? `0 0 22px ${law.color}33, 0 0 6px ${law.color}22` : isToday && isTicked ? `0 0 16px ${law.color}33` : "none",display:"flex",alignItems:"center",justifyContent:"center",fontSize: isToday ? 26 : isTicked ? 16 : 20,transition:"all .35s cubic-bezier(.4,0,.2,1)"}}>
+                      {isTicked ? <span style={{color: isToday ? law.color : "rgba(5,86,63,0.55)",fontWeight:900,fontSize: isToday ? 22 : 15,filter: isToday ? `drop-shadow(0 0 4px ${law.color}88)` : "none"}}>✓</span> : <span className={`law-icon-${i}`}>{law.icon}</span>}
                     </div>
                   </div>
-                  <p style={{fontSize: isToday ? 10 : 8,fontWeight:700,color: isToday && isTicked ? law.color : isToday ? law.color : isTicked ? "rgba(52,211,153,0.5)" : DIMMED,letterSpacing:".06em",textTransform:"uppercase",lineHeight:1.2,textAlign:"center",transition:"color .2s",maxWidth:60}}>{law.title.replace("Quantum ","")}</p>
-                  {isToday && !isTicked && (<span style={{fontSize:8,fontWeight:700,color:law.color,background:`${law.color}15`,border:`1px solid ${law.color}55`,borderRadius:100,padding:"2px 8px",letterSpacing:".1em",textTransform:"uppercase",animation:"focusGlow 1.8s ease-in-out infinite"}}>Today</span>)}
-                  {isToday && isTicked && (<span style={{fontSize:8,fontWeight:700,color:law.color,letterSpacing:".08em"}}>Done ✓</span>)}
-                  {!isToday && isTicked && (<div style={{width:5,height:5,borderRadius:"50%",background:"rgba(52,211,153,0.45)"}}/>)}
+                  <p style={{fontSize: isToday ? 13 : 12,fontWeight:700,color: isToday && isTicked ? law.color : isToday ? law.color : isTicked ? "rgba(5,86,63,0.9)" : DIMMED,letterSpacing:".02em",textTransform:"uppercase",lineHeight:1.2,textAlign:"center",transition:"color .2s",maxWidth:72}}>{law.title.replace("Quantum ","")}</p>
+                  {isToday && !isTicked && (<span style={{fontSize:14,fontWeight:700,color:law.color,background:`${law.color}15`,border:`1px solid ${law.color}55`,borderRadius:100,padding:"2px 8px",letterSpacing:".1em",textTransform:"uppercase",animation:"focusGlow 1.8s ease-in-out infinite"}}>Today</span>)}
+                  {isToday && isTicked && (<span style={{fontSize:14,fontWeight:700,color:law.color,letterSpacing:".08em"}}>Done ✓</span>)}
+                  {!isToday && isTicked && (<div style={{width:5,height:5,borderRadius:"50%",background:"rgba(5,86,63,0.45)"}}/>)}
                 </button>
               );
             })}
           </div>
 
           <div style={{padding:"10px 14px",marginBottom:10,background:`linear-gradient(90deg,${todayLaw.color}08,transparent)`,border:`1px solid ${todayLaw.color}22`,borderLeft:`2px solid ${todayLaw.color}55`,borderRadius:"0 10px 10px 0",display:"flex",alignItems:"center",gap:10}}>
-            <span style={{fontSize:14,animation:"guidePulse 2s ease-in-out infinite",flexShrink:0}}>→</span>
+            <span style={{fontSize:16,animation:"guidePulse 2s ease-in-out infinite",flexShrink:0}}>→</span>
             <div>
-              <p style={{fontSize:13,fontWeight:700,color:todayLaw.color,marginBottom:2}}>Tap <strong>{todayLaw.title}</strong> to read today's practice</p>
-              <p style={{fontSize:15,color:MUTED,lineHeight:1.65}}>Tap any other law to explore its full science and practices. Use Mark Done above to log today</p>
+              <p style={{fontSize:15,fontWeight:700,color:todayLaw.color,marginBottom:2}}>Tap <strong>{todayLaw.title}</strong> to read today's practice</p>
+              <p style={{fontSize:16,color:MUTED,lineHeight:1.65}}>Tap any other law to explore its full science and practices. Use Mark Done above to log today</p>
             </div>
           </div>
 
           {allDone && (
-            <div style={{padding:"14px 18px",background:"rgba(52,211,153,0.08)",border:"1px solid rgba(52,211,153,0.3)",borderRadius:12,textAlign:"center"}}>
+            <div style={{padding:"14px 18px",background:"rgba(5,86,63,0.08)",border:"1px solid rgba(5,86,63,0.3)",borderRadius:12,textAlign:"center"}}>
               <p style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:20,letterSpacing:2,color:GREEN,marginBottom:4}}>🌿 All 5 Laws Honoured Today</p>
-              <p style={{fontFamily:"'Crimson Pro',serif",fontStyle:"italic",fontSize:14,color:"rgba(255,255,255,0.72)",lineHeight:1.75,marginBottom:6}}>"Small shifts, consistently honoured, produce quantum results. The habit is not the destination — it is the vehicle."</p>
-              <p style={{fontSize:12,fontWeight:700,color:"rgba(52,211,153,0.65)",letterSpacing:".14em",textTransform:"uppercase"}}>— The Learning Quantum Method</p>
+              <p style={{fontFamily:"'Crimson Pro',serif",fontStyle:"italic",fontSize:16,color:"rgba(11,21,48,0.72)",lineHeight:1.75,marginBottom:6}}>"Small shifts, consistently honoured, produce quantum results. The habit is not the destination — it is the vehicle."</p>
+              <p style={{fontSize:14,fontWeight:700,color:"rgba(5,86,63,0.88)",letterSpacing:".14em",textTransform:"uppercase"}}>— The Learning Quantum Method</p>
             </div>
           )}
         </div>
 
         {/* ── THE HEALING INTELLIGENCE ── */}
-        <div style={{marginBottom:16,borderRadius:20,overflow:"hidden",background:"linear-gradient(160deg,rgba(0,200,255,0.04) 0%,rgba(0,200,255,0.02) 100%)",border:"1px solid rgba(0,200,255,0.15)",animation:"fadeUp .5s .22s ease both"}}>
-          <div onClick={()=>setHealingExpanded(v=>!v)} style={{padding:"16px 20px",borderBottom:healingExpanded?"1px solid rgba(0,200,255,0.1)":"none",display:"flex",alignItems:"center",justifyContent:"space-between",cursor:"pointer",transition:"all .2s"}}>
+        <div style={{marginBottom:16,borderRadius:20,overflow:"hidden",background:"linear-gradient(160deg,rgba(0,78,124,0.04) 0%,rgba(0,78,124,0.02) 100%)",border:"1px solid rgba(0,78,124,0.15)",animation:"fadeUp .5s .22s ease both"}}>
+          <div onClick={()=>setHealingExpanded(v=>!v)} style={{padding:"16px 20px",borderBottom:healingExpanded?"1px solid rgba(0,78,124,0.1)":"none",display:"flex",alignItems:"center",justifyContent:"space-between",cursor:"pointer",transition:"all .2s"}}>
             <div style={{display:"flex",alignItems:"center",gap:12}}>
-              <svg width="24" height="24" viewBox="0 0 28 28" fill="none"><line x1="14" y1="26" x2="14" y2="4" stroke="rgba(0,200,255,0.5)" strokeWidth="1.2" strokeLinecap="round"/><ellipse cx="14" cy="10" rx="4.5" ry="2.8" transform="rotate(-30 14 10)" fill="none" stroke="rgba(0,200,255,0.45)" strokeWidth="1"/><ellipse cx="14" cy="16" rx="4.5" ry="2.8" transform="rotate(30 14 16)" fill="none" stroke="rgba(0,200,255,0.45)" strokeWidth="1"/><circle cx="14" cy="4" r="1.2" fill="rgba(0,200,255,0.6)"/></svg>
+              <svg width="24" height="24" viewBox="0 0 28 28" fill="none"><line x1="14" y1="26" x2="14" y2="4" stroke="rgba(0,78,124,0.5)" strokeWidth="1.2" strokeLinecap="round"/><ellipse cx="14" cy="10" rx="4.5" ry="2.8" transform="rotate(-30 14 10)" fill="none" stroke="rgba(0,78,124,0.45)" strokeWidth="1"/><ellipse cx="14" cy="16" rx="4.5" ry="2.8" transform="rotate(30 14 16)" fill="none" stroke="rgba(0,78,124,0.45)" strokeWidth="1"/><circle cx="14" cy="4" r="1.2" fill="rgba(0,78,124,0.6)"/></svg>
               <div>
-                <p style={{fontSize:10,fontWeight:700,color:"rgba(0,200,255,0.5)",letterSpacing:".18em",textTransform:"uppercase",marginBottom:2}}>Foundation</p>
-                <p style={{fontSize:15,fontWeight:700,color:"rgba(255,255,255,0.92)",letterSpacing:".03em"}}>The Healing Intelligence</p>
+                <p style={{fontSize:14,fontWeight:700,color:"rgba(0,78,124,0.88)",letterSpacing:".18em",textTransform:"uppercase",marginBottom:2}}>Foundation</p>
+                <p style={{fontSize:16,fontWeight:700,color:"rgba(11,21,48,0.92)",letterSpacing:".03em"}}>The Healing Intelligence</p>
               </div>
             </div>
-            <span style={{fontSize:12,fontWeight:700,color:"rgba(0,200,255,0.6)",letterSpacing:".06em",flexShrink:0}}>{healingExpanded ? "↑ Close" : "Explore →"}</span>
+            <span style={{fontSize:14,fontWeight:700,color:"rgba(0,78,124,0.88)",letterSpacing:".06em",flexShrink:0}}>{healingExpanded ? "↑ Close" : "Explore →"}</span>
           </div>
           {healingExpanded && (<>
           <div style={{padding:"16px 20px 20px"}}>
-            <p style={{fontFamily:"'Crimson Pro',serif",fontStyle:"italic",fontSize:15,color:"rgba(255,255,255,0.75)",lineHeight:1.8,borderLeft:"2px solid rgba(0,200,255,0.3)",paddingLeft:14}}>"The most sophisticated healing system ever known is not in any clinic or laboratory. It is in you."</p>
+            <p style={{fontFamily:"'Crimson Pro',serif",fontStyle:"italic",fontSize:16,color:"rgba(11,21,48,0.75)",lineHeight:1.8,borderLeft:"2px solid rgba(0,78,124,0.3)",paddingLeft:14}}>"The most sophisticated healing system ever known is not in any clinic or laboratory. It is in you."</p>
           </div>
           {(()=>{
             const ORBS = [
@@ -736,43 +736,43 @@ export default function QuantumLiving({ onBack, archetype }) {
                     return (
                       <div key={i} onClick={()=>setBodyZone(bodyZone===i?null:i)} style={{display:"flex",flexDirection:"column",alignItems:"center",gap:10,cursor:"pointer",userSelect:"none"}}>
                         <div style={{position:"relative",width:sz,height:sz,flexShrink:0}}>
-                          <div style={{position:"absolute",inset: isActive ? -18 : -12,borderRadius:"50%",border:`1px solid rgba(0,200,255,${ringAlpha})`,animation: isActive ? "orbRing 1.6s ease-out infinite" : "orbIdle 2.4s ease-in-out infinite",pointerEvents:"none"}}/>
-                          {isActive && (<div style={{position:"absolute",inset:-8,borderRadius:"50%",border:"1px solid rgba(0,200,255,0.5)",animation:"orbRing 1.6s 0.4s ease-out infinite",pointerEvents:"none"}}/>)}
-                          <div style={{width:"100%",height:"100%",borderRadius:"50%",background: isActive ? `radial-gradient(circle at 38% 35%, rgba(0,200,255,0.9), rgba(0,200,255,0.35))` : `radial-gradient(circle at 38% 35%, rgba(0,200,255,${coreAlpha}), rgba(0,140,200,${glowAlpha}))`,border:`1.5px solid rgba(0,200,255,${isActive?"bb":ringAlpha})`,boxShadow: isActive ? `0 0 40px rgba(0,200,255,0.7), 0 0 80px rgba(0,200,255,0.3), inset 0 0 20px rgba(0,200,255,0.2)` : isDimmed2 ? "none" : `0 0 16px rgba(0,200,255,0.28)`,display:"flex",alignItems:"center",justifyContent:"center",flexDirection:"column",gap:1,animation: isActive ? "orbBloom .35s cubic-bezier(.4,0,.2,1) both" : isDimmed2 ? "none" : "orbIdle 2.4s ease-in-out infinite",transition:"box-shadow .3s ease, border-color .3s ease"}}>
-                            <span style={{fontSize:15,fontWeight:900,color: isActive ? "rgba(5,13,26,1)" : "#00C8FF",letterSpacing:".12em",textShadow: isActive ? "none" : "0 0 8px rgba(0,200,255,0.6)"}}>{orb.num}</span>
+                          <div style={{position:"absolute",inset: isActive ? -18 : -12,borderRadius:"50%",border:`1px solid rgba(0,78,124,${ringAlpha})`,animation: isActive ? "orbRing 1.6s ease-out infinite" : "orbIdle 2.4s ease-in-out infinite",pointerEvents:"none"}}/>
+                          {isActive && (<div style={{position:"absolute",inset:-8,borderRadius:"50%",border:"1px solid rgba(0,78,124,0.5)",animation:"orbRing 1.6s 0.4s ease-out infinite",pointerEvents:"none"}}/>)}
+                          <div style={{width:"100%",height:"100%",borderRadius:"50%",background: isActive ? `radial-gradient(circle at 38% 35%, rgba(0,78,124,0.9), rgba(0,78,124,0.35))` : `radial-gradient(circle at 38% 35%, rgba(0,78,124,${coreAlpha}), rgba(0,140,200,${glowAlpha}))`,border:`1.5px solid rgba(0,78,124,${isActive?"bb":ringAlpha})`,boxShadow: isActive ? `0 0 40px rgba(0,78,124,0.7), 0 0 80px rgba(0,78,124,0.3), inset 0 0 20px rgba(0,78,124,0.2)` : isDimmed2 ? "none" : `0 0 16px rgba(0,78,124,0.28)`,display:"flex",alignItems:"center",justifyContent:"center",flexDirection:"column",gap:1,animation: isActive ? "orbBloom .35s cubic-bezier(.4,0,.2,1) both" : isDimmed2 ? "none" : "orbIdle 2.4s ease-in-out infinite",transition:"box-shadow .3s ease, border-color .3s ease"}}>
+                            <span style={{fontSize:16,fontWeight:900,color: isActive ? "rgba(244,247,251,1)" : "#004E7C",letterSpacing:".12em",textShadow: isActive ? "none" : "0 0 8px rgba(0,78,124,0.6)"}}>{orb.num}</span>
                           </div>
                         </div>
-                        <p style={{fontSize:11,fontWeight:700,letterSpacing:".08em",textTransform:"uppercase",textAlign:"center",maxWidth: sz + 28,lineHeight:1.4,color: isActive ? "#00C8FF" : isDimmed2 ? "rgba(255,255,255,0.22)" : "rgba(0,200,255,0.65)",transition:"color .3s"}}>{orb.label}</p>
+                        <p style={{fontSize:14,fontWeight:700,letterSpacing:".08em",textTransform:"uppercase",textAlign:"center",maxWidth: sz + 28,lineHeight:1.4,color: isActive ? "#004E7C" : isDimmed2 ? "rgba(11,21,48,0.55)" : "rgba(0,78,124,0.92)",transition:"color .3s"}}>{orb.label}</p>
                       </div>
                     );
                   })}
                 </div>
                 {active && (
-                  <div style={{padding:"16px 18px",borderRadius:14,background:"rgba(0,200,255,0.05)",border:"1px solid rgba(0,200,255,0.2)",borderLeft:"3px solid rgba(0,200,255,0.7)",animation:"fadeUp .3s ease both"}}>
+                  <div style={{padding:"16px 18px",borderRadius:14,background:"rgba(0,78,124,0.05)",border:"1px solid rgba(0,78,124,0.2)",borderLeft:"3px solid rgba(0,78,124,0.7)",animation:"fadeUp .3s ease both"}}>
                     <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:10}}>
-                      <span style={{fontSize:12,fontWeight:800,color:"rgba(0,200,255,0.75)",letterSpacing:".2em"}}>{active.num}</span>
-                      <p style={{fontSize:13,fontWeight:700,color:"#00C8FF",letterSpacing:".07em",textTransform:"uppercase"}}>{active.label}</p>
+                      <span style={{fontSize:14,fontWeight:800,color:"rgba(0,78,124,0.88)",letterSpacing:".2em"}}>{active.num}</span>
+                      <p style={{fontSize:15,fontWeight:700,color:"#004E7C",letterSpacing:".07em",textTransform:"uppercase"}}>{active.label}</p>
                     </div>
-                    <p style={{fontSize:14,color:"rgba(255,255,255,0.82)",lineHeight:1.9,fontWeight:400}}>{active.text}</p>
+                    <p style={{fontSize:16,color:"rgba(11,21,48,0.82)",lineHeight:1.9,fontWeight:400}}>{active.text}</p>
                   </div>
                 )}
-                {!active && (<p style={{textAlign:"center",fontSize:12,color:"rgba(0,200,255,0.55)",letterSpacing:".1em",textTransform:"uppercase",fontStyle:"italic"}}>Tap an orb to reveal</p>)}
+                {!active && (<p style={{textAlign:"center",fontSize:14,color:"rgba(0,78,124,0.88)",letterSpacing:".1em",textTransform:"uppercase",fontStyle:"italic"}}>Tap an orb to reveal</p>)}
               </div>
             );
           })()}
-          <div style={{padding:"0 20px 16px",borderTop:"1px solid rgba(0,200,255,0.08)",marginTop:4}}>
-            <p style={{fontSize:13,color:"rgba(0,200,255,0.55)",lineHeight:1.7,fontStyle:"italic",marginBottom:6}}>A note on the source material</p>
-            <p style={{fontSize:15,color:"rgba(255,255,255,0.82)",lineHeight:1.85}}>Back to Eden identifies eight laws of health: Nutrition, Exercise, Water, Sunlight, Temperance, Air, Rest, and Trust in Divine Power. The 5 Quantum Laws are a distillation of those principles into a daily practice framework — consolidating Water and Sunlight as supporting practices within Breath and Motion, and weaving spiritual grounding throughout Quantum Balance rather than separating it. The source is the same. The application is designed for modern life.</p>
+          <div style={{padding:"0 20px 16px",borderTop:"1px solid rgba(0,78,124,0.08)",marginTop:4}}>
+            <p style={{fontSize:15,color:"rgba(0,78,124,0.88)",lineHeight:1.7,fontStyle:"italic",marginBottom:6}}>A note on the source material</p>
+            <p style={{fontSize:16,color:"rgba(11,21,48,0.82)",lineHeight:1.85}}>Back to Eden identifies eight laws of health: Nutrition, Exercise, Water, Sunlight, Temperance, Air, Rest, and Trust in Divine Power. The 5 Quantum Laws are a distillation of those principles into a daily practice framework — consolidating Water and Sunlight as supporting practices within Breath and Motion, and weaving spiritual grounding throughout Quantum Balance rather than separating it. The source is the same. The application is designed for modern life.</p>
           </div>
           </>)}
         </div>
 
         {/* ── NATURAL REMEDY LIBRARY — always visible ── */}
-        <button onClick={()=>setShowRemedySearch(true)} style={{width:"100%",marginBottom:16,border:"1px solid rgba(0,200,255,0.35)",borderRadius:100,padding:"13px",fontSize:14,fontWeight:700,background:"rgba(0,200,255,0.06)",color:"#00C8FF",cursor:"pointer",fontFamily:"'Space Grotesk',sans-serif",letterSpacing:".06em"}}>🌿 Natural Remedy Library →</button>
+        <button onClick={()=>setShowRemedySearch(true)} style={{width:"100%",marginBottom:16,border:"1px solid rgba(0,78,124,0.35)",borderRadius:100,padding:"13px",fontSize:16,fontWeight:700,background:"rgba(0,78,124,0.06)",color:"#004E7C",cursor:"pointer",fontFamily:"'Space Grotesk',sans-serif",letterSpacing:".06em"}}>🌿 Natural Remedy Library →</button>
 
         {/* Disclaimer */}
-        <div style={{marginTop:8,padding:"14px 18px",background:"rgba(255,255,255,0.02)",border:`1px solid ${BORDER2}`,borderRadius:12}}>
-          <p style={{fontSize:15,color:MUTED,lineHeight:1.7}}>The 5 Quantum Laws are educational principles for general wellbeing — not medical advice. Please consult a doctor before making changes to exercise or health habits. Natural product descriptions are educational and do not constitute medical claims.</p>
+        <div style={{marginTop:8,padding:"14px 18px",background:"rgba(11,21,48,0.02)",border:`1px solid ${BORDER2}`,borderRadius:12}}>
+          <p style={{fontSize:16,color:MUTED,lineHeight:1.7}}>The 5 Quantum Laws are educational principles for general wellbeing — not medical advice. Please consult a doctor before making changes to exercise or health habits. Natural product descriptions are educational and do not constitute medical claims.</p>
         </div>
       </div>
     </div>
@@ -780,35 +780,35 @@ export default function QuantumLiving({ onBack, archetype }) {
 }
 
 function QuantumShop({ onBack, arch }) {
-  const BG = "#070F1E", WHITE = "#FFFFFF", MUTED = "rgba(255,255,255,0.80)";
-  const DIMMED = "rgba(255,255,255,0.55)", GREEN = "#34D399", AMBER = "#FBBF24";
-  const DARK2 = "#111E38", BORDER2 = "rgba(255,255,255,0.09)";
+  const BG = "#F4F7FB", WHITE = "#0B1530", MUTED = "#26304D";
+  const DIMMED = "rgba(11,21,48,0.72)", GREEN = "#05563F", AMBER = "#92400E";
+  const DARK2 = "#EEF3FA", BORDER2 = "rgba(11,21,48,0.09)";
   return (
-    <div style={{minHeight:"100vh",background:`radial-gradient(ellipse 80% 40% at 50% 0%,rgba(52,211,153,0.05) 0%,transparent 60%),${BG}`,fontFamily:"'Space Grotesk',sans-serif",color:WHITE,display:"flex",flexDirection:"column",alignItems:"center",padding:"0 16px 80px",position:"relative"}}>
+    <div style={{minHeight:"100vh",background:`radial-gradient(ellipse 80% 40% at 50% 0%,rgba(5,86,63,0.05) 0%,transparent 60%),${BG}`,fontFamily:"'Space Grotesk',sans-serif",color:WHITE,display:"flex",flexDirection:"column",alignItems:"center",padding:"0 16px 80px",position:"relative"}}>
       <div style={{width:"100%",maxWidth:640}}>
         <div style={{padding:"18px 0 10px",display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:8}}>
-          <button onClick={onBack} style={{background:"rgba(52,211,153,0.07)",border:"1px solid rgba(52,211,153,0.32)",borderRadius:100,padding:"8px 16px",color:GREEN,fontSize:13,fontWeight:700,cursor:"pointer",fontFamily:"'Space Grotesk',sans-serif",letterSpacing:".04em",transition:"all .18s",display:"flex",alignItems:"center",gap:7}} onMouseEnter={e=>{e.currentTarget.style.background="rgba(52,211,153,0.16)";e.currentTarget.style.borderColor="rgba(52,211,153,0.6)";}} onMouseLeave={e=>{e.currentTarget.style.background="rgba(52,211,153,0.07)";e.currentTarget.style.borderColor="rgba(52,211,153,0.32)";}}>← Back</button>
-          <div style={{display:"flex",alignItems:"center",gap:8,background:"rgba(52,211,153,0.08)",border:"1px solid rgba(52,211,153,0.25)",borderRadius:100,padding:"5px 14px"}}><span style={{fontSize:11}}>🌿</span><span style={{fontSize:11,fontWeight:700,color:GREEN,letterSpacing:".12em",textTransform:"uppercase",animation:"pct20Pulse 2.2s ease-in-out infinite"}}>Member Benefit · 20% Off</span></div>
+          <button onClick={onBack} style={{background:"rgba(5,86,63,0.07)",border:"1px solid rgba(5,86,63,0.32)",borderRadius:100,padding:"8px 16px",color:GREEN,fontSize:15,fontWeight:700,cursor:"pointer",fontFamily:"'Space Grotesk',sans-serif",letterSpacing:".04em",transition:"all .18s",display:"flex",alignItems:"center",gap:7}} onMouseEnter={e=>{e.currentTarget.style.background="rgba(5,86,63,0.16)";e.currentTarget.style.borderColor="rgba(5,86,63,0.6)";}} onMouseLeave={e=>{e.currentTarget.style.background="rgba(5,86,63,0.07)";e.currentTarget.style.borderColor="rgba(5,86,63,0.32)";}}>← Back</button>
+          <div style={{display:"flex",alignItems:"center",gap:8,background:"rgba(5,86,63,0.08)",border:"1px solid rgba(5,86,63,0.25)",borderRadius:100,padding:"5px 14px"}}><span style={{fontSize:14}}>🌿</span><span style={{fontSize:14,fontWeight:700,color:GREEN,letterSpacing:".12em",textTransform:"uppercase",animation:"pct20Pulse 2.2s ease-in-out infinite"}}>Member Benefit · 20% Off</span></div>
         </div>
         <div style={{textAlign:"center",padding:"24px 0 20px",animation:"fadeUp .5s ease both"}}>
-          <p style={{fontSize:13,fontWeight:700,letterSpacing:".18em",textTransform:"uppercase",color:GREEN,marginBottom:12}}>⚛ Quantum Living Exclusive Range</p>
+          <p style={{fontSize:15,fontWeight:700,letterSpacing:".18em",textTransform:"uppercase",color:GREEN,marginBottom:12}}>⚛ Quantum Living Exclusive Range</p>
           <h1 style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:"clamp(30px,7vw,48px)",letterSpacing:2,color:WHITE,lineHeight:1.05,marginBottom:10}}>What Does Your Body<br/>Need to Support Each Law?</h1>
           <p style={{fontFamily:"'Crimson Pro',serif",fontStyle:"italic",fontSize:17,color:MUTED,lineHeight:1.7,maxWidth:480,margin:"0 auto 20px"}}>Each product in this range was formulated around one principle: the same science that drives the law drives the formula. This is precision wellness — not a supplement shelf.</p>
         </div>
-        <div style={{background:"linear-gradient(135deg,rgba(52,211,153,0.14),rgba(52,211,153,0.05))",border:"1.5px solid rgba(52,211,153,0.4)",borderRadius:18,padding:"22px 24px",marginBottom:24,display:"flex",alignItems:"center",gap:20,animation:"fadeUp .5s .1s ease both"}}>
+        <div style={{background:"linear-gradient(135deg,rgba(5,86,63,0.14),rgba(5,86,63,0.05))",border:"1.5px solid rgba(5,86,63,0.4)",borderRadius:18,padding:"22px 24px",marginBottom:24,display:"flex",alignItems:"center",gap:20,animation:"fadeUp .5s .1s ease both"}}>
           <div style={{flex:1}}>
-            <p style={{fontSize:13,fontWeight:700,color:GREEN,letterSpacing:".12em",textTransform:"uppercase",marginBottom:6}}>Your Member Saving</p>
-            <div style={{display:"flex",alignItems:"baseline",gap:14,marginBottom:6}}><span style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:48,letterSpacing:1,color:WHITE,lineHeight:1,animation:"pct20Pulse 2.2s ease-in-out infinite"}}>20%</span><span style={{fontSize:15,color:MUTED}}>off every product, applied automatically</span></div>
-            <p style={{fontSize:15,color:"rgba(52,211,153,0.82)",fontWeight:600}}>Exclusive to Quantum Living members · No code required</p>
+            <p style={{fontSize:15,fontWeight:700,color:GREEN,letterSpacing:".12em",textTransform:"uppercase",marginBottom:6}}>Your Member Saving</p>
+            <div style={{display:"flex",alignItems:"baseline",gap:14,marginBottom:6}}><span style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:48,letterSpacing:1,color:WHITE,lineHeight:1,animation:"pct20Pulse 2.2s ease-in-out infinite"}}>20%</span><span style={{fontSize:16,color:MUTED}}>off every product, applied automatically</span></div>
+            <p style={{fontSize:16,color:"rgba(5,86,63,0.88)",fontWeight:600}}>Exclusive to Quantum Living members · No code required</p>
           </div>
-          <div style={{flexShrink:0,textAlign:"center"}}><div style={{width:64,height:64,borderRadius:"50%",background:"rgba(52,211,153,0.15)",border:"2px solid rgba(52,211,153,0.4)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:28}}>🌿</div></div>
+          <div style={{flexShrink:0,textAlign:"center"}}><div style={{width:64,height:64,borderRadius:"50%",background:"rgba(5,86,63,0.15)",border:"2px solid rgba(5,86,63,0.4)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:28}}>🌿</div></div>
         </div>
         <div style={{display:"flex",gap:6,justifyContent:"center",flexWrap:"wrap",marginBottom:28}}>
-          {[["🌱","Plant-first"],["🔬","Science-backed"],["✓","Third-party tested"],["🌿","No synthetics"],["⚛","QL Formulated"]].map(([ic,lb])=>(<div key={lb} style={{display:"flex",alignItems:"center",gap:5,fontSize:12,color:DIMMED,fontWeight:600,background:"rgba(255,255,255,0.03)",border:`1px solid ${BORDER2}`,borderRadius:100,padding:"5px 12px"}}><span style={{color:GREEN,fontSize:11}}>{ic}</span>{lb}</div>))}
+          {[["🌱","Plant-first"],["🔬","Science-backed"],["✓","Third-party tested"],["🌿","No synthetics"],["⚛","QL Formulated"]].map(([ic,lb])=>(<div key={lb} style={{display:"flex",alignItems:"center",gap:5,fontSize:14,color:DIMMED,fontWeight:600,background:"rgba(11,21,48,0.03)",border:`1px solid ${BORDER2}`,borderRadius:100,padding:"5px 12px"}}><span style={{color:GREEN,fontSize:14}}>{ic}</span>{lb}</div>))}
         </div>
-        <div style={{background:"linear-gradient(90deg,rgba(251,191,36,0.08),rgba(251,191,36,0.03))",border:"1px solid rgba(251,191,36,0.25)",borderRadius:14,padding:"14px 20px",marginBottom:28,display:"flex",alignItems:"center",gap:14}}>
+        <div style={{background:"linear-gradient(90deg,rgba(146,64,14,0.08),rgba(146,64,14,0.03))",border:"1px solid rgba(146,64,14,0.25)",borderRadius:14,padding:"14px 20px",marginBottom:28,display:"flex",alignItems:"center",gap:14}}>
           <RocketIcon size={22}/>
-          <div><p style={{fontSize:13,fontWeight:700,color:AMBER,marginBottom:3}}>Launching Soon</p><p style={{fontSize:15,color:MUTED,lineHeight:1.7}}>The QL range is in final development. As a Quantum Living member, your 20% saving is reserved and will apply automatically at launch.</p></div>
+          <div><p style={{fontSize:15,fontWeight:700,color:AMBER,marginBottom:3}}>Launching Soon</p><p style={{fontSize:16,color:MUTED,lineHeight:1.7}}>The QL range is in final development. As a Quantum Living member, your 20% saving is reserved and will apply automatically at launch.</p></div>
         </div>
         <div style={{display:"flex",flexDirection:"column",gap:12}}>
           {SHOP_CATEGORIES.map((cat,i)=>(
@@ -816,28 +816,28 @@ function QuantumShop({ onBack, arch }) {
               <div style={{padding:"16px 20px 12px",borderBottom:`1px solid ${cat.color}18`}}>
                 <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:2}}>
                   <div style={{width:40,height:40,borderRadius:12,background:`${cat.color}18`,border:`1px solid ${cat.color}33`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:20,flexShrink:0}}>{cat.icon}</div>
-                  <div style={{flex:1}}><p style={{fontSize:12,fontWeight:700,color:cat.color,letterSpacing:".12em",textTransform:"uppercase",marginBottom:2}}>Law {cat.lawNum} · {cat.tagline}</p><p style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:20,letterSpacing:1.5,color:WHITE,lineHeight:1}}>{cat.lawTitle}</p></div>
-                  <div style={{background:`${cat.color}15`,border:`1px solid ${cat.color}44`,borderRadius:100,padding:"4px 10px",flexShrink:0}}><span style={{fontSize:11,fontWeight:800,color:cat.color}}>20% OFF</span></div>
+                  <div style={{flex:1}}><p style={{fontSize:14,fontWeight:700,color:cat.color,letterSpacing:".12em",textTransform:"uppercase",marginBottom:2}}>Law {cat.lawNum} · {cat.tagline}</p><p style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:20,letterSpacing:1.5,color:WHITE,lineHeight:1}}>{cat.lawTitle}</p></div>
+                  <div style={{background:`${cat.color}15`,border:`1px solid ${cat.color}44`,borderRadius:100,padding:"4px 10px",flexShrink:0}}><span style={{fontSize:14,fontWeight:800,color:cat.color}}>20% OFF</span></div>
                 </div>
-                <p style={{fontSize:15,color:MUTED,lineHeight:1.75,marginTop:10,fontWeight:300}}>{cat.description}</p>
+                <p style={{fontSize:16,color:MUTED,lineHeight:1.75,marginTop:10,fontWeight:300}}>{cat.description}</p>
               </div>
               <div style={{padding:"12px 20px 16px",display:"flex",flexDirection:"column",gap:10}}>
                 {cat.products.map((prod,j)=>(
-                  <div key={j} style={{background:"rgba(255,255,255,0.03)",border:`1px solid ${cat.color}22`,borderRadius:12,padding:"14px 16px"}}>
+                  <div key={j} style={{background:"rgba(11,21,48,0.03)",border:`1px solid ${cat.color}22`,borderRadius:12,padding:"14px 16px"}}>
                     <div style={{display:"flex",alignItems:"flex-start",justifyContent:"space-between",gap:10,marginBottom:6}}>
-                      <p style={{fontSize:14,fontWeight:700,color:WHITE,lineHeight:1.3}}>{prod.name}</p>
-                      <div style={{display:"flex",flexDirection:"column",alignItems:"flex-end",gap:3,flexShrink:0}}><span style={{fontSize:12,fontWeight:700,color:cat.color,background:`${cat.color}15`,border:`1px solid ${cat.color}33`,borderRadius:100,padding:"2px 8px",whiteSpace:"nowrap"}}>{prod.tag}</span><span style={{fontSize:12,fontWeight:700,color:AMBER,background:"rgba(251,191,36,0.08)",border:"1px solid rgba(251,191,36,0.2)",borderRadius:100,padding:"2px 8px",whiteSpace:"nowrap"}}>20% SAVING</span></div>
+                      <p style={{fontSize:16,fontWeight:700,color:WHITE,lineHeight:1.3}}>{prod.name}</p>
+                      <div style={{display:"flex",flexDirection:"column",alignItems:"flex-end",gap:3,flexShrink:0}}><span style={{fontSize:14,fontWeight:700,color:cat.color,background:`${cat.color}15`,border:`1px solid ${cat.color}33`,borderRadius:100,padding:"2px 8px",whiteSpace:"nowrap"}}>{prod.tag}</span><span style={{fontSize:14,fontWeight:700,color:AMBER,background:"rgba(146,64,14,0.08)",border:"1px solid rgba(146,64,14,0.2)",borderRadius:100,padding:"2px 8px",whiteSpace:"nowrap"}}>20% SAVING</span></div>
                     </div>
-                    <p style={{fontSize:15,color:MUTED,lineHeight:1.7,marginBottom:10,fontWeight:300}}>{prod.benefit}</p>
-                    <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",padding:"8px 12px",background:"rgba(255,255,255,0.02)",border:`1px solid ${BORDER2}`,borderRadius:8}}><span style={{fontSize:13,color:MUTED,fontWeight:600}}>⏳ Coming soon</span><span style={{fontSize:13,color:"rgba(52,211,153,0.7)",fontWeight:600}}>Your saving is reserved ✓</span></div>
+                    <p style={{fontSize:16,color:MUTED,lineHeight:1.7,marginBottom:10,fontWeight:300}}>{prod.benefit}</p>
+                    <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",padding:"8px 12px",background:"rgba(11,21,48,0.02)",border:`1px solid ${BORDER2}`,borderRadius:8}}><span style={{fontSize:15,color:MUTED,fontWeight:600}}>⏳ Coming soon</span><span style={{fontSize:15,color:"rgba(5,86,63,0.88)",fontWeight:600}}>Your saving is reserved ✓</span></div>
                   </div>
                 ))}
               </div>
             </div>
           ))}
         </div>
-        <div style={{marginTop:24,padding:"16px 20px",background:"rgba(52,211,153,0.04)",border:"1px solid rgba(52,211,153,0.15)",borderRadius:14,textAlign:"center"}}><p style={{fontSize:15,color:MUTED,lineHeight:1.8}}>🌿 The QL range is formulated exclusively for Quantum Living members — natural, third-party tested, and aligned to the philosophy of each law. No synthetic fillers. No greenwashing.</p></div>
-        <div style={{marginTop:12,padding:"12px 16px",background:"rgba(255,255,255,0.02)",border:`1px solid ${BORDER2}`,borderRadius:10}}><p style={{fontSize:15,color:MUTED,lineHeight:1.7,textAlign:"center"}}>Natural product descriptions are educational and do not constitute medical claims. Consult a healthcare professional before starting any new supplement.</p></div>
+        <div style={{marginTop:24,padding:"16px 20px",background:"rgba(5,86,63,0.04)",border:"1px solid rgba(5,86,63,0.15)",borderRadius:14,textAlign:"center"}}><p style={{fontSize:16,color:MUTED,lineHeight:1.8}}>🌿 The QL range is formulated exclusively for Quantum Living members — natural, third-party tested, and aligned to the philosophy of each law. No synthetic fillers. No greenwashing.</p></div>
+        <div style={{marginTop:12,padding:"12px 16px",background:"rgba(11,21,48,0.02)",border:`1px solid ${BORDER2}`,borderRadius:10}}><p style={{fontSize:16,color:MUTED,lineHeight:1.7,textAlign:"center"}}>Natural product descriptions are educational and do not constitute medical claims. Consult a healthcare professional before starting any new supplement.</p></div>
       </div>
     </div>
   );
@@ -846,61 +846,61 @@ function QuantumShop({ onBack, arch }) {
 function LawDetail({ law, arch, onBack }) {
   const archNote = arch && ARCH_LAW_NOTES[arch] ? ARCH_LAW_NOTES[arch][LAWS.indexOf(law)] : null;
   const ARCH_NAMES = {A:"Systems Architect",B:"Deep Learner",C:"Relational Catalyst",D:"Visionary Pioneer"};
-  const ARCH_COLORS = {A:"#00C8FF",B:"#38BDF8",C:"#34D399",D:"#A78BFA"};
+  const ARCH_COLORS = {A:"#004E7C",B:"#075985",C:"#05563F",D:"#6D28D9"};
   return (
     <div style={{minHeight:"100vh",background:`radial-gradient(ellipse 80% 40% at 50% 0%,${law.glow} 0%,transparent 60%),${BG}`,fontFamily:"'Space Grotesk',sans-serif",color:WHITE,display:"flex",flexDirection:"column",alignItems:"center",padding:"0 16px 60px"}}>
-      <div style={{width:"100%",borderBottom:`1px solid ${BORDER}`,padding:"12px 20px",display:"flex",alignItems:"center",justifyContent:"space-between",background:"rgba(7,15,30,0.9)",backdropFilter:"blur(14px)",position:"sticky",top:0,zIndex:100}}>
-        <button onClick={onBack} style={{background:"none",border:"1px solid rgba(255,255,255,0.12)",borderRadius:100,padding:"7px 16px",color:"rgba(255,255,255,0.45)",fontSize:12,fontWeight:600,cursor:"pointer",fontFamily:"'Space Grotesk',sans-serif",letterSpacing:".03em",transition:"all .15s"}} onMouseEnter={e=>{e.currentTarget.style.color="rgba(255,255,255,0.8)";e.currentTarget.style.borderColor="rgba(255,255,255,0.28)";}} onMouseLeave={e=>{e.currentTarget.style.color="rgba(255,255,255,0.45)";e.currentTarget.style.borderColor="rgba(255,255,255,0.12)";}}>← All Laws</button>
-        <p style={{fontSize:14,fontWeight:700,color:law.color,letterSpacing:".1em",textTransform:"uppercase"}}>Law {law.num}</p>
+      <div style={{width:"100%",borderBottom:`1px solid ${BORDER}`,padding:"12px 16px",display:"flex",flexWrap:"wrap",rowGap:8,columnGap:10,alignItems:"center",justifyContent:"space-between",background:"rgba(244,247,251,0.9)",backdropFilter:"blur(14px)",position:"sticky",top:0,zIndex:100}}>
+        <button onClick={onBack} style={{background:"none",border:"1px solid rgba(11,21,48,0.12)",borderRadius:100,padding:"7px 16px",color:"rgba(11,21,48,0.72)",fontSize:14,fontWeight:600,cursor:"pointer",fontFamily:"'Space Grotesk',sans-serif",letterSpacing:".03em",transition:"all .15s"}} onMouseEnter={e=>{e.currentTarget.style.color="rgba(11,21,48,0.8)";e.currentTarget.style.borderColor="rgba(11,21,48,0.28)";}} onMouseLeave={e=>{e.currentTarget.style.color="rgba(11,21,48,0.45)";e.currentTarget.style.borderColor="rgba(11,21,48,0.12)";}}>← All Laws</button>
+        <p style={{fontSize:16,fontWeight:700,color:law.color,letterSpacing:".1em",textTransform:"uppercase"}}>Law {law.num}</p>
         <span style={{fontSize:20,color:law.color}}>{law.sym}</span>
       </div>
       <div style={{width:"100%",maxWidth:620,paddingTop:36,zIndex:1}}>
         <div style={{background:`linear-gradient(145deg,${DARK2},${DARK})`,border:`1px solid ${law.color}44`,borderRadius:20,padding:"36px 28px",textAlign:"center",marginBottom:16,boxShadow:`0 0 50px ${law.glow}`,animation:"fadeUp .6s ease both"}}>
           <div style={{fontSize:52,marginBottom:12}}>{law.icon}</div>
-          <p style={{fontSize:16,fontWeight:700,color:law.color,letterSpacing:".14em",textTransform:"uppercase",marginBottom:10}}>Quantum Law {law.num} · {law.subtitle}</p>
+          <p style={{fontSize:17,fontWeight:700,color:law.color,letterSpacing:".14em",textTransform:"uppercase",marginBottom:10}}>Quantum Law {law.num} · {law.subtitle}</p>
           <h1 style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:"clamp(28px,6vw,44px)",letterSpacing:2,color:WHITE,marginBottom:4}}>{law.title}</h1>
           <div style={{width:50,height:2,background:`linear-gradient(90deg,transparent,${law.color},transparent)`,margin:"16px auto"}}></div>
           <p style={{fontFamily:"'Crimson Pro',serif",fontStyle:"italic",fontSize:19,color:law.color,lineHeight:1.65}}>"{law.principle}"</p>
         </div>
         <div style={{background:PANEL,border:`1px solid ${BORDER2}`,borderRadius:16,padding:"24px",marginBottom:14,animation:"fadeUp .6s .1s ease both"}}>
-          <p style={{fontSize:16,fontWeight:700,color:DIMMED,letterSpacing:".12em",textTransform:"uppercase",marginBottom:12}}>The Truth</p>
-          <p style={{fontSize:15,color:"rgba(255,255,255,0.78)",lineHeight:1.9,fontWeight:400}}>{law.truth}</p>
+          <p style={{fontSize:17,fontWeight:700,color:DIMMED,letterSpacing:".12em",textTransform:"uppercase",marginBottom:12}}>The Truth</p>
+          <p style={{fontSize:16,color:"rgba(11,21,48,0.78)",lineHeight:1.9,fontWeight:400}}>{law.truth}</p>
         </div>
         {law.natureWisdom && (
-          <div style={{background:`linear-gradient(135deg,${law.color}08,rgba(255,255,255,0.02))`,border:`1px solid ${law.color}22`,borderLeft:`3px solid ${law.color}55`,borderRadius:"0 14px 14px 0",padding:"20px 22px",marginBottom:14,animation:"fadeUp .6s .13s ease both"}}>
-            <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:10}}><span style={{fontSize:16}}>📖</span><p style={{fontSize:14,fontWeight:700,color:law.color,letterSpacing:".1em",textTransform:"uppercase"}}>Nature's Wisdom</p></div>
-            <p style={{fontSize:14,color:"rgba(255,255,255,0.72)",lineHeight:1.9,fontWeight:300,fontStyle:"italic"}}>{law.natureWisdom}</p>
-            <p style={{fontSize:12,color:MUTED,marginTop:10,letterSpacing:".07em"}}>Traditional healing wisdom · Referenced in Back to Eden</p>
+          <div style={{background:`linear-gradient(135deg,${law.color}08,rgba(11,21,48,0.02))`,border:`1px solid ${law.color}22`,borderLeft:`3px solid ${law.color}55`,borderRadius:"0 14px 14px 0",padding:"20px 22px",marginBottom:14,animation:"fadeUp .6s .13s ease both"}}>
+            <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:10}}><span style={{fontSize:17}}>📖</span><p style={{fontSize:16,fontWeight:700,color:law.color,letterSpacing:".1em",textTransform:"uppercase"}}>Nature's Wisdom</p></div>
+            <p style={{fontSize:16,color:"rgba(11,21,48,0.72)",lineHeight:1.9,fontWeight:300,fontStyle:"italic"}}>{law.natureWisdom}</p>
+            <p style={{fontSize:14,color:MUTED,marginTop:10,letterSpacing:".07em"}}>Traditional healing wisdom · Referenced in Back to Eden</p>
           </div>
         )}
         <div style={{background:law.glow,border:`1px solid ${law.color}33`,borderLeft:`3px solid ${law.color}`,borderRadius:"0 14px 14px 0",padding:"18px 20px",marginBottom:14,animation:"fadeUp .6s .15s ease both"}}>
-          <p style={{fontSize:16,fontWeight:700,color:law.color,letterSpacing:".12em",textTransform:"uppercase",marginBottom:8}}>⚡ Quantum Edge</p>
-          <p style={{fontSize:15,color:"rgba(255,255,255,0.72)",lineHeight:1.85,fontWeight:400}}>{law.quantumEdge}</p>
+          <p style={{fontSize:17,fontWeight:700,color:law.color,letterSpacing:".12em",textTransform:"uppercase",marginBottom:8}}>⚡ Quantum Edge</p>
+          <p style={{fontSize:16,color:"rgba(11,21,48,0.72)",lineHeight:1.85,fontWeight:400}}>{law.quantumEdge}</p>
         </div>
-        <div style={{background:"rgba(0,200,255,0.04)",border:`1px solid ${BORDER}`,borderRadius:16,padding:"22px",marginBottom:14,animation:"fadeUp .6s .2s ease both"}}>
-          <p style={{fontSize:16,fontWeight:700,color:E_BLUE,letterSpacing:".12em",textTransform:"uppercase",marginBottom:10}}>◈ Daily Practice</p>
-          <p style={{fontSize:15,lineHeight:1.8,color:"rgba(255,255,255,0.82)",fontWeight:400}}>{law.dailyPractice}</p>
+        <div style={{background:"rgba(0,78,124,0.04)",border:`1px solid ${BORDER}`,borderRadius:16,padding:"22px",marginBottom:14,animation:"fadeUp .6s .2s ease both"}}>
+          <p style={{fontSize:17,fontWeight:700,color:E_BLUE,letterSpacing:".12em",textTransform:"uppercase",marginBottom:10}}>◈ Daily Practice</p>
+          <p style={{fontSize:16,lineHeight:1.8,color:"rgba(11,21,48,0.82)",fontWeight:400}}>{law.dailyPractice}</p>
         </div>
-        <p style={{fontSize:16,fontWeight:700,color:DIMMED,letterSpacing:".12em",textTransform:"uppercase",marginBottom:12,animation:"fadeUp .6s .25s ease both"}}>4 Quantum Practices</p>
+        <p style={{fontSize:17,fontWeight:700,color:DIMMED,letterSpacing:".12em",textTransform:"uppercase",marginBottom:12,animation:"fadeUp .6s .25s ease both"}}>4 Quantum Practices</p>
         {law.practices.map((p,i)=>(
           <div key={i} style={{background:PANEL,border:`1px solid ${BORDER2}`,borderTop:`2px solid ${law.color}88`,borderRadius:14,padding:"18px 20px",marginBottom:10,animation:`fadeUp 0.6s ${0.28+i*0.06}s ease both`}}>
-            <div style={{display:"flex",gap:10,alignItems:"center",marginBottom:8}}><div style={{width:24,height:24,borderRadius:"50%",background:law.color,display:"flex",alignItems:"center",justifyContent:"center",fontSize:14,color:BG,fontWeight:800,flexShrink:0}}>{i+1}</div><p style={{fontSize:16,fontWeight:700,color:law.color,letterSpacing:".06em"}}>{p.title}</p></div>
-            <p style={{fontSize:14,lineHeight:1.8,color:MUTED,fontWeight:300}}>{p.desc}</p>
+            <div style={{display:"flex",gap:10,alignItems:"center",marginBottom:8}}><div style={{width:24,height:24,borderRadius:"50%",background:law.color,display:"flex",alignItems:"center",justifyContent:"center",fontSize:16,color:BG,fontWeight:800,flexShrink:0}}>{i+1}</div><p style={{fontSize:17,fontWeight:700,color:law.color,letterSpacing:".06em"}}>{p.title}</p></div>
+            <p style={{fontSize:16,lineHeight:1.8,color:MUTED,fontWeight:300}}>{p.desc}</p>
           </div>
         ))}
         <div style={{background:"rgba(255,160,40,0.04)",border:"1px solid rgba(255,160,40,0.15)",borderRadius:16,padding:"20px 22px",marginBottom:14,animation:"fadeUp .6s .5s ease both"}}>
-          <p style={{fontSize:16,fontWeight:700,color:"rgba(255,180,50,0.8)",letterSpacing:".12em",textTransform:"uppercase",marginBottom:12}}>△ Patterns to Avoid</p>
-          {law.avoid.map((a,i)=>(<div key={i} style={{display:"flex",gap:10,alignItems:"flex-start",marginBottom:i<law.avoid.length-1?10:0}}><span style={{color:"rgba(255,180,50,0.6)",flexShrink:0,marginTop:2,fontSize:13}}>◦</span><span style={{fontSize:14,color:"rgba(255,200,80,0.85)",fontWeight:400,lineHeight:1.6}}>{a}</span></div>))}
+          <p style={{fontSize:17,fontWeight:700,color:"rgba(255,180,50,0.88)",letterSpacing:".12em",textTransform:"uppercase",marginBottom:12}}>△ Patterns to Avoid</p>
+          {law.avoid.map((a,i)=>(<div key={i} style={{display:"flex",gap:10,alignItems:"flex-start",marginBottom:i<law.avoid.length-1?10:0}}><span style={{color:"rgba(255,180,50,0.88)",flexShrink:0,marginTop:2,fontSize:15}}>◦</span><span style={{fontSize:16,color:"rgba(255,200,80,0.88)",fontWeight:400,lineHeight:1.6}}>{a}</span></div>))}
         </div>
         {archNote ? (
           <div style={{background:`linear-gradient(135deg,${ARCH_COLORS[arch]}0a,transparent)`,border:`1px solid ${ARCH_COLORS[arch]}33`,borderLeft:`3px solid ${ARCH_COLORS[arch]}`,borderRadius:"0 14px 14px 0",padding:"20px 22px",animation:"fadeUp .6s .55s ease both"}}>
-            <p style={{fontSize:16,fontWeight:700,color:ARCH_COLORS[arch],letterSpacing:".12em",textTransform:"uppercase",marginBottom:10}}>⚛ {ARCH_NAMES[arch]} — This Law Applied to You</p>
-            <p style={{fontSize:15,color:"rgba(255,255,255,0.75)",lineHeight:1.85,fontWeight:400}}>{archNote}</p>
+            <p style={{fontSize:17,fontWeight:700,color:ARCH_COLORS[arch],letterSpacing:".12em",textTransform:"uppercase",marginBottom:10}}>⚛ {ARCH_NAMES[arch]} — This Law Applied to You</p>
+            <p style={{fontSize:16,color:"rgba(11,21,48,0.75)",lineHeight:1.85,fontWeight:400}}>{archNote}</p>
           </div>
         ) : (
-          <div style={{background:`linear-gradient(135deg,rgba(0,200,255,0.06),rgba(0,200,255,0.02))`,border:`1px solid ${E_BLUE}33`,borderRadius:16,padding:"20px 22px",animation:"fadeUp .6s .55s ease both"}}>
-            <p style={{fontSize:16,fontWeight:700,color:E_BLUE,letterSpacing:".12em",textTransform:"uppercase",marginBottom:10}}>⚛ Your Archetype Note</p>
-            <p style={{fontSize:15,color:"rgba(255,255,255,0.75)",lineHeight:1.85,fontWeight:400}}>{law.lqmNote}</p>
+          <div style={{background:`linear-gradient(135deg,rgba(0,78,124,0.06),rgba(0,78,124,0.02))`,border:`1px solid ${E_BLUE}33`,borderRadius:16,padding:"20px 22px",animation:"fadeUp .6s .55s ease both"}}>
+            <p style={{fontSize:17,fontWeight:700,color:E_BLUE,letterSpacing:".12em",textTransform:"uppercase",marginBottom:10}}>⚛ Your Archetype Note</p>
+            <p style={{fontSize:16,color:"rgba(11,21,48,0.75)",lineHeight:1.85,fontWeight:400}}>{law.lqmNote}</p>
           </div>
         )}
       </div>
