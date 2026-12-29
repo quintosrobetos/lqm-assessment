@@ -28,7 +28,13 @@ export default async function handler(req, res) {
   try { r = await stripeGet(`/v1/checkout/sessions/${id}`, cfg.stripeKey); }
   catch (e) { console.error("verify-session: Stripe unreachable", e?.message); return res.status(502).json({ ok: false, error: "stripe_unreachable" }); }
 
-  if (!r.ok || !r.data) return res.status(404).json({ ok: false, error: "not_found" });
+  if (!r.ok || !r.data) {
+    const e = r.data && r.data.error ? r.data.error : {};
+    console.error("verify-session: Stripe answered", r.status, e.type || "", e.code || "", String(e.message || "").slice(0, 200));
+    if (r.status === 401 || r.status === 403) return res.status(502).json({ ok: false, error: "stripe_auth" });
+    if (r.status === 429 || r.status >= 500) return res.status(502).json({ ok: false, error: "stripe_unreachable" });
+    return res.status(404).json({ ok: false, error: "not_found" });
+  }
 
   const s = r.data;
   if (s.mode !== "payment") return res.status(403).json({ ok: false, error: "wrong_mode" });

@@ -365,9 +365,9 @@ export default function App() {
       if(sessionId){
         const r=await verifySession(sessionId);
         if(r.ok){ storeToken(r.token); paid=productsToPaid(r.products); }
-        else if(r.pending||r.networkError){ keepUrl=true; setPayNotice("We're still confirming your payment. Please wait a moment, then refresh this page."); }
-        else setPayNotice(noConfirm);
-      } else setPayNotice(noConfirm);
+        else if(r.pending||r.networkError){ keepUrl=true; setPayNotice("We're still confirming your payment. Please wait a moment, then refresh this page."+(r.code?" (code: "+r.code+")":"")); }
+        else setPayNotice(noConfirm+" (code: "+(r.code||"unknown")+")");
+      } else setPayNotice(noConfirm+" (code: no_session_id)");
       if(!keepUrl && !paid) window.history.replaceState({},"",window.location.pathname);
     }
 
