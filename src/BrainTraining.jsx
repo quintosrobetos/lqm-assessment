@@ -1761,11 +1761,11 @@ function NeuralDefense({onComplete, difficulty, soundOn, voiceClip}){
 
   // Render shape SVG
   function renderShape(type, color, size){
-    if(type==="circle") return <div style={{width:size,height:size,borderRadius:"50%",background:color,boxShadow:`0 0 12px ${color}88`}}/>;
-    if(type==="square") return <div style={{width:size,height:size,background:color,borderRadius:4,boxShadow:`0 0 12px ${color}88`}}/>;
-    if(type==="triangle") return <div style={{width:0,height:0,borderLeft:`${size/2}px solid transparent`,borderRight:`${size/2}px solid transparent`,borderBottom:`${size}px solid ${color}`,filter:`drop-shadow(0 0 8px ${color}88)`}}/>;
-    if(type==="diamond") return <div style={{width:size,height:size,background:color,transform:"rotate(45deg)",borderRadius:4,boxShadow:`0 0 12px ${color}88`}}/>;
-    if(type==="star") return <div style={{width:size,height:size,fontSize:size*0.88,lineHeight:"1",textAlign:"center",filter:`drop-shadow(0 0 10px #FFD700) drop-shadow(0 0 22px #FFD70066)`,animation:"pulse 0.5s ease-in-out infinite",userSelect:"none"}}>⭐</div>;
+    if(type==="circle") return <div style={{width:size,height:size,borderRadius:"50%",background:color,boxShadow:"0 3px 8px rgba(11,21,48,0.28)"}}/>;
+    if(type==="square") return <div style={{width:size,height:size,background:color,borderRadius:4,boxShadow:"0 3px 8px rgba(11,21,48,0.28)"}}/>;
+    if(type==="triangle") return <svg width={size} height={size} viewBox="0 0 100 100" style={{display:"block",overflow:"visible"}}><polygon points="50,4 97,96 3,96" fill={color} stroke={color} strokeWidth="6" strokeLinejoin="round"/></svg>;
+    if(type==="diamond") return <div style={{width:size,height:size,background:color,transform:"rotate(45deg)",borderRadius:4,boxShadow:"0 3px 8px rgba(11,21,48,0.28)"}}/>;
+    if(type==="star") return <div style={{width:size,height:size,fontSize:size*0.88,lineHeight:"1",textAlign:"center",filter:"drop-shadow(0 2px 3px rgba(11,21,48,0.35))",animation:"pulse 0.5s ease-in-out infinite",userSelect:"none"}}>⭐</div>;
   }
 
   if(phase === "ready"){
@@ -1909,7 +1909,7 @@ function NeuralDefense({onComplete, difficulty, soundOn, voiceClip}){
             color:popup.color,
             opacity: popup.isCombo ? popup.life / 45 : popup.life / 30,
             pointerEvents:"none",
-            textShadow:`0 0 10px ${popup.color}, 0 0 20px ${popup.color}`,
+            textShadow:"1px 0 0 rgba(255,255,255,0.95), -1px 0 0 rgba(255,255,255,0.95), 0 1px 0 rgba(255,255,255,0.95), 0 -1px 0 rgba(255,255,255,0.95)",
             transform: popup.isCombo
               ? `scale(${1.2 + (45 - popup.life) / 45 * 0.3}) translateY(${-(45 - popup.life) * 0.8}px)`
               : `scale(${1 + (30 - popup.life) / 30 * 0.5})`
@@ -1952,7 +1952,7 @@ function NeuralDefense({onComplete, difficulty, soundOn, voiceClip}){
                 color: p.color,
                 opacity: p.life / 32,
                 pointerEvents: "none",
-                textShadow: `0 0 10px ${p.color}, 0 0 20px ${p.color}88`,
+                textShadow: "1px 0 0 rgba(255,255,255,0.95), -1px 0 0 rgba(255,255,255,0.95), 0 1px 0 rgba(255,255,255,0.95), 0 -1px 0 rgba(255,255,255,0.95)",
                 transform: `rotate(${age * 15}deg)`,
                 userSelect: "none",
               }}>★</div>
@@ -2032,7 +2032,7 @@ function NeuralDefense({onComplete, difficulty, soundOn, voiceClip}){
               fontFamily:"'Bebas Neue',sans-serif",
               fontSize:52, letterSpacing:4,
               color:WHITE, lineHeight:1,
-              textShadow:`0 0 30px ${PURPLE}, 0 0 60px ${PURPLE}44`,
+              textShadow:"none",
               marginBottom:6,
             }}>WAVE {waveTransition.wave}</div>
             <div style={{
